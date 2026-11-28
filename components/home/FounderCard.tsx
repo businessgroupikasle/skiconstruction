@@ -21,9 +21,9 @@ export function FounderCard({ imageSrc = "/images/about/about2.png" }: { imageSr
           <UserRound aria-hidden="true" className="size-6" />
         </span>
         <div className="min-w-0">
-          <p className="text-base leading-tight font-extrabold text-brand-dark">{founder.name}</p>
-          <p className="text-sm font-semibold text-brand-primary">
-            {founder.credentials}
+          <p className="truncate whitespace-nowrap text-sm sm:text-base leading-tight font-extrabold text-brand-dark">
+            {founder.name}
+            <span className="font-semibold text-brand-primary"> · {founder.credentials}</span>
           </p>
           <p className="text-xs text-brand-muted">{founder.role}</p>
         </div>

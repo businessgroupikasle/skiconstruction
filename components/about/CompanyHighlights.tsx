@@ -16,9 +16,9 @@ interface StatItem {
 
 const statsData: StatItem[] = [
   {
-    value: "10+",
-    number: 10,
-    suffix: "+",
+    value: "16",
+    number: 16,
+    suffix: "",
     label: "Years of Experience",
     icon: Calendar,
   },
@@ -103,9 +103,8 @@ export function CompanyHighlights() {
             return (
               <div
                 key={stat.label}
-                className={`stat-col min-w-0 flex flex-col items-center text-center gap-3 px-2 lg:flex-row lg:items-center lg:justify-start lg:gap-3 lg:px-2 xl:gap-4 xl:px-4 lg:text-left ${
-                  !isLast ? "md:border-r md:border-brand-line" : ""
-                }`}
+                className={`stat-col min-w-0 flex flex-col items-center text-center gap-3 px-2 lg:flex-row lg:items-center lg:justify-start lg:gap-3 lg:px-2 xl:gap-4 xl:px-4 lg:text-left ${!isLast ? "md:border-r md:border-brand-line" : ""
+                  }`}
               >
                 {/* Brand Green Outline Icon */}
                 <div className="flex size-12 sm:size-14 shrink-0 items-center justify-center rounded-2xl bg-white border border-brand-primary/25 shadow-xs text-brand-primary">

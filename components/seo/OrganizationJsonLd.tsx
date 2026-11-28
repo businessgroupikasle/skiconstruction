@@ -15,7 +15,7 @@ export function OrganizationJsonLd() {
     legalName: brand.name,
     alternateName: "SKI Construction Kinathukadavu Coimbatore",
     url: siteUrl,
-    logo: `${siteUrl}/icon.svg`,
+    logo: `${siteUrl}/images/ski-logo.png`,
     image: `${siteUrl}/images/about/about.png`,
     description: brand.description,
     telephone: contact.phoneE164,

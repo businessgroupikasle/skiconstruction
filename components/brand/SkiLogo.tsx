@@ -15,21 +15,21 @@ interface SkiLogoProps {
 
 /**
  * Official SKI Construction Brand Logo
- * Displays the authentic brand logo from /images/logo.png
+ * Displays the authentic brand logo from /images/ski-logo.png
  * Optimised by next/image; priority keeps it in the first paint.
  */
 export function SkiLogo({ className, imageClassName, asLink = true }: SkiLogoProps) {
   const content = (
     <span className={`inline-flex items-center select-none ${className ?? ""}`}>
       <Image
-        src="/images/logo.png"
+        src="/images/ski-logo.png"
         alt="SKI Construction - Build With Quality"
         width={240}
-        height={210}
+        height={240}
         priority
         className={
           imageClassName ??
-          "h-12 sm:h-14 lg:h-16 w-auto object-contain transition-transform duration-200 hover:scale-[1.02]"
+          "h-14 sm:h-16 lg:h-[72px] w-auto object-contain transition-transform duration-200 hover:scale-[1.02]"
         }
       />
     </span>
@@ -58,7 +58,7 @@ export function SkiMark({ className }: { className?: string }) {
   return (
     <span className={`relative inline-block overflow-hidden ${className ?? "size-10"}`}>
       <Image
-        src="/images/logo.png"
+        src="/images/ski-logo.png"
         alt="SKI Construction Mark"
         width={80}
         height={80}
