@@ -18,11 +18,11 @@ import { brand } from "@/lib/brand";
 export const metadata: Metadata = {
   title: "SKI Construction | Building Construction & Plan Approval in Coimbatore",
   description:
-    "SKI Construction in Kinathukadavu, Coimbatore: building construction, 3D elevation design, LBS & DTCP/LPA plan approvals, Vastu plans, bank loan estimates and real estate services. Led by Registered LBS Engineer Er. D. Satheeshkumar.",
+    "SKI Construction in Kinathukadavu, Coimbatore: turnkey house construction, 3D elevation design, Registered LBS plan approvals, DTCP/LPA guidance, Vastu house plans, bank loan estimates, and real estate services led by Er. D. Satheeshkumar.",
   keywords: [
     "building construction Coimbatore",
     "house construction Kinathukadavu",
-    "registered LBS engineer Coimbatore",
+    "Registered LBS Coimbatore",
     "building plan approval Kinathukadavu",
     "3D elevation design Coimbatore",
     "DTCP LPA approval Coimbatore",

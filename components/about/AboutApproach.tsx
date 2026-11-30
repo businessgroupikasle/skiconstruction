@@ -29,7 +29,7 @@ export function AboutApproach() {
     {
       num: "04",
       title: "Directly Supervised Execution",
-      desc: "On-site quality supervision by Er. D. Satheeshkumar, IS 456 reinforced concrete compliance, mandatory concrete cube tests, and weekly video logs.",
+      desc: "On-site quality supervision by Er. D. Satheeshkumar, Highest Standards reinforced concrete compliance, mandatory concrete cube tests, and weekly video logs.",
       icon: Hammer,
     },
     {

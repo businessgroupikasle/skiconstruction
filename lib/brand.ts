@@ -26,6 +26,8 @@ export const brand = {
 export const contact = {
   phoneDisplay: "+91 8526 224354",
   phoneE164: "+918526224354",
+  officePhoneDisplay: "+91 9384 224354",
+  officePhoneE164: "+919384224354",
   /** WhatsApp click-to-chat uses the number without "+" */
   whatsappNumber: "918526224354",
   email: "skiconstruction.cbe@gmail.com",

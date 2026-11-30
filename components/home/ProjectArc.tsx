@@ -50,7 +50,7 @@ const arcCards = [
     id: "card-5",
     title: "Flagship Luxury Estate",
     category: "Turnkey Architecture",
-    src: "/images/about/about2.png",
+    src: "/images/helmet-with-logo.jpg",
     angle: 0,
   },
   {

@@ -15,37 +15,37 @@ interface TabContent {
 const tabContents: Record<TabType, TabContent> = {
   mission: {
     description:
-      "SKI Construction delivers tailored architectural design, statutory plan approvals, structural consulting, and turnkey construction execution across Coimbatore. We operate with strict IS 456 engineering oversight, transparent milestone BOQ schedules, and direct on-site supervision by Registered LBS Engineer Er. D. Satheeshkumar.",
+      "SKI Construction delivers tailored architectural design, statutory plan approvals, structural consulting, and turnkey construction execution across Coimbatore. As a Trusted Brand built on reliability and consistent service, we operate with strict Highest Standards engineering oversight, Reasonable Cost through transparent milestone BOQ schedules, No Quality Compromise, and Specialized Finishing under direct on-site supervision by Registered LBS Engineer Er. D. Satheeshkumar.",
     points: [
-      "Precision Structural Design",
-      "IS 456 Concrete Standards",
-      "Transparent Milestone BOQ",
+      "Trusted Brand & Reliability",
+      "Reasonable Cost & Clear BOQ",
+      "No Quality Compromise",
+      "Specialized Finishing",
+      "Highest Standards",
       "Direct LBS Site Supervision",
-      "Certified Primary Materials",
-      "On-Time Project Handover",
     ],
   },
   vision: {
     description:
-      "To be the foremost and most trusted civil engineering and construction firm in Coimbatore, recognized for architectural craftsmanship, statutory municipal compliance, 3D photorealistic elevations, and lasting generational quality for every homeowner.",
+      "To be the foremost Trusted Brand in civil engineering and construction across Coimbatore—building lasting customer trust through reliability and consistent service, Reasonable Cost, No Quality Compromise, and Specialized Finishing with statutory compliance, 3D photorealistic elevations, and generational durability for every homeowner.",
     points: [
-      "Photorealistic 3D Elevations",
+      "Trusted Brand Leadership",
+      "No Quality Compromise",
+      "Specialized Finishing",
+      "Reasonable Competitive Pricing",
       "Bylaw-Compliant Blueprints",
-      "DTCP & LPA Fast Approvals",
-      "Sustainable Eco Methods",
-      "Zero Brokerage / Direct Engineering",
       "Generational Durability",
     ],
   },
   values: {
     description:
-      "Our core principles are rooted in engineering integrity, statutory transparency, and unwavering material quality. We treat every residential and commercial project as a lasting milestone, ensuring complete client peace of mind from initial soil testing to final key handover.",
+      "Our core values stand on four pillars: Trusted Brand reliability through consistent service, Reasonable Cost with affordable and competitive pricing, No Quality Compromise across materials and workmanship, and Specialized Finishing that delivers professional, precise craftsmanship in every residential and commercial project.",
     points: [
-      "Structural Safety First",
+      "Trusted Brand Reliability",
+      "Reasonable & Competitive Cost",
+      "No Quality Compromise",
+      "Specialized Project Finishing",
       "100% Transparent Quotations",
-      "No Subcontractor Dilution",
-      "Strict Statutory Compliance",
-      "Certified Premium Materials",
       "Direct Engineer Supervision",
     ],
   },

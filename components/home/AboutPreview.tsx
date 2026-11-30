@@ -64,9 +64,9 @@ export function AboutPreview() {
             description={
               <>
                 SKI Construction is a Coimbatore-based construction and consulting company led by{" "}
-                <strong className="font-semibold text-brand-ink">Er. D. Satheeshkumar, DCE., BE.</strong>, a registered
-                LBS engineer. We combine engineering expertise, modern design and quality construction to deliver lasting
-                spaces for residential and commercial needs.
+                <strong className="font-semibold text-brand-ink">Er. D. Satheeshkumar, DCE., BE.</strong>, Registered
+                LBS. We combine engineering expertise, modern design and quality construction to deliver lasting spaces
+                for residential and commercial needs across Kinathukadavu, Coimbatore, and Pollachi.
               </>
             }
           />
@@ -90,7 +90,7 @@ export function AboutPreview() {
           </div>
         </div>
 
-        <FounderCard imageSrc="/images/about/about2.png" />
+        <FounderCard imageSrc="/images/helmet-with-logo.jpg" />
       </Container>
     </section>
   );

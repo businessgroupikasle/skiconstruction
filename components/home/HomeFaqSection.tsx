@@ -34,7 +34,7 @@ export function HomeFaqSection() {
           </h2>
 
           <p className="mt-3 text-sm text-brand-muted sm:text-base max-w-md">
-            Find clear, honest answers about our construction process, registered LBS plan approvals, Vastu plans, and engineering consulting services in Kinathukadavu and Coimbatore.
+            Find clear, honest answers about our construction process, Registered LBS plan approvals, Vastu plans, and engineering consulting services in Kinathukadavu and Coimbatore.
           </p>
         </div>
 

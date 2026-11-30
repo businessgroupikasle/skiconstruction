@@ -3,8 +3,10 @@ import { Suspense } from "react";
 import { PageHero } from "@/components/ui/PageHero";
 import { GalleryExplorer } from "@/components/gallery/GalleryExplorer";
 import { ContactBanner } from "@/components/home/ContactBanner";
-import { Container } from "@/components/ui/Container";
 import { galleryItems, galleryVideos } from "@/data/gallery";
+import { getLiveProjectGalleryData } from "@/lib/project-folders-fs";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Project Gallery",
@@ -14,6 +16,8 @@ export const metadata: Metadata = {
 };
 
 export default function GalleryPage() {
+  const { folders, loosePhotos } = getLiveProjectGalleryData();
+
   return (
     <article className="bg-[#fcfdfa] min-h-screen">
       <PageHero
@@ -26,11 +30,16 @@ export default function GalleryPage() {
       />
 
       <section aria-label="Gallery" className="py-12 sm:py-16">
-        <Container>
+        <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-8">
           <Suspense fallback={<div className="min-h-[400px]" />}>
-            <GalleryExplorer items={galleryItems} videos={galleryVideos} />
+            <GalleryExplorer
+              items={galleryItems}
+              videos={galleryVideos}
+              folders={folders}
+              loosePhotos={loosePhotos}
+            />
           </Suspense>
-        </Container>
+        </div>
       </section>
 
       <ContactBanner />

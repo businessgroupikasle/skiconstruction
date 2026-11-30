@@ -2,6 +2,7 @@ import { brand, contact } from "@/lib/brand";
 
 /** Canonical contact hrefs. Kept here so every button uses the same values. */
 export const telHref = `tel:${contact.phoneE164}`;
+export const officeTelHref = `tel:${contact.officePhoneE164}`;
 export const mailtoHref = `mailto:${contact.email}`;
 
 /** WhatsApp click-to-chat link with an optional pre-filled message. */

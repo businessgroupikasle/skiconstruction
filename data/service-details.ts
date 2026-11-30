@@ -9,11 +9,11 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
   "building-construction": {
     overview: [
       "SKI Construction provides end-to-end residential and commercial turnkey building construction across Kinathukadavu, Coimbatore, and surrounding regions. From initial site clearance, soil bearing capacity evaluation, and foundation excavation to reinforced concrete framework, precision masonry, plumbing-electrical services integration, and turnkey handover, every stage is executed under certified engineering supervision. We replace contractor uncertainty with locked milestone schedules, approved working drawings, and single-point engineering responsibility.",
-      "All structural execution strictly complies with the Bureau of Indian Standards (IS 456 for reinforced concrete design and IS 1893 for earthquake-resistant detailing) and is personally supervised on site by Er. D. Satheeshkumar, Registered LBS Engineer. Prior to casting concrete slabs, rebar spacing, column ties, and cover blocks are verified, followed by standardized water curing protocols and concrete compressive strength tests. Homeowners receive transparent weekly milestone reports, ensuring lasting structural integrity, zero hidden costs, and enduring quality.",
+      "All structural execution strictly complies with the Highest Standards for reinforced concrete design and earthquake-resistant detailing and is personally supervised on site by Er. D. Satheeshkumar, Registered LBS Engineer. Prior to casting concrete slabs, rebar spacing, column ties, and cover blocks are verified, followed by standardized water curing protocols and concrete compressive strength tests. Homeowners receive transparent weekly milestone reports, ensuring lasting structural integrity, zero hidden costs, and enduring quality.",
     ],
     included: [
       "Site clearing, soil evaluation, and precision center-line setting out",
-      "Reinforced concrete footings, plinth beams, columns, and roof slabs (IS 456)",
+      "Reinforced concrete footings, plinth beams, columns, and roof slabs (Highest Standards)",
       "First-class country brickwork or premium solid cement block masonry",
       "Concealed electrical conduit and plumbing piping coordination",
       "Vitrified floor tiling, weather-proof exterior painting, and premium finishes",
@@ -62,7 +62,7 @@ export const serviceDetails: Record<ServiceSlug, ServiceDetail> = {
       },
       {
         question: "What building materials and standards do you use?",
-        answer: "We specify branded 53-grade cement, corrosion-resistant Fe-500D or Fe-550 TMT steel bars, river sand or verified M-sand, first-grade bricks, and lead-free plumbing pipes conforming to Bureau of Indian Standards (IS 456).",
+        answer: "We specify branded 53-grade cement, corrosion-resistant Fe-500D or Fe-550 TMT steel bars, river sand or verified M-sand, first-grade bricks, and lead-free plumbing pipes conforming to the Highest Standards.",
       },
       {
         question: "How long does it take to construct an independent house in Coimbatore?",

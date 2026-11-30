@@ -19,6 +19,7 @@ import {
   buildWhatsAppUrl,
   defaultWhatsAppMessage,
   mapsDirectionsUrl,
+  officeTelHref,
   telHref,
   mailtoHref,
 } from "@/lib/links";
@@ -263,6 +264,16 @@ export function SiteFooter() {
                   <Phone className="size-3.5" />
                 </span>
                 <span>{contact.phoneDisplay}</span>
+              </a>
+
+              <a
+                href={officeTelHref}
+                className="group flex items-center gap-2.5 text-gray-300 hover:text-white transition-colors py-0.5"
+              >
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500/30 transition-colors">
+                  <Phone className="size-3.5" />
+                </span>
+                <span>Office: {contact.officePhoneDisplay}</span>
               </a>
 
               <a

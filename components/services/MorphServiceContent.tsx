@@ -75,7 +75,7 @@ export function MorphServiceContent({ service, detail }: MorphServiceContentProp
     },
     {
       title: "Quality Guarantee",
-      desc: "Strong, durable, and long-lasting construction with certified IS 456 concrete testing.",
+      desc: "Strong, durable, and long-lasting construction with certified Highest Standards concrete testing.",
     },
   ];
 

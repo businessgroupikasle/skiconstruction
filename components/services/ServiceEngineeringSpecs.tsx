@@ -9,7 +9,7 @@ import { Container } from "@/components/ui/Container";
 export function ServiceEngineeringSpecs() {
   const specs = [
     {
-      code: "IS 456:2000",
+      code: "Highest Standards",
       title: "Structural Concrete Compliance",
       desc: "All structural columns, beams, footings, and slabs follow Bureau of Indian Standards code of practice for plain and reinforced concrete.",
       icon: ShieldCheck,

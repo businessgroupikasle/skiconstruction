@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { contact } from "@/lib/brand";
-import { mailtoHref, telHref } from "@/lib/links";
+import { mailtoHref, officeTelHref, telHref } from "@/lib/links";
 
 /**
  * Contact Information Column
@@ -48,6 +48,12 @@ export function ContactDetails() {
                 className="text-base sm:text-lg font-bold text-[#11231a] hover:text-brand-primary transition-colors"
               >
                 {contact.phoneDisplay}
+              </a>
+              <a
+                href={officeTelHref}
+                className="text-sm sm:text-base font-bold text-[#11231a] hover:text-brand-primary transition-colors mt-0.5"
+              >
+                Office: {contact.officePhoneDisplay}
               </a>
             </div>
           </div>

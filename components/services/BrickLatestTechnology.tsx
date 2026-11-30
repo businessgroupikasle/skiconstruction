@@ -94,7 +94,7 @@ export function BrickLatestTechnology() {
                   <span className="text-xs font-bold text-brand-dark">AutoCAD & 3D BIM Precision</span>
                 </div>
                 <span className="text-[10px] font-mono font-bold text-brand-primary bg-brand-soft px-2.5 py-1 rounded-md border border-brand-line">
-                  IS 456
+                  Highest Standards
                 </span>
               </div>
             </div>

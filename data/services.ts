@@ -16,12 +16,12 @@ export const services: readonly Service[] = [
     slug: "building-construction",
     name: "Construction",
     summary:
-      "Turnkey residential and commercial building construction with supervised engineering quality, IS 456 compliance, and transparent stage-wise schedules.",
+      "Turnkey residential and commercial building construction with supervised engineering quality, Highest Standards compliance, and transparent stage-wise schedules.",
     description:
       "End-to-end turnkey building construction for individual houses, modern duplex villas, and commercial premises across Coimbatore and Kinathukadavu. We manage site preparation, structural RCC framework, masonry, services integration, and premium interior-exterior finishes with scheduled milestone oversight.",
     benefits: [
       "Supervised directly by Er. D. Satheeshkumar, Registered LBS Engineer",
-      "Reinforced concrete casting compliant with IS 456 standards",
+      "Reinforced concrete casting compliant with Highest Standards",
       "Transparent stage-wise BOQ billing and zero hidden costs",
       "Quality certified raw materials and verified concrete testing",
     ],
@@ -58,7 +58,7 @@ export const services: readonly Service[] = [
     summary:
       "Statutory building plan preparation and municipal submission led directly by a Registered LBS Engineer in full compliance with TNCDBR bylaws.",
     description:
-      "Statutory architectural drawing preparation and building permit documentation led by Er. D. Satheeshkumar, Registered LBS Engineer. We handle boundary verification, municipal setback rules, FSI calculations, and portal submissions for swift town panchayat and municipal corporation clearances.",
+      "Statutory architectural drawing preparation and building permit documentation led by Er. D. Satheeshkumar, Registered LBS. We handle boundary verification, setback rules, FSI calculations, and portal submissions for swift statutory plan clearances across Kinathukadavu and Coimbatore.",
     benefits: [
       "Direct certification by authorized Registered LBS Engineer",
       "Full compliance with Tamil Nadu Combined Building Rules (TNCDBR)",

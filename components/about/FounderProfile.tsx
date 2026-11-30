@@ -86,7 +86,7 @@ export function FounderProfile() {
             Direct civil engineering leadership from initial architectural drafting and soil investigation
             to structural concrete casting and final key handover. We eliminate contractor intermediaries,
             guaranteeing that every beam, column, and foundation is constructed strictly in compliance
-            with Bureau of Indian Standards (IS 456).
+            with the Highest Standards.
           </p>
 
           {/* Direct Contact Buttons */}

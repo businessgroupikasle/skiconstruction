@@ -12,7 +12,7 @@ export const homeFaqs: readonly HomeFaq[] = [
   {
     question: "Who leads and supervises construction projects at SKI Construction?",
     answer:
-      "All projects are led and personally supervised on site by Er. D. Satheeshkumar (DCE, BE), an authorized Registered LBS Engineer. This direct technical leadership ensures that every concrete pour, column rebar spacing, and masonry stage strictly adheres to Bureau of Indian Standards (IS 456) with zero subcontractor dilution.",
+      "All projects are led and personally supervised on site by Er. D. Satheeshkumar (DCE, BE), an authorized Registered LBS Engineer. This direct technical leadership ensures that every concrete pour, column rebar spacing, and masonry stage strictly adheres to the Highest Standards with zero subcontractor dilution.",
   },
   {
     question: "How does the LBS building plan approval process work in Coimbatore?",

@@ -13,17 +13,31 @@ import {
   Film,
   Folder,
   FolderOpen,
+  LayoutGrid,
   MapPin,
   Play,
   Video,
   X,
 } from "lucide-react";
-import type { GalleryItem, GalleryVideo } from "@/data/gallery";
+import {
+  type GalleryItem,
+  type GalleryVideo,
+} from "@/data/gallery";
+import { GalleryPhotoGrid } from "@/components/gallery/GalleryPhotoGrid";
 import { projectFolders, type ProjectFolder, type ProjectMediaFile } from "@/data/projectFolders";
 
-type MediaView = "folders" | "videos";
+type MediaView = "mosaic" | "folders" | "videos";
+
+const DUPLICATE_PHOTO_SRCS = new Set<string>([
+  "/projects/folders/ayudhapooja/IMG-20261019-WA0123.jpg",
+  "/projects/folders/ganesh-tharani-sk-garden/20251124_115246.jpg",
+  "/projects/folders/rs-road-site-kkd/20250620_103523.jpg",
+  "/projects/folders/site-no-27-senthor-kkd/20260526_105348.jpg",
+  "/projects/folders/sivaperumal-aishwarya-galaxy/20260721_115646.jpg",
+]);
 
 const views: readonly { id: MediaView; label: string; icon: LucideIcon }[] = [
+  { id: "mosaic", label: "All Images", icon: LayoutGrid },
   { id: "folders", label: "Project Folders", icon: Folder },
   { id: "videos", label: "Video Gallery", icon: Video },
 ];
@@ -31,6 +45,8 @@ const views: readonly { id: MediaView; label: string; icon: LucideIcon }[] = [
 interface GalleryExplorerProps {
   items?: readonly GalleryItem[];
   videos?: readonly GalleryVideo[];
+  folders?: readonly ProjectFolder[];
+  loosePhotos?: readonly ProjectMediaFile[];
 }
 
 function subscribeToHash(onChange: () => void) {
@@ -38,7 +54,12 @@ function subscribeToHash(onChange: () => void) {
   return () => window.removeEventListener("hashchange", onChange);
 }
 
-export function GalleryExplorer({ items, videos = [] }: GalleryExplorerProps) {
+export function GalleryExplorer({
+  items = [],
+  videos = [],
+  folders = projectFolders,
+  loosePhotos = [],
+}: GalleryExplorerProps) {
   const searchParams = useSearchParams();
   const hash = useSyncExternalStore(
     subscribeToHash,
@@ -46,6 +67,7 @@ export function GalleryExplorer({ items, videos = [] }: GalleryExplorerProps) {
     () => "",
   );
   const [chosenView, setChosenView] = useState<MediaView | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
 
   // Sync with URL parameters or hash
   const urlView = searchParams?.get("view") || searchParams?.get("tab");
@@ -55,8 +77,13 @@ export function GalleryExplorer({ items, videos = [] }: GalleryExplorerProps) {
     hash.toLowerCase() === "#project-videos" ||
     hash.toLowerCase() === "#video-gallery" ||
     hash.toLowerCase() === "#videos";
+  const isFoldersFromUrl =
+    urlView === "folders" ||
+    hash.toLowerCase() === "#folders" ||
+    hash.toLowerCase() === "#project-folders";
 
-  const view: MediaView = chosenView ?? (isVideoFromUrl ? "videos" : "folders");
+  const view: MediaView =
+    chosenView ?? (isVideoFromUrl ? "videos" : isFoldersFromUrl ? "folders" : "mosaic");
 
   useEffect(() => {
     const handleUrlState = () => {
@@ -73,6 +100,8 @@ export function GalleryExplorer({ items, videos = [] }: GalleryExplorerProps) {
         setChosenView("videos");
       } else if (v === "folders" || h === "#folders" || h === "#project-folders") {
         setChosenView("folders");
+      } else if (v === "mosaic" || h === "#mosaic" || h === "#photo-gallery") {
+        setChosenView("mosaic");
       }
     };
     handleUrlState();
@@ -99,9 +128,77 @@ export function GalleryExplorer({ items, videos = [] }: GalleryExplorerProps) {
   } | null>(null);
 
   const activeFolder = useMemo(
-    () => projectFolders.find((f) => f.id === activeFolderId),
-    [activeFolderId],
+    () => folders.find((f) => f.id === activeFolderId),
+    [folders, activeFolderId],
   );
+
+  const mosaicPhotos = useMemo(() => {
+    const seen = new Set<string>();
+    const combined: {
+      id: string;
+      src: string;
+      alt: string;
+      title: string;
+      subtitle: string;
+    }[] = [];
+
+    for (const item of items) {
+      if (!item.image.src.startsWith("/projects/")) continue;
+      if (DUPLICATE_PHOTO_SRCS.has(item.image.src) || seen.has(item.image.src)) continue;
+      seen.add(item.image.src);
+      combined.push({
+        id: item.id,
+        src: item.image.src,
+        alt: item.image.alt,
+        title: item.title,
+        subtitle: item.category,
+      });
+    }
+
+    loosePhotos.forEach((photo, idx) => {
+      if (DUPLICATE_PHOTO_SRCS.has(photo.src) || seen.has(photo.src)) return;
+      seen.add(photo.src);
+      combined.push({
+        id: `loose-photo-${idx}-${photo.name}`,
+        src: photo.src,
+        alt: `SKI Construction - ${photo.name}`,
+        title: photo.name,
+        subtitle: "Project Gallery",
+      });
+    });
+
+    for (const folder of folders) {
+      folder.photos.forEach((photo, idx) => {
+        if (DUPLICATE_PHOTO_SRCS.has(photo.src) || seen.has(photo.src)) return;
+        seen.add(photo.src);
+        combined.push({
+          id: `${folder.id}-mosaic-${idx}`,
+          src: photo.src,
+          alt: `${folder.name} - Site Photo ${idx + 1}`,
+          title: `${folder.name} - Photo #${idx + 1}`,
+          subtitle: folder.location,
+        });
+      });
+    }
+
+    return combined;
+  }, [items, folders, loosePhotos]);
+
+  const PHOTOS_PER_PAGE = 30;
+  const totalPages = Math.max(1, Math.ceil(mosaicPhotos.length / PHOTOS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedMosaicPhotos = useMemo(() => {
+    const start = (safePage - 1) * PHOTOS_PER_PAGE;
+    return mosaicPhotos.slice(start, start + PHOTOS_PER_PAGE);
+  }, [mosaicPhotos, safePage]);
+
+  const goToPage = (page: number) => {
+    const nextPage = Math.max(1, Math.min(totalPages, page));
+    setCurrentPage(nextPage);
+    if (typeof window !== "undefined") {
+      document.getElementById("photo-gallery")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
 
   return (
     <div className="flex flex-col gap-12 sm:gap-16">
@@ -126,7 +223,12 @@ export function GalleryExplorer({ items, videos = [] }: GalleryExplorerProps) {
                   setActiveFolderId(null);
                   setOpenSubFolder(null);
                   if (typeof window !== "undefined") {
-                    const newHash = id === "videos" ? "#video-gallery" : "#folders";
+                    const newHash =
+                      id === "videos"
+                        ? "#video-gallery"
+                        : id === "folders"
+                        ? "#folders"
+                        : "#photo-gallery";
                     window.history.replaceState(null, "", `/gallery?view=${id}${newHash}`);
                   }
                 }}
@@ -143,6 +245,81 @@ export function GalleryExplorer({ items, videos = [] }: GalleryExplorerProps) {
           })}
         </div>
       </nav>
+
+      {/* ========================================================================= */}
+      {/* 1B. ALL IMAGES GALLERY GRID VIEW                                          */}
+      {/* ========================================================================= */}
+      {view === "mosaic" && (
+        <section id="photo-gallery" aria-label="Project Photo Gallery" className="flex flex-col gap-8">
+          <div className="flex flex-col items-center text-center max-w-2xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-dark">
+              Built with precision, in every <span className="text-brand-primary">frame.</span>
+            </h2>
+            <p className="mt-2 text-sm text-brand-muted">
+              Showing {(safePage - 1) * PHOTOS_PER_PAGE + 1}–
+              {Math.min(safePage * PHOTOS_PER_PAGE, mosaicPhotos.length)} of {mosaicPhotos.length} project photographs. Click any photo to inspect in full resolution.
+            </p>
+          </div>
+
+          <GalleryPhotoGrid
+            photos={paginatedMosaicPhotos}
+            onSelectPhoto={(photo) =>
+              setActiveVideoModal({
+                src: photo.src,
+                title: photo.title,
+              })
+            }
+          />
+
+          {totalPages > 1 && (
+            <nav
+              aria-label="Gallery pagination"
+              className="flex flex-wrap items-center justify-center gap-2 pt-2"
+            >
+              <button
+                type="button"
+                onClick={() => goToPage(safePage - 1)}
+                disabled={safePage === 1}
+                aria-label="Previous page"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-brand-line bg-white px-4 py-2 text-xs sm:text-sm font-bold text-brand-dark shadow-2xs transition-colors hover:border-brand-primary hover:text-brand-primary disabled:cursor-not-allowed disabled:opacity-45"
+              >
+                <ChevronLeft className="size-4" />
+                <span>Prev</span>
+              </button>
+
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => {
+                const isCurrent = pageNum === safePage;
+                return (
+                  <button
+                    key={pageNum}
+                    type="button"
+                    onClick={() => goToPage(pageNum)}
+                    aria-current={isCurrent ? "page" : undefined}
+                    className={`inline-flex size-9 sm:size-10 cursor-pointer items-center justify-center rounded-full text-xs sm:text-sm font-bold transition-all ${
+                      isCurrent
+                        ? "bg-brand-primary text-white shadow-sm"
+                        : "border border-brand-line bg-white text-brand-dark hover:border-brand-primary hover:text-brand-primary"
+                    }`}
+                  >
+                    {pageNum}
+                  </button>
+                );
+              })}
+
+              <button
+                type="button"
+                onClick={() => goToPage(safePage + 1)}
+                disabled={safePage === totalPages}
+                aria-label="Next page"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-brand-line bg-white px-4 py-2 text-xs sm:text-sm font-bold text-brand-dark shadow-2xs transition-colors hover:border-brand-primary hover:text-brand-primary disabled:cursor-not-allowed disabled:opacity-45"
+              >
+                <span>Next</span>
+                <ChevronRight className="size-4" />
+              </button>
+            </nav>
+          )}
+        </section>
+      )}
 
       {/* ========================================================================= */}
       {/* 2. PROJECT FOLDERS VIEW (Authentic OS Folder / Album System)              */}
@@ -398,49 +575,22 @@ export function GalleryExplorer({ items, videos = [] }: GalleryExplorerProps) {
                     )}
                   </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
-                    {activeFolder.photos.slice(0, visiblePhotosCount).map((photo, idx) => (
-                      <div
-                        key={`photo-${idx}`}
-                        onClick={() =>
-                          setActiveVideoModal({
-                            src: photo.src,
-                            title: `${activeFolder.name} - Site Photo ${idx + 1}`,
-                          })
-                        }
-                        className="group relative aspect-4/3 overflow-hidden rounded-2xl bg-neutral-900 border border-brand-line/70 shadow-soft cursor-pointer hover:border-brand-primary/60 hover:shadow-card transition-all duration-300"
-                      >
-                        <Image
-                          src={photo.src}
-                          alt={`${activeFolder.name} photo`}
-                          fill
-                          sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
-                          className="object-cover transition-transform duration-500 group-hover:scale-106"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                        <div className="absolute top-3 left-3 flex items-center gap-1 rounded-full bg-black/60 backdrop-blur-md px-2.5 py-1 text-[0.68rem] font-bold text-white uppercase border border-white/20">
-                          <Camera className="size-3 text-brand-accent" />
-                          <span>Photo #{idx + 1}</span>
-                        </div>
-                        <div className="absolute bottom-3 inset-x-3 text-white text-xs font-semibold truncate opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                          {photo.name}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {activeFolder.photos.length > visiblePhotosCount && (
-                    <div className="flex justify-center pt-4">
-                      <button
-                        type="button"
-                        onClick={() => setVisiblePhotosCount((prev) => prev + 24)}
-                        className="inline-flex items-center gap-2 rounded-full border border-brand-line bg-white px-7 py-3 text-xs sm:text-sm font-bold text-brand-dark shadow-xs hover:border-brand-primary hover:text-brand-primary cursor-pointer transition-colors"
-                      >
-                        <Camera className="size-4 text-brand-primary" />
-                        <span>Load More Photos ({activeFolder.photos.length - visiblePhotosCount} remaining)</span>
-                      </button>
-                    </div>
-                  )}
+                  <GalleryPhotoGrid
+                    photos={activeFolder.photos
+                      .filter((photo) => !DUPLICATE_PHOTO_SRCS.has(photo.src))
+                      .map((photo, idx) => ({
+                        id: `${activeFolder.id}-photo-${idx}`,
+                        src: photo.src,
+                        alt: `${activeFolder.name} photo ${idx + 1}`,
+                        title: `${activeFolder.name} - Site Photo ${idx + 1}`,
+                      }))}
+                    onSelectPhoto={(photo) =>
+                      setActiveVideoModal({
+                        src: photo.src,
+                        title: photo.title,
+                      })
+                    }
+                  />
                 </div>
               )}
 
@@ -540,7 +690,7 @@ export function GalleryExplorer({ items, videos = [] }: GalleryExplorerProps) {
 
               {/* Folders Grid: Tactile Architectural Dossier & Multi-Media Stack Cards */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8">
-                {projectFolders.map((folder, idx) => (
+                {folders.map((folder, idx) => (
                   <div
                     key={folder.id}
                     onClick={() => setActiveFolderId(folder.id)}
@@ -776,11 +926,8 @@ export function GalleryExplorer({ items, videos = [] }: GalleryExplorerProps) {
             <div className="flex items-center justify-between border-b border-white/10 px-4 sm:px-5 py-3.5 text-white gap-3">
               <button
                 type="button"
-                onClick={() => {
-                  setActiveVideoModal(null);
-                  setChosenView("videos");
-                }}
-                aria-label="Back to Video Gallery"
+                onClick={() => setActiveVideoModal(null)}
+                aria-label="Back to Gallery"
                 className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 text-white px-3.5 py-1.5 text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0 border border-white/10 hover:border-emerald-400/50"
               >
                 <ArrowLeft className="size-4 text-emerald-400" />
@@ -791,10 +938,7 @@ export function GalleryExplorer({ items, videos = [] }: GalleryExplorerProps) {
               </h3>
               <button
                 type="button"
-                onClick={() => {
-                  setActiveVideoModal(null);
-                  setChosenView("videos");
-                }}
+                onClick={() => setActiveVideoModal(null)}
                 aria-label="Close"
                 className="flex size-9 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white cursor-pointer shrink-0"
               >
@@ -831,10 +975,7 @@ export function GalleryExplorer({ items, videos = [] }: GalleryExplorerProps) {
               <div className="relative flex max-h-[82vh] w-full items-center justify-center bg-black/50 p-2 sm:p-4">
                 <button
                   type="button"
-                  onClick={() => {
-                    setActiveVideoModal(null);
-                    setChosenView("videos");
-                  }}
+                  onClick={() => setActiveVideoModal(null)}
                   aria-label="Back to Gallery"
                   className="absolute top-4 left-4 z-30 inline-flex items-center gap-1.5 rounded-full bg-black/75 hover:bg-black/90 text-white px-3 py-1.5 text-xs font-bold backdrop-blur-md border border-white/25 shadow-lg transition-all cursor-pointer hover:scale-105"
                 >
@@ -852,16 +993,13 @@ export function GalleryExplorer({ items, videos = [] }: GalleryExplorerProps) {
             <div className="flex items-center justify-between border-t border-white/10 px-4 sm:px-5 py-3 bg-neutral-900/80">
               <button
                 type="button"
-                onClick={() => {
-                  setActiveVideoModal(null);
-                  setChosenView("videos");
-                }}
+                onClick={() => setActiveVideoModal(null)}
                 className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white hover:text-emerald-400 transition-colors cursor-pointer"
               >
                 <ArrowLeft className="size-4 text-emerald-400" />
-                <span>Back to Video Gallery</span>
+                <span>Back to Gallery</span>
               </button>
-              <span className="text-[11px] font-mono text-gray-400 hidden sm:inline">SKI Construction Verified Site Video</span>
+              <span className="text-[11px] font-mono text-gray-400 hidden sm:inline">SKI Construction Verified Site Media</span>
             </div>
           </div>
         </div>
