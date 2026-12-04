@@ -39,6 +39,7 @@ export function ProjectsExplorer() {
           {/* Button 1: Ongoing Projects */}
           <button
             type="button"
+            aria-pressed={activeTab === "ongoing"}
             onClick={() => setActiveTab("ongoing")}
             className={`group inline-flex items-center gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer ${
               activeTab === "ongoing"
@@ -73,6 +74,7 @@ export function ProjectsExplorer() {
           {/* Button 2: Completed Projects */}
           <button
             type="button"
+            aria-pressed={activeTab === "completed"}
             onClick={() => setActiveTab("completed")}
             className={`group inline-flex items-center gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer ${
               activeTab === "completed"

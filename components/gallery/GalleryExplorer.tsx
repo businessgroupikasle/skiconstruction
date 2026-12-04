@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -54,6 +54,55 @@ function subscribeToHash(onChange: () => void) {
   return () => window.removeEventListener("hashchange", onChange);
 }
 
+/** Lazily loads video metadata only when the card enters the viewport. */
+function LazyVideoThumb({ src }: { src: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <video
+      ref={ref}
+      src={inView ? `${src}#t=0.5` : undefined}
+      preload={inView ? "metadata" : "none"}
+      muted
+      playsInline
+      className="size-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-105"
+    />
+  );
+}
+
+function getCompactPages(current: number, total: number): (number | "ellipsis")[] {
+  if (total <= 7) {
+    return Array.from({ length: total }, (_, i) => i + 1);
+  }
+  const pages: (number | "ellipsis")[] = [1];
+  const start = Math.max(2, current - 1);
+  const end = Math.min(total - 1, current + 1);
+
+  if (start > 2) pages.push("ellipsis");
+  for (let p = start; p <= end; p++) pages.push(p);
+  if (end < total - 1) pages.push("ellipsis");
+
+  pages.push(total);
+  return pages;
+}
+
 export function GalleryExplorer({
   items = [],
   videos = [],
@@ -68,6 +117,7 @@ export function GalleryExplorer({
   );
   const [chosenView, setChosenView] = useState<MediaView | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
+  const [videoPage, setVideoPage] = useState(1);
 
   // Sync with URL parameters or hash
   const urlView = searchParams?.get("view") || searchParams?.get("tab");
@@ -142,8 +192,13 @@ export function GalleryExplorer({
       subtitle: string;
     }[] = [];
 
+    const hasLiveProjectPaths = folders.some((f) =>
+      f.photos.some((p) => p.src.startsWith("/projects/") && !p.src.startsWith("/projects/folders/")),
+    );
+
     for (const item of items) {
       if (!item.image.src.startsWith("/projects/")) continue;
+      if (hasLiveProjectPaths && item.image.src.startsWith("/projects/folders/")) continue;
       if (DUPLICATE_PHOTO_SRCS.has(item.image.src) || seen.has(item.image.src)) continue;
       seen.add(item.image.src);
       combined.push({
@@ -197,6 +252,22 @@ export function GalleryExplorer({
     setCurrentPage(nextPage);
     if (typeof window !== "undefined") {
       document.getElementById("photo-gallery")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const VIDEOS_PER_PAGE = 24;
+  const totalVideoPages = Math.max(1, Math.ceil(videos.length / VIDEOS_PER_PAGE));
+  const safeVideoPage = Math.min(videoPage, totalVideoPages);
+  const paginatedVideos = useMemo(() => {
+    const start = (safeVideoPage - 1) * VIDEOS_PER_PAGE;
+    return videos.slice(start, start + VIDEOS_PER_PAGE);
+  }, [videos, safeVideoPage]);
+
+  const goToVideoPage = (page: number) => {
+    const nextPage = Math.max(1, Math.min(totalVideoPages, page));
+    setVideoPage(nextPage);
+    if (typeof window !== "undefined") {
+      document.getElementById("project-videos")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
 
@@ -287,7 +358,19 @@ export function GalleryExplorer({
                 <span>Prev</span>
               </button>
 
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => {
+              {getCompactPages(safePage, totalPages).map((entry, idx) => {
+                if (entry === "ellipsis") {
+                  return (
+                    <span
+                      key={`ellipsis-${idx}`}
+                      aria-hidden="true"
+                      className="inline-flex size-9 sm:size-10 items-center justify-center text-xs sm:text-sm font-bold text-brand-muted select-none"
+                    >
+                      …
+                    </span>
+                  );
+                }
+                const pageNum = entry;
                 const isCurrent = pageNum === safePage;
                 return (
                   <button
@@ -451,6 +534,7 @@ export function GalleryExplorer({
                           src={activeFolder.photos[0]?.src || activeFolder.coverPhoto}
                           alt={`${activeFolder.name} photos folder`}
                           fill
+                          unoptimized
                           sizes="(min-width: 768px) 50vw, 100vw"
                           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                         />
@@ -517,6 +601,7 @@ export function GalleryExplorer({
                           src={activeFolder.videos[0]?.poster || activeFolder.coverPhoto}
                           alt={`${activeFolder.name} videos folder`}
                           fill
+                          unoptimized
                           sizes="(min-width: 768px) 50vw, 100vw"
                           className="object-cover opacity-90 transition-transform duration-700 ease-out group-hover:scale-105"
                         />
@@ -636,6 +721,7 @@ export function GalleryExplorer({
                           src={vid.poster || activeFolder.coverPhoto}
                           alt={`${activeFolder.name} video`}
                           fill
+                          unoptimized
                           sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
                           className="object-cover opacity-85 transition-transform duration-500 group-hover:scale-106"
                         />
@@ -748,6 +834,7 @@ export function GalleryExplorer({
                           src={folder.coverPhoto}
                           alt={folder.name}
                           fill
+                          unoptimized
                           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                           className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                         />
@@ -788,6 +875,7 @@ export function GalleryExplorer({
                                 src={folder.photos[1].src}
                                 alt={`${folder.name} preview 1`}
                                 fill
+                                unoptimized
                                 sizes="120px"
                                 className="object-cover group-hover:scale-105 transition-transform duration-500"
                               />
@@ -803,6 +891,7 @@ export function GalleryExplorer({
                                 src={folder.photos[2].src}
                                 alt={`${folder.name} preview 2`}
                                 fill
+                                unoptimized
                                 sizes="120px"
                                 className="object-cover group-hover:scale-105 transition-transform duration-500"
                               />
@@ -818,6 +907,7 @@ export function GalleryExplorer({
                                 src={folder.videos[0].poster || folder.coverPhoto}
                                 alt={`${folder.name} video preview`}
                                 fill
+                                unoptimized
                                 sizes="120px"
                                 className="object-cover opacity-85"
                               />
@@ -836,6 +926,7 @@ export function GalleryExplorer({
                                 src={folder.photos[3].src}
                                 alt={`${folder.name} preview 3`}
                                 fill
+                                unoptimized
                                 sizes="120px"
                                 className="object-cover group-hover:scale-105 transition-transform duration-500"
                               />
@@ -871,30 +962,35 @@ export function GalleryExplorer({
             <span aria-hidden="true" className="hidden h-px w-20 bg-brand-accent sm:block" />
           </div>
 
-          <ul className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 w-full min-w-0">
-            {videos.map((vid) => (
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 w-full min-w-0">
+            {paginatedVideos.map((vid) => (
               <li key={vid.id} className="w-full min-w-0">
                 <div
                   onClick={() =>
                     setActiveVideoModal({
                       src: vid.src,
                       title: vid.title,
-                      poster: vid.poster,
+                      poster: vid.poster || undefined,
                     })
                   }
                   className="group flex w-full min-w-0 flex-col overflow-hidden rounded-2xl border border-brand-line/80 bg-white text-left shadow-soft transition-all duration-300 hover:shadow-card hover:-translate-y-1 cursor-pointer"
                 >
                   <span className="relative block aspect-video w-full overflow-hidden bg-brand-dark">
-                    <Image
-                      src={vid.poster}
-                      alt={vid.title}
-                      fill
-                      sizes="(min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
-                      className="object-cover opacity-90 transition-transform duration-700 group-hover:scale-105"
-                    />
+                    {vid.poster ? (
+                      <Image
+                        src={vid.poster}
+                        alt={vid.title}
+                        fill
+                        unoptimized
+                        sizes="(min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
+                        className="object-cover opacity-90 transition-transform duration-700 group-hover:scale-105"
+                      />
+                    ) : (
+                      <LazyVideoThumb src={vid.src} />
+                    )}
                     <span className="absolute inset-0 flex items-center justify-center">
-                      <span className="flex size-14 items-center justify-center rounded-full bg-white/95 text-brand-primary shadow-xl transition-transform duration-300 group-hover:scale-115">
-                        <Play className="ml-0.5 size-6 fill-current" />
+                      <span className="flex size-11 items-center justify-center rounded-full bg-white/95 text-brand-primary shadow-xl transition-transform duration-300 group-hover:scale-115">
+                        <Play className="ml-0.5 size-5 fill-current" />
                       </span>
                     </span>
                   </span>
@@ -906,6 +1002,32 @@ export function GalleryExplorer({
               </li>
             ))}
           </ul>
+
+          {totalVideoPages > 1 && (
+            <nav aria-label="Video pagination" className="flex flex-wrap items-center justify-center gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => goToVideoPage(safeVideoPage - 1)}
+                disabled={safeVideoPage <= 1}
+                className="inline-flex items-center gap-1.5 rounded-full border border-brand-line bg-white px-4 py-2 text-xs font-bold text-brand-dark transition-colors hover:bg-brand-soft disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+              >
+                <ChevronLeft className="size-4" />
+                <span>Previous</span>
+              </button>
+              <span className="px-3 text-xs font-semibold text-brand-muted">
+                Page {safeVideoPage} of {totalVideoPages} ({videos.length} videos)
+              </span>
+              <button
+                type="button"
+                onClick={() => goToVideoPage(safeVideoPage + 1)}
+                disabled={safeVideoPage >= totalVideoPages}
+                className="inline-flex items-center gap-1.5 rounded-full border border-brand-line bg-white px-4 py-2 text-xs font-bold text-brand-dark transition-colors hover:bg-brand-soft disabled:opacity-40 disabled:pointer-events-none cursor-pointer"
+              >
+                <span>Next</span>
+                <ChevronRight className="size-4" />
+              </button>
+            </nav>
+          )}
         </section>
       )}
 
@@ -948,18 +1070,6 @@ export function GalleryExplorer({
 
             {/\.(mp4|webm|mov|m4v|ogg)$/i.test(activeVideoModal.src) ? (
               <div className="relative aspect-video w-full bg-black flex items-center justify-center">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveVideoModal(null);
-                    setChosenView("videos");
-                  }}
-                  aria-label="Back to Video Gallery"
-                  className="absolute top-3 left-3 z-30 inline-flex items-center gap-1.5 rounded-full bg-black/75 hover:bg-black/90 text-white px-3 py-1.5 text-xs font-bold backdrop-blur-md border border-white/25 shadow-lg transition-all cursor-pointer hover:scale-105"
-                >
-                  <ArrowLeft className="size-3.5 text-emerald-400" />
-                  <span>Back to Video Gallery</span>
-                </button>
                 <video
                   src={activeVideoModal.src}
                   poster={activeVideoModal.poster}
@@ -973,15 +1083,6 @@ export function GalleryExplorer({
               </div>
             ) : (
               <div className="relative flex max-h-[82vh] w-full items-center justify-center bg-black/50 p-2 sm:p-4">
-                <button
-                  type="button"
-                  onClick={() => setActiveVideoModal(null)}
-                  aria-label="Back to Gallery"
-                  className="absolute top-4 left-4 z-30 inline-flex items-center gap-1.5 rounded-full bg-black/75 hover:bg-black/90 text-white px-3 py-1.5 text-xs font-bold backdrop-blur-md border border-white/25 shadow-lg transition-all cursor-pointer hover:scale-105"
-                >
-                  <ArrowLeft className="size-3.5 text-emerald-400" />
-                  <span>Back to Gallery</span>
-                </button>
                 <img
                   src={activeVideoModal.src}
                   alt={activeVideoModal.title}
@@ -990,16 +1091,8 @@ export function GalleryExplorer({
               </div>
             )}
 
-            <div className="flex items-center justify-between border-t border-white/10 px-4 sm:px-5 py-3 bg-neutral-900/80">
-              <button
-                type="button"
-                onClick={() => setActiveVideoModal(null)}
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-white hover:text-emerald-400 transition-colors cursor-pointer"
-              >
-                <ArrowLeft className="size-4 text-emerald-400" />
-                <span>Back to Gallery</span>
-              </button>
-              <span className="text-[11px] font-mono text-gray-400 hidden sm:inline">SKI Construction Verified Site Media</span>
+            <div className="flex items-center justify-end border-t border-white/10 px-4 sm:px-5 py-3 bg-neutral-900/80">
+              <span className="text-[11px] font-mono text-gray-400">SKI Construction Verified Site Media</span>
             </div>
           </div>
         </div>

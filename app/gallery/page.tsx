@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default function GalleryPage() {
-  const { folders, loosePhotos } = getLiveProjectGalleryData();
+  const { folders, loosePhotos, videos } = getLiveProjectGalleryData();
 
   return (
     <article className="bg-[#fcfdfa] min-h-screen">
@@ -34,7 +34,7 @@ export default function GalleryPage() {
           <Suspense fallback={<div className="min-h-[400px]" />}>
             <GalleryExplorer
               items={galleryItems}
-              videos={galleryVideos}
+              videos={videos.length > 0 ? videos : galleryVideos}
               folders={folders}
               loosePhotos={loosePhotos}
             />

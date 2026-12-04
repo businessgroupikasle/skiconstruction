@@ -1,19 +1,33 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { ArchitecturalHero } from "@/components/home/ArchitecturalHero";
 import { AboutPreview } from "@/components/home/AboutPreview";
-import { ContactBanner } from "@/components/home/ContactBanner";
-import { GalleryPreview } from "@/components/home/GalleryPreview";
-import { HomeJourneySection } from "@/components/home/HomeJourneySection";
-import { TestimonialsSection } from "@/components/home/TestimonialsSection";
-import { ProjectArc } from "@/components/home/ProjectArc";
 import { ServicesShowcase } from "@/components/home/ServicesShowcase";
+import { HomeJourneySection } from "@/components/home/HomeJourneySection";
 import { StatisticsBand } from "@/components/home/StatisticsBand";
-import { WhyChooseUsSection } from "@/components/home/WhyChooseUsSection";
-import { HomeFaqSection } from "@/components/home/HomeFaqSection";
 import { HomeJsonLd } from "@/components/seo/HomeJsonLd";
 import { projects, stats } from "@/data/content";
 import { siteUrl } from "@/lib/site";
 import { brand } from "@/lib/brand";
+
+const ProjectArc = dynamic(
+  () => import("@/components/home/ProjectArc").then((m) => m.ProjectArc),
+);
+const GalleryPreview = dynamic(
+  () => import("@/components/home/GalleryPreview").then((m) => m.GalleryPreview),
+);
+const WhyChooseUsSection = dynamic(
+  () => import("@/components/home/WhyChooseUsSection").then((m) => m.WhyChooseUsSection),
+);
+const TestimonialsSection = dynamic(
+  () => import("@/components/home/TestimonialsSection").then((m) => m.TestimonialsSection),
+);
+const HomeFaqSection = dynamic(
+  () => import("@/components/home/HomeFaqSection").then((m) => m.HomeFaqSection),
+);
+const ContactBanner = dynamic(
+  () => import("@/components/home/ContactBanner").then((m) => m.ContactBanner),
+);
 
 export const metadata: Metadata = {
   title: "SKI Construction | Building Construction & Plan Approval in Coimbatore",

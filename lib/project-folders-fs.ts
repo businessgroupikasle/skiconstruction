@@ -1,4 +1,3 @@
-import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -6,6 +5,7 @@ import {
   type ProjectFolder,
   type ProjectMediaFile,
 } from "@/data/projectFolders";
+import type { GalleryVideo } from "@/data/gallery";
 
 const IMAGE_EXT_RE = /\.(jpg|jpeg|png|webp|avif)$/i;
 const VIDEO_EXT_RE = /\.(mp4|webm|mov|m4v)$/i;
@@ -17,10 +17,10 @@ function formatFolderName(slug: string): string {
     .trim();
 }
 
-function hashFile(filePath: string): string {
+function fileSignature(filePath: string): string {
   try {
-    const buf = fs.readFileSync(filePath);
-    return crypto.createHash("sha256").update(buf).digest("hex");
+    const stat = fs.statSync(filePath);
+    return `${stat.size}:${path.basename(filePath).toLowerCase()}`;
   } catch {
     return filePath;
   }
@@ -29,17 +29,46 @@ function hashFile(filePath: string): string {
 export interface LiveProjectGalleryData {
   folders: ProjectFolder[];
   loosePhotos: ProjectMediaFile[];
+  videos: GalleryVideo[];
+}
+
+function encodeWebPath(...segments: string[]): string {
+  return (
+    "/" +
+    segments
+      .flatMap((s) => s.split(/[\\/]+/))
+      .filter(Boolean)
+      .map(encodeURIComponent)
+      .join("/")
+  );
+}
+
+const IGNORED_PROJECT_DIRS = new Set(["folders", "videos", "videos_compressed"]);
+
+function formatVideoTitle(relPath: string): string {
+  const base = relPath.replace(/\.[^.]+$/, "").replace(/[\\/]+/g, " — ");
+  return base.replace(/[-_]+/g, " ").trim();
 }
 
 /**
- * Scans `public/projects/folders` at request time so any images or project
- * subfolders added on disk appear immediately on the Gallery page.
+ * Scans `public/projects` for project folders/images and `public/projects/videos`
+ * for gallery videos at request time so files on disk appear on the Gallery page.
  */
 export function getLiveProjectGalleryData(): LiveProjectGalleryData {
-  const rootDir = path.join(process.cwd(), "public", "projects", "folders");
-  if (!fs.existsSync(rootDir)) {
-    return { folders: [...staticProjectFolders], loosePhotos: [] };
+  const projectsRoot = path.join(process.cwd(), "public", "projects");
+  const legacyFoldersRoot = path.join(projectsRoot, "folders");
+  const rootDir = fs.existsSync(projectsRoot)
+    ? projectsRoot
+    : fs.existsSync(legacyFoldersRoot)
+      ? legacyFoldersRoot
+      : "";
+
+  if (!rootDir) {
+    return { folders: [...staticProjectFolders], loosePhotos: [], videos: [] };
   }
+
+  const isLegacyFolders = rootDir === legacyFoldersRoot;
+  const webPrefix = isLegacyFolders ? "/projects/folders" : "/projects";
 
   const metadataById = new Map<string, ProjectFolder>(
     staticProjectFolders.map((f) => [f.id, f]),
@@ -54,24 +83,25 @@ export function getLiveProjectGalleryData(): LiveProjectGalleryData {
   for (const entry of entries) {
     if (entry.isFile() && IMAGE_EXT_RE.test(entry.name)) {
       const fullPath = path.join(rootDir, entry.name);
-      const h = hashFile(fullPath);
+      const h = fileSignature(fullPath);
       if (seenHashes.has(h)) continue;
       seenHashes.add(h);
       loosePhotos.push({
         name: entry.name,
-        src: `/projects/folders/${entry.name}`,
+        src: encodeWebPath(webPrefix, entry.name),
       });
       continue;
     }
 
     if (!entry.isDirectory()) continue;
+    if (!isLegacyFolders && IGNORED_PROJECT_DIRS.has(entry.name.toLowerCase())) continue;
 
     const folderId = entry.name;
     const folderDir = path.join(rootDir, folderId);
     const meta = metadataById.get(folderId);
 
     const photos: ProjectMediaFile[] = [];
-    const videos: ProjectMediaFile[] = [];
+    const folderVideos: ProjectMediaFile[] = [];
 
     const walkMedia = (dir: string, relPrefix: string) => {
       for (const child of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -80,14 +110,14 @@ export function getLiveProjectGalleryData(): LiveProjectGalleryData {
         if (child.isDirectory()) {
           walkMedia(childFull, childRel);
         } else if (child.isFile()) {
-          const webSrc = `/projects/folders/${folderId}/${childRel}`;
+          const webSrc = encodeWebPath(webPrefix, folderId, childRel);
           if (IMAGE_EXT_RE.test(child.name)) {
-            const h = hashFile(childFull);
+            const h = fileSignature(childFull);
             if (seenHashes.has(h)) continue;
             seenHashes.add(h);
             photos.push({ name: child.name, src: webSrc });
           } else if (VIDEO_EXT_RE.test(child.name)) {
-            videos.push({ name: child.name, src: webSrc });
+            folderVideos.push({ name: child.name, src: webSrc });
           }
         }
       }
@@ -95,10 +125,10 @@ export function getLiveProjectGalleryData(): LiveProjectGalleryData {
 
     walkMedia(folderDir, "");
 
-    if (photos.length === 0 && videos.length === 0) continue;
+    if (photos.length === 0 && folderVideos.length === 0) continue;
 
     const defaultCover = photos[0]?.src ?? meta?.coverPhoto ?? "";
-    const videosWithPoster = videos.map((v) => ({
+    const videosWithPoster = folderVideos.map((v) => ({
       ...v,
       poster: defaultCover || undefined,
     }));
@@ -119,5 +149,37 @@ export function getLiveProjectGalleryData(): LiveProjectGalleryData {
     });
   }
 
-  return { folders, loosePhotos };
+  // Scan `public/projects/videos` for the Video Gallery tab
+  const videosDir = path.join(projectsRoot, "videos");
+  const videos: GalleryVideo[] = [];
+  if (fs.existsSync(videosDir)) {
+    const walkVideos = (dir: string, relPrefix: string) => {
+      const children = fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) =>
+        a.name.localeCompare(b.name),
+      );
+      for (const child of children) {
+        const childFull = path.join(dir, child.name);
+        const childRel = relPrefix ? `${relPrefix}/${child.name}` : child.name;
+        if (child.isDirectory()) {
+          walkVideos(childFull, childRel);
+        } else if (child.isFile() && VIDEO_EXT_RE.test(child.name)) {
+          const stem = child.name.replace(/\.[^.]+$/, "");
+          const matchingJpg = path.join(dir, `${stem}.jpg`);
+          const poster = fs.existsSync(matchingJpg)
+            ? encodeWebPath("projects", "videos", relPrefix, `${stem}.jpg`)
+            : "";
+          videos.push({
+            id: `video-${videos.length + 1}`,
+            title: formatVideoTitle(childRel),
+            category: "Construction",
+            src: encodeWebPath("projects", "videos", childRel),
+            poster,
+          });
+        }
+      }
+    };
+    walkVideos(videosDir, "");
+  }
+
+  return { folders, loosePhotos, videos };
 }

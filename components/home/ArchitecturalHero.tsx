@@ -102,7 +102,7 @@ export function ArchitecturalHero() {
     const rect = sticky.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const targetWidth = Math.round(rect.width * dpr);
     const targetHeight = Math.round(rect.height * dpr);
 
@@ -220,6 +220,35 @@ export function ArchitecturalHero() {
 
     // 1. Immediately preload frame 0 and set initial canvas size
     updateCanvasSize();
+    let idleTimerId: ReturnType<typeof setTimeout> | null = null;
+    let idleCallbackId: number | null = null;
+    let preloadStarted = false;
+
+    const startBackgroundPreload = () => {
+      if (preloadStarted || !isMountedRef.current) return;
+      preloadStarted = true;
+
+      // Load key landmark frames for instant scrub responsiveness
+      const landmarkFrames = [15, 30, 45, 60, 75, 90, 101];
+      landmarkFrames.forEach((idx) => loadSingleImage(idx));
+
+      if (!reducedMotion) {
+        let currentBatchStart = 1;
+        const loadBatches = () => {
+          if (!isMountedRef.current) return;
+          const end = Math.min(TOTAL_FRAMES, currentBatchStart + 6);
+          for (let i = currentBatchStart; i < end; i++) {
+            loadSingleImage(i);
+          }
+          currentBatchStart = end;
+          if (currentBatchStart < TOTAL_FRAMES) {
+            setTimeout(loadBatches, 80);
+          }
+        };
+        setTimeout(loadBatches, 120);
+      }
+    };
+
     loadSingleImage(0).then((firstImg) => {
       if (firstImg && isMountedRef.current) {
         setFirstFrameLoaded(true);
@@ -227,26 +256,19 @@ export function ArchitecturalHero() {
         renderFrameAtIndex(0);
       }
 
-      // 2. High-Priority Preload Pipeline:
-      // Load key landmark frames for instant scrub responsiveness
-      const landmarkFrames = [0, 15, 30, 45, 60, 75, 90, 101];
-      landmarkFrames.forEach((idx) => loadSingleImage(idx));
+      // Defer background frame preloading until after window 'load' + idle so initial load, LCP, fonts & hydration finish first
+      const scheduleIdlePreload = () => {
+        if ("requestIdleCallback" in globalThis) {
+          idleCallbackId = globalThis.requestIdleCallback(startBackgroundPreload, { timeout: 1500 });
+        } else {
+          idleTimerId = setTimeout(startBackgroundPreload, 400);
+        }
+      };
 
-      // Load remaining frames in fast sequential batches
-      if (!reducedMotion) {
-        let currentBatchStart = 1;
-        const loadBatches = () => {
-          if (!isMountedRef.current) return;
-          const end = Math.min(TOTAL_FRAMES, currentBatchStart + 16);
-          for (let i = currentBatchStart; i < end; i++) {
-            loadSingleImage(i);
-          }
-          currentBatchStart = end;
-          if (currentBatchStart < TOTAL_FRAMES) {
-            setTimeout(loadBatches, 30);
-          }
-        };
-        setTimeout(loadBatches, 60);
+      if (document.readyState === "complete") {
+        scheduleIdlePreload();
+      } else {
+        window.addEventListener("load", scheduleIdlePreload, { once: true });
       }
     });
 
@@ -316,6 +338,10 @@ export function ArchitecturalHero() {
 
     return () => {
       isMountedRef.current = false;
+      if (idleTimerId !== null) clearTimeout(idleTimerId);
+      if (idleCallbackId !== null && "cancelIdleCallback" in globalThis) {
+        globalThis.cancelIdleCallback(idleCallbackId);
+      }
       resizeObserver.disconnect();
       window.removeEventListener("scroll", handleScroll);
       if (rafScrollIdRef.current !== null) {
@@ -356,24 +382,6 @@ export function ArchitecturalHero() {
           aria-hidden="true"
           className="absolute inset-0 block pointer-events-none contrast-[1.04] saturate-[1.03]"
           style={{ imageRendering: "auto" }}
-        />
-
-        {/* Balanced Left Gradient Overlay: Cinematic deep scrim that guarantees ultra-sharp contrast for text */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-transparent pointer-events-none"
-        />
-
-        {/* Bottom Ambient Gradient for Depth */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/50 via-black/20 to-transparent pointer-events-none"
-        />
-
-        {/* Bottom-Right Soft Botanical Vignette (smoothly conceals corner watermark blur) */}
-        <div
-          aria-hidden="true"
-          className="absolute -right-10 -bottom-10 w-[420px] h-80 bg-gradient-to-tl from-black/70 via-black/25 to-transparent blur-2xl pointer-events-none z-10"
         />
 
         {/* Bottom-Right Floating Engineering Accreditation Badge */}

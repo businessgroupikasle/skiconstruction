@@ -6,18 +6,19 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
+  Building,
   Camera,
   ChevronLeft,
   ChevronRight,
-  Compass,
   Eye,
+  FileCheck,
   Film,
+  KeyRound,
   Maximize2,
+  MessageCircle,
   Pause,
   PencilRuler,
   Play,
-  Rocket,
-  ShieldCheck,
   Volume2,
   VolumeX,
   X,
@@ -148,10 +149,11 @@ export const curatedMediaItems: readonly CarouselMediaItem[] = [
 ];
 
 const processSteps = [
-  { step: "#01", title: "Strategy & Planning", icon: Compass },
-  { step: "#02", title: "Design & Development", icon: PencilRuler },
-  { step: "#03", title: "Launch & Growth", icon: Rocket },
-  { step: "#04", title: "Ongoing Support", icon: ShieldCheck },
+  { step: "#01", title: "Consultation", icon: MessageCircle },
+  { step: "#02", title: "Design & 3D", icon: PencilRuler },
+  { step: "#03", title: "Approvals & Quotation", icon: FileCheck },
+  { step: "#04", title: "Construction", icon: Building },
+  { step: "#05", title: "Handover", icon: KeyRound },
 ] as const;
 
 type FilterMode = "all" | "video" | "image";
@@ -178,7 +180,14 @@ function CarouselCard({
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isMuted, setIsMuted] = useState(false);
+  const [hasActivated, setHasActivated] = useState(false);
   const isVideo = item.type === "video";
+
+  useEffect(() => {
+    if (isPlaying && !hasActivated) {
+      setHasActivated(true);
+    }
+  }, [isPlaying, hasActivated]);
 
   useEffect(() => {
     if (!isVideo || !videoRef.current) return;
@@ -241,8 +250,8 @@ function CarouselCard({
         draggable={false}
       />
 
-      {/* HTML5 Video for Direct In-Layout Playback */}
-      {isVideo && (
+      {/* HTML5 Video for Direct In-Layout Playback (mounted only when activated) */}
+      {isVideo && (hasActivated || isPlaying) && (
         <video
           ref={videoRef}
           src={item.src}
@@ -837,7 +846,7 @@ export function GalleryPreview() {
       {/* 3. 4-Step Engineering & Delivery Process Cards with Connecting Lines      */}
       {/* ========================================================================= */}
       <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 mt-6 sm:mt-10 lg:mt-12">
-        <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
           {processSteps.map((step, index) => {
             const Icon = step.icon;
             return (

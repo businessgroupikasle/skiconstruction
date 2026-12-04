@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($tools = \"C:\\\\Users\\\\ADMINI~1\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\fdff6f8a423d3d8f\\\\8040539d-7c64-41ea-bbad-d97b170af940\\\\scratchpad\\\\tools\"; $fp=\"$tools\\\\node_modules\\\\ffprobe-static\\\\bin\\\\win32\\\\x64\\\\ffprobe.exe\"; Get-ChildItem -LiteralPath \"D:\\\\S.K.I CONSTRUCTION\" -Recurse -File | Where-Object { $_.Extension -match '^\\\\.\\(mp4|mov\\)$' } | ForEach-Object { $s = \\(& $fp -v error -select_streams v:0 -show_entries stream=codec_name,width,height,pix_fmt,color_transfer,color_primaries -of csv=p=0 $_.FullName\\) -join ' '; if \\($s -match 'hevc|smpte2084|arib|10le|2160'\\) { \"$\\($_.Name\\) | $\\([math]::Round\\($_.Length/1MB\\)\\) MB | $s\" } }; & $fp -hide_banner -version | Select-Object -First 1)"
+    ]
+  }
+}

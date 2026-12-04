@@ -1,17 +1,27 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { PageHero } from "@/components/ui/PageHero";
 import { WhoWeAre } from "@/components/about/WhoWeAre";
 import { CompanyHighlights } from "@/components/about/CompanyHighlights";
 import { MissionVision } from "@/components/about/MissionVision";
 import { AboutStory } from "@/components/about/AboutStory";
-import { CoreValues } from "@/components/about/CoreValues";
-import { AboutApproach } from "@/components/about/AboutApproach";
-import { AboutFaqs } from "@/components/about/AboutFaqs";
-import { AboutCta } from "@/components/about/AboutCta";
 import { AboutJsonLd } from "@/components/about/AboutJsonLd";
 import { Container } from "@/components/ui/Container";
 import { brand } from "@/lib/brand";
 import { siteUrl } from "@/lib/site";
+
+const CoreValues = dynamic(() =>
+  import("@/components/about/CoreValues").then((m) => m.CoreValues),
+);
+const AboutApproach = dynamic(() =>
+  import("@/components/about/AboutApproach").then((m) => m.AboutApproach),
+);
+const AboutFaqs = dynamic(() =>
+  import("@/components/about/AboutFaqs").then((m) => m.AboutFaqs),
+);
+const AboutCta = dynamic(() =>
+  import("@/components/about/AboutCta").then((m) => m.AboutCta),
+);
 
 export const metadata: Metadata = {
   title: "About SKI Construction | Engineering & Builders in Coimbatore",

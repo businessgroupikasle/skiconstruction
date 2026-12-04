@@ -100,9 +100,9 @@ export function ServiceJsonLd({ service, faqs }: ServiceJsonLdProps) {
     })),
   };
 
-  const schemaArray = [breadcrumbData, serviceData];
+  const schemaArray: Record<string, unknown>[] = [breadcrumbData, serviceData];
   if (faqs && faqs.length > 0) {
-    schemaArray.push(faqData as any);
+    schemaArray.push(faqData);
   }
 
   return (

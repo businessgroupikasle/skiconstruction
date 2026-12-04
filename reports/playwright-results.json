@@ -1,0 +1,1957 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\Project\\skiconstruction\\node_modules\\@playwright\\test\\cli.js",
+      "test"
+    ],
+    "configFile": "D:\\Project\\skiconstruction\\playwright.config.ts",
+    "rootDir": "D:/Project/skiconstruction/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 4
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/Project/skiconstruction/reports/test-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "D:/Project/skiconstruction/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\Project\\skiconstruction\\reports\\test-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 4
+        },
+        "name": "chromium",
+        "testDir": "D:\\Project\\skiconstruction\\tests",
+        "snapshotDir": "D:\\Project\\skiconstruction\\tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "https://skiconstruction.vercel.app",
+          "trace": "on-first-retry",
+          "screenshot": "only-on-failure",
+          "ignoreHTTPSErrors": false,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "reports/playwright-html",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "reports/playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 4,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "qa-suite.spec.ts",
+      "file": "qa-suite.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "1. HTTP Status, Routing, Console & Network Integrity",
+          "file": "qa-suite.spec.ts",
+          "line": 56,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Route / loads cleanly with 200 and zero console/network errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12121,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:14:50.372Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-79df978ebe6692f5993e",
+              "file": "qa-suite.spec.ts",
+              "line": 58,
+              "column": 5
+            },
+            {
+              "title": "Route /about loads cleanly with 200 and zero console/network errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 9772,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:14:50.557Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-6c8161ee605a0684a272",
+              "file": "qa-suite.spec.ts",
+              "line": 58,
+              "column": 5
+            },
+            {
+              "title": "Route /services loads cleanly with 200 and zero console/network errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 9241,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:14:49.953Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-dd9cc3e5cef5e1d0ffd6",
+              "file": "qa-suite.spec.ts",
+              "line": 58,
+              "column": 5
+            },
+            {
+              "title": "Route /projects loads cleanly with 200 and zero console/network errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 9397,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:14:50.422Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-ed9a5c3eae9822744191",
+              "file": "qa-suite.spec.ts",
+              "line": 58,
+              "column": 5
+            },
+            {
+              "title": "Route /gallery loads cleanly with 200 and zero console/network errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 10876,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:15:01.481Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-d3b17a3531b841b66312",
+              "file": "qa-suite.spec.ts",
+              "line": 58,
+              "column": 5
+            },
+            {
+              "title": "Route /contact loads cleanly with 200 and zero console/network errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5139,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:15:01.514Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-fa7205f1b059d1dc1ab1",
+              "file": "qa-suite.spec.ts",
+              "line": 58,
+              "column": 5
+            },
+            {
+              "title": "Route /privacy-policy loads cleanly with 200 and zero console/network errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 4099,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:15:01.538Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-cbcbceaadfd7e3a37d12",
+              "file": "qa-suite.spec.ts",
+              "line": 58,
+              "column": 5
+            },
+            {
+              "title": "Route /terms-and-conditions loads cleanly with 200 and zero console/network errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2915,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:15:04.357Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-dc2f998f971733be9683",
+              "file": "qa-suite.spec.ts",
+              "line": 58,
+              "column": 5
+            },
+            {
+              "title": "Route /sitemap loads cleanly with 200 and zero console/network errors",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 5827,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:15:05.659Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-73638659b8b26a6a4f2f",
+              "file": "qa-suite.spec.ts",
+              "line": 58,
+              "column": 5
+            },
+            {
+              "title": "Service detail /services/building-construction loads cleanly",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6076,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:15:06.671Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-387523da97e839c3b136",
+              "file": "qa-suite.spec.ts",
+              "line": 71,
+              "column": 5
+            },
+            {
+              "title": "Service detail /services/construction-consulting loads cleanly",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 43387,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:15:07.294Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-9040c3c3ad2ccae1b62b",
+              "file": "qa-suite.spec.ts",
+              "line": 71,
+              "column": 5
+            },
+            {
+              "title": "Service detail /services/lbs-plan-approval loads cleanly",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 6590,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:15:11.520Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-dadf7bb5072263fe0ee9",
+              "file": "qa-suite.spec.ts",
+              "line": 71,
+              "column": 5
+            },
+            {
+              "title": "Service detail /services/vastu-plan loads cleanly",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 4714,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:15:12.375Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-2d72ecc02e089ad4821e",
+              "file": "qa-suite.spec.ts",
+              "line": 71,
+              "column": 5
+            },
+            {
+              "title": "Service detail /services/3d-elevation-design loads cleanly",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 8398,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:15:12.773Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-7c12a2eb7f9300bea572",
+              "file": "qa-suite.spec.ts",
+              "line": 71,
+              "column": 5
+            },
+            {
+              "title": "Service detail /services/bank-loan-estimate loads cleanly",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 8175,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:15:17.104Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-76fdb5391c52807673a9",
+              "file": "qa-suite.spec.ts",
+              "line": 71,
+              "column": 5
+            },
+            {
+              "title": "Service detail /services/dtcp-lpa-approval loads cleanly",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 7717,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:15:18.146Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-020193ebf0bad0f59f29",
+              "file": "qa-suite.spec.ts",
+              "line": 71,
+              "column": 5
+            },
+            {
+              "title": "Service detail /services/real-estate loads cleanly",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 6539,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:15:21.192Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-831df08a5ae33368378c",
+              "file": "qa-suite.spec.ts",
+              "line": 71,
+              "column": 5
+            },
+            {
+              "title": "Legacy redirects, robots.txt, sitemap.xml, and 404 handling work",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 440,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:15:25.297Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-097815623998b9539a01",
+              "file": "qa-suite.spec.ts",
+              "line": 83,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "2. Security Headers & Sensitive Information Audit",
+          "file": "qa-suite.spec.ts",
+          "line": 100,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Check HTTPS, headers (using response.headers()), and no sensitive info leaks",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "security-headers-missing",
+                      "description": "content-security-policy, x-frame-options, x-content-type-options, referrer-policy, permissions-policy"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "failed",
+                      "duration": 146,
+                      "error": {
+                        "message": "Error: Missing security headers: content-security-policy, x-frame-options, x-content-type-options, referrer-policy, permissions-policy\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"content-security-policy\",\u001b[39m\n\u001b[31m+   \"x-frame-options\",\u001b[39m\n\u001b[31m+   \"x-content-type-options\",\u001b[39m\n\u001b[31m+   \"referrer-policy\",\u001b[39m\n\u001b[31m+   \"permissions-policy\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                        "stack": "Error: Missing security headers: content-security-policy, x-frame-options, x-content-type-options, referrer-policy, permissions-policy\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"content-security-policy\",\u001b[39m\n\u001b[31m+   \"x-frame-options\",\u001b[39m\n\u001b[31m+   \"x-content-type-options\",\u001b[39m\n\u001b[31m+   \"referrer-policy\",\u001b[39m\n\u001b[31m+   \"permissions-policy\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at D:\\Project\\skiconstruction\\tests\\qa-suite.spec.ts:133:102",
+                        "location": {
+                          "file": "D:\\Project\\skiconstruction\\tests\\qa-suite.spec.ts",
+                          "column": 102,
+                          "line": 133
+                        },
+                        "snippet": " \u001b[90m 131 |\u001b[39m     expect(html)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[35m/sk_live_|AIzaSy|BEGIN RSA PRIVATE KEY|NEXT_PRIVATE_/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 132 |\u001b[39m     \u001b[90m// Ensure all security headers are present\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 133 |\u001b[39m     expect(missingSecurityHeaders\u001b[33m,\u001b[39m \u001b[32m`Missing security headers: ${missingSecurityHeaders.join(\", \")}`\u001b[39m)\u001b[33m.\u001b[39mtoEqual([])\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                                      \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 134 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 135 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 136 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\Project\\skiconstruction\\tests\\qa-suite.spec.ts",
+                            "column": 102,
+                            "line": 133
+                          },
+                          "message": "Error: Missing security headers: content-security-policy, x-frame-options, x-content-type-options, referrer-policy, permissions-policy\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"content-security-policy\",\u001b[39m\n\u001b[31m+   \"x-frame-options\",\u001b[39m\n\u001b[31m+   \"x-content-type-options\",\u001b[39m\n\u001b[31m+   \"referrer-policy\",\u001b[39m\n\u001b[31m+   \"permissions-policy\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  131 |     expect(html).not.toMatch(/sk_live_|AIzaSy|BEGIN RSA PRIVATE KEY|NEXT_PRIVATE_/);\n  132 |     // Ensure all security headers are present\n> 133 |     expect(missingSecurityHeaders, `Missing security headers: ${missingSecurityHeaders.join(\", \")}`).toEqual([]);\n      |                                                                                                      ^\n  134 |   });\n  135 | });\n  136 |\n    at D:\\Project\\skiconstruction\\tests\\qa-suite.spec.ts:133:102"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:15:25.751Z",
+                      "annotations": [
+                        {
+                          "type": "security-headers-missing",
+                          "description": "content-security-policy, x-frame-options, x-content-type-options, referrer-policy, permissions-policy"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\Project\\skiconstruction\\reports\\test-artifacts\\qa-suite-2-Security-Header-0c330-and-no-sensitive-info-leaks-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\Project\\skiconstruction\\tests\\qa-suite.spec.ts",
+                        "column": 102,
+                        "line": 133
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-1a78b47402eadeace86f",
+              "file": "qa-suite.spec.ts",
+              "line": 101,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "3. Images, Media & Internal Links Verification",
+          "file": "qa-suite.spec.ts",
+          "line": 137,
+          "column": 6,
+          "specs": [
+            {
+              "title": "All visible images load properly on /",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 3,
+                      "status": "timedOut",
+                      "duration": 46006,
+                      "error": {
+                        "message": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m",
+                        "stack": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "message": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m"
+                        },
+                        {
+                          "location": {
+                            "file": "D:\\Project\\skiconstruction\\tests\\qa-suite.spec.ts",
+                            "column": 39,
+                            "line": 143
+                          },
+                          "message": "Error: page.evaluate: Test timeout of 45000ms exceeded.\n\n  141 |       await page.waitForLoadState(\"networkidle\").catch(() => {});\n  142 |\n> 143 |       const brokenImages = await page.evaluate(async () => {\n      |                                       ^\n  144 |         const imgs = Array.from(document.querySelectorAll(\"img\"));\n  145 |         const broken: { src: string; alt: string }[] = [];\n  146 |         for (const img of imgs) {\n    at D:\\Project\\skiconstruction\\tests\\qa-suite.spec.ts:143:39"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:15:25.880Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\Project\\skiconstruction\\reports\\test-artifacts\\qa-suite-3-Images-Media-In-4454c-le-images-load-properly-on--chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\Project\\skiconstruction\\reports\\test-artifacts\\qa-suite-3-Images-Media-In-4454c-le-images-load-properly-on--chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-c980c787d36ed8096670",
+              "file": "qa-suite.spec.ts",
+              "line": 139,
+              "column": 5
+            },
+            {
+              "title": "All visible images load properly on /about",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 18841,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:15:27.755Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-bf03c438fad6c8be0812",
+              "file": "qa-suite.spec.ts",
+              "line": 139,
+              "column": 5
+            },
+            {
+              "title": "All visible images load properly on /services",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5685,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:15:46.636Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-194ad7b5805496695197",
+              "file": "qa-suite.spec.ts",
+              "line": 139,
+              "column": 5
+            },
+            {
+              "title": "All visible images load properly on /projects",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6279,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:15:50.708Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-47969799c96be44ce147",
+              "file": "qa-suite.spec.ts",
+              "line": 139,
+              "column": 5
+            },
+            {
+              "title": "All visible images load properly on /gallery",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 7000,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:15:52.341Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-be3dd59cddd44bffee7f",
+              "file": "qa-suite.spec.ts",
+              "line": 139,
+              "column": 5
+            },
+            {
+              "title": "All visible images load properly on /contact",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3961,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:15:57.008Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-6a71c53e4a9890a0d3c8",
+              "file": "qa-suite.spec.ts",
+              "line": 139,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "4. Forms & Validation Testing",
+          "file": "qa-suite.spec.ts",
+          "line": 167,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Contact form validates required fields, rejects invalid name/phone/email, and submits cleanly",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 4064,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:15:59.367Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-7d09f092b2e3f8a42863",
+              "file": "qa-suite.spec.ts",
+              "line": 168,
+              "column": 3
+            },
+            {
+              "title": "Service detail page interactive sidebar and FAQ accordion work",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1677,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:16:00.988Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-f1287c5de5579f076cd2",
+              "file": "qa-suite.spec.ts",
+              "line": 211,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "5. Interactive Features & Navigation",
+          "file": "qa-suite.spec.ts",
+          "line": 224,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Projects page Ongoing/Completed toggle works",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 13250,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: /Completed Projects/i })\nExpected: \u001b[32m\"true\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('button', { name: /Completed Projects/i }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /Completed Projects/i })\u001b[22m\n\u001b[2m    21 × locator resolved to <button type=\"button\" class=\"group inline-flex items-center gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer bg-gradient-to-r from-[#153D16] via-[#245e1a] to-brand-primary text-white shadow-sm shadow-brand-primary/30\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"null\"\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: /Completed Projects/i })\nExpected: \u001b[32m\"true\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('button', { name: /Completed Projects/i }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /Completed Projects/i })\u001b[22m\n\u001b[2m    21 × locator resolved to <button type=\"button\" class=\"group inline-flex items-center gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer bg-gradient-to-r from-[#153D16] via-[#245e1a] to-brand-primary text-white shadow-sm shadow-brand-primary/30\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"null\"\u001b[22m\n\n    at D:\\Project\\skiconstruction\\tests\\qa-suite.spec.ts:233:32",
+                        "location": {
+                          "file": "D:\\Project\\skiconstruction\\tests\\qa-suite.spec.ts",
+                          "column": 32,
+                          "line": 233
+                        },
+                        "snippet": " \u001b[90m 231 |\u001b[39m     \u001b[36mawait\u001b[39m expect(completedBtn)\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 232 |\u001b[39m     \u001b[36mawait\u001b[39m completedBtn\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 233 |\u001b[39m     \u001b[36mawait\u001b[39m expect(completedBtn)\u001b[33m.\u001b[39mtoHaveAttribute(\u001b[32m\"aria-pressed\"\u001b[39m\u001b[33m,\u001b[39m \u001b[32m\"true\"\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 234 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 235 |\u001b[39m\n \u001b[90m 236 |\u001b[39m   test(\u001b[32m\"Gallery page view switch and filters work\"\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page }) \u001b[33m=>\u001b[39m {"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "D:\\Project\\skiconstruction\\tests\\qa-suite.spec.ts",
+                            "column": 32,
+                            "line": 233
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveAttribute\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: /Completed Projects/i })\nExpected: \u001b[32m\"true\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveAttribute\" getByRole('button', { name: /Completed Projects/i }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: /Completed Projects/i })\u001b[22m\n\u001b[2m    21 × locator resolved to <button type=\"button\" class=\"group inline-flex items-center gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer bg-gradient-to-r from-[#153D16] via-[#245e1a] to-brand-primary text-white shadow-sm shadow-brand-primary/30\">…</button>\u001b[22m\n\u001b[2m       - unexpected value \"null\"\u001b[22m\n\n\n  231 |     await expect(completedBtn).toBeVisible();\n  232 |     await completedBtn.click();\n> 233 |     await expect(completedBtn).toHaveAttribute(\"aria-pressed\", \"true\");\n      |                                ^\n  234 |   });\n  235 |\n  236 |   test(\"Gallery page view switch and filters work\", async ({ page }) => {\n    at D:\\Project\\skiconstruction\\tests\\qa-suite.spec.ts:233:32"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:16:02.685Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "D:\\Project\\skiconstruction\\reports\\test-artifacts\\qa-suite-5-Interactive-Fea-7ae28-oing-Completed-toggle-works-chromium\\test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "D:\\Project\\skiconstruction\\reports\\test-artifacts\\qa-suite-5-Interactive-Fea-7ae28-oing-Completed-toggle-works-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "D:\\Project\\skiconstruction\\tests\\qa-suite.spec.ts",
+                        "column": 32,
+                        "line": 233
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-1b409957487e26f227ce",
+              "file": "qa-suite.spec.ts",
+              "line": 225,
+              "column": 3
+            },
+            {
+              "title": "Gallery page view switch and filters work",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5302,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:16:03.470Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-9872e740dfd7305a3fc2",
+              "file": "qa-suite.spec.ts",
+              "line": 236,
+              "column": 3
+            },
+            {
+              "title": "Mobile navigation opens, navigates, and closes with Escape",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 3467,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:16:12.972Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-2dd8c7e235353f38d446",
+              "file": "qa-suite.spec.ts",
+              "line": 248,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "6. Responsive Layout & Overflow Testing (10 Viewports)",
+          "file": "qa-suite.spec.ts",
+          "line": 264,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Viewport 320px has zero horizontal overflow on key pages",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 10761,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:16:08.798Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-87eeddf958619392399c",
+              "file": "qa-suite.spec.ts",
+              "line": 266,
+              "column": 5
+            },
+            {
+              "title": "Viewport 375px has zero horizontal overflow on key pages",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 12842,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:16:17.711Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-906a06b9da5da5c92150",
+              "file": "qa-suite.spec.ts",
+              "line": 266,
+              "column": 5
+            },
+            {
+              "title": "Viewport 390px has zero horizontal overflow on key pages",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 11916,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:16:19.599Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-262d0d459b86d7f82d2f",
+              "file": "qa-suite.spec.ts",
+              "line": 266,
+              "column": 5
+            },
+            {
+              "title": "Viewport 430px has zero horizontal overflow on key pages",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 10837,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:16:30.571Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-12ece1ad155e0925c63c",
+              "file": "qa-suite.spec.ts",
+              "line": 266,
+              "column": 5
+            },
+            {
+              "title": "Viewport 768px has zero horizontal overflow on key pages",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 11339,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:16:31.532Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-b50b4e3a8f6cfa884fa1",
+              "file": "qa-suite.spec.ts",
+              "line": 266,
+              "column": 5
+            },
+            {
+              "title": "Viewport 820px has zero horizontal overflow on key pages",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 9582,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:16:41.425Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-25179c8b6478bdf71786",
+              "file": "qa-suite.spec.ts",
+              "line": 266,
+              "column": 5
+            },
+            {
+              "title": "Viewport 1024px has zero horizontal overflow on key pages",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 10739,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:16:42.887Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-b94329021d78e7243426",
+              "file": "qa-suite.spec.ts",
+              "line": 266,
+              "column": 5
+            },
+            {
+              "title": "Viewport 1280px has zero horizontal overflow on key pages",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 8199,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:16:50.814Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-20b0d562777dbc8533be",
+              "file": "qa-suite.spec.ts",
+              "line": 266,
+              "column": 5
+            },
+            {
+              "title": "Viewport 1440px has zero horizontal overflow on key pages",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 12647,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:16:51.025Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-c6a3596a7c74e4b4a3ab",
+              "file": "qa-suite.spec.ts",
+              "line": 266,
+              "column": 5
+            },
+            {
+              "title": "Viewport 1920px has zero horizontal overflow on key pages",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 8161,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:16:53.683Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-4e9550ce56c1afb134f1",
+              "file": "qa-suite.spec.ts",
+              "line": 266,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "7. Accessibility & Performance Baseline",
+          "file": "qa-suite.spec.ts",
+          "line": 286,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Accessibility & performance baseline on /",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1722,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:16:59.648Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-226a19f9b0cfdbc7477e",
+              "file": "qa-suite.spec.ts",
+              "line": 288,
+              "column": 5
+            },
+            {
+              "title": "Accessibility & performance baseline on /about",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1881,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:17:01.391Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-7359ef3fbaeb889a66b3",
+              "file": "qa-suite.spec.ts",
+              "line": 288,
+              "column": 5
+            },
+            {
+              "title": "Accessibility & performance baseline on /services",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 1526,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:17:01.965Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-1f7a36ea920c717335ed",
+              "file": "qa-suite.spec.ts",
+              "line": 288,
+              "column": 5
+            },
+            {
+              "title": "Accessibility & performance baseline on /projects",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1419,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:17:03.290Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-dd98360e63eb2dc7a6de",
+              "file": "qa-suite.spec.ts",
+              "line": 288,
+              "column": 5
+            },
+            {
+              "title": "Accessibility & performance baseline on /gallery",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 5529,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:17:03.514Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-1ede6c34a52be13e01b6",
+              "file": "qa-suite.spec.ts",
+              "line": 288,
+              "column": 5
+            },
+            {
+              "title": "Accessibility & performance baseline on /contact",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1183,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:17:03.693Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-d64d344fddb1bb29fdc2",
+              "file": "qa-suite.spec.ts",
+              "line": 288,
+              "column": 5
+            },
+            {
+              "title": "Accessibility & performance baseline on /privacy-policy",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1092,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:17:04.741Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-de6eac3b4a8214833f2a",
+              "file": "qa-suite.spec.ts",
+              "line": 288,
+              "column": 5
+            },
+            {
+              "title": "Accessibility & performance baseline on /terms-and-conditions",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 1048,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:17:04.906Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-ea5d65100e44db2cc492",
+              "file": "qa-suite.spec.ts",
+              "line": 288,
+              "column": 5
+            },
+            {
+              "title": "Accessibility & performance baseline on /sitemap",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 3,
+                      "status": "passed",
+                      "duration": 1640,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-02T13:17:05.853Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "6ae64ff164683e24d1ad-a6fa6560f5ffd7f2caf2",
+              "file": "qa-suite.spec.ts",
+              "line": 288,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-02T13:14:46.782Z",
+    "duration": 181792.221,
+    "expected": 46,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

@@ -121,9 +121,11 @@ interface ProjectArcProps {
 export function ProjectArc({ projects }: ProjectArcProps = {}) {
   const arcId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
+  const mobileContainerRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const reducedMotion = usePrefersReducedMotion();
   const [scale, setScale] = useState(1);
+  const [mobileScale, setMobileScale] = useState(1);
 
   useEffect(() => {
     const updateScale = () => {
@@ -137,6 +139,20 @@ export function ProjectArc({ projects }: ProjectArcProps = {}) {
     updateScale();
     window.addEventListener("resize", updateScale);
     return () => window.removeEventListener("resize", updateScale);
+  }, []);
+
+  useEffect(() => {
+    const updateMobileScale = () => {
+      if (!mobileContainerRef.current) return;
+      const width = mobileContainerRef.current.offsetWidth;
+      // 520px is the base width where all 9 mobile cards fit at radius=240px with safe margins
+      const nextScale = Math.min(1, Math.max(0.5, width / 520));
+      setMobileScale(nextScale);
+    };
+
+    updateMobileScale();
+    window.addEventListener("resize", updateMobileScale);
+    return () => window.removeEventListener("resize", updateMobileScale);
   }, []);
 
   // Two-way scroll-driven scrub animation:
@@ -387,7 +403,11 @@ export function ProjectArc({ projects }: ProjectArcProps = {}) {
         {/* MOBILE & TABLET CIRCULAR ARC (< lg screens)                               */}
         {/* Exact same semicircular fan of 9 project cards, ticks, and centered CTA   */}
         {/* ========================================================================= */}
-        <div className="lg:hidden relative w-full h-[450px] xs:h-[480px] sm:h-[520px] overflow-hidden select-none mb-2">
+        <div ref={mobileContainerRef} className="lg:hidden relative w-full h-[450px] xs:h-[480px] sm:h-[520px] overflow-hidden select-none mb-2">
+          <div
+            className="absolute inset-0 origin-top"
+            style={{ transform: `scale(${mobileScale})` }}
+          >
           {/* Mobile Radial Gauge Tick Marks SVG Layer */}
           <svg
             aria-hidden="true"
@@ -487,6 +507,7 @@ export function ProjectArc({ projects }: ProjectArcProps = {}) {
               );
             })}
           </div>
+          </div>{/* end scaled arc wrapper */}
 
           {/* Center Content Inside the Arc on Mobile */}
           <div className="absolute inset-x-0 top-[110px] xs:top-[118px] sm:top-[135px] z-20 flex flex-col items-center text-center px-4">
