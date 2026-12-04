@@ -44,7 +44,7 @@ export const projects: readonly Project[] = [
     category: "Residential",
     illustrative: false,
     image: {
-      src: "/projects/folders/sivaperumal-aishwarya-galaxy/20260529_063549.jpg",
+      src: "/projects/Sivaperumal%20Aishwarya%20Galaxy/20260529_063549.webp",
       alt: "Turnkey luxury villa completed by SKI Construction in Coimbatore",
       width: 1000,
       height: 667,
@@ -56,7 +56,7 @@ export const projects: readonly Project[] = [
     category: "Residential",
     illustrative: false,
     image: {
-      src: "/projects/folders/aj-avenue-krishnan/20250711_101802.jpg",
+      src: "/projects/AJ%20Avenue%20krishnan/20250711_101802.webp",
       alt: "Modern residence built by SKI Construction in Coimbatore",
       width: 1000,
       height: 667,
@@ -68,7 +68,7 @@ export const projects: readonly Project[] = [
     category: "Residential",
     illustrative: false,
     image: {
-      src: "/projects/folders/sadhasivam-site-muthugoundanur/IMG-20241130-WA0056.jpg",
+      src: "/projects/Sadhasivam%20site%20Muthugoundanur/IMG-20240907-WA0005.webp",
       alt: "Completed villa project handover by SKI Construction",
       width: 1000,
       height: 667,
@@ -80,7 +80,7 @@ export const projects: readonly Project[] = [
     category: "Residential",
     illustrative: false,
     image: {
-      src: "/projects/folders/senthor-garden-49/20251112_175306.jpg",
+      src: "/projects/Senthor%20Garden%2049/20251112_175306.webp",
       alt: "Completed family house built by SKI Construction",
       width: 1000,
       height: 667,
@@ -92,7 +92,7 @@ export const projects: readonly Project[] = [
     category: "Residential",
     illustrative: false,
     image: {
-      src: "/projects/folders/site-no-27-senthor-kkd/20260526_105333.jpg",
+      src: "/projects/site%20no%2027%20senthor%20Kkd/IMG-20240311-WA0007.webp",
       alt: "Independent villa project completed by SKI Construction",
       width: 1000,
       height: 667,

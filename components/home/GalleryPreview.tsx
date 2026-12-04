@@ -50,16 +50,16 @@ export const curatedMediaItems: readonly CarouselMediaItem[] = [
     title: "Aishwarya Galaxy 152 & 153 - Site Structural Progress",
     category: "Residential Villa",
     duration: "0:45",
-    src: "/projects/folders/aishwarya-galaxy-152---153/20260811_184130.mp4",
-    poster: "/projects/folders/aishwarya-galaxy-152---153/20260811_183257.jpg",
+    src: "/projects/videos/20260811_184130.mp4",
+    poster: "/projects/Aishwarya%20Galaxy%20152%20%26%20153/20260811_183257.webp",
   },
   {
     id: "media-2",
     type: "image",
     title: "AJ Avenue Krishnan Site - Column & Beam Reinforcement",
     category: "Residential Villa",
-    src: "/projects/folders/aj-avenue-krishnan/20250711_101802.jpg",
-    poster: "/projects/folders/aj-avenue-krishnan/20250711_101802.jpg",
+    src: "/projects/AJ%20Avenue%20krishnan/20250711_101802.webp",
+    poster: "/projects/AJ%20Avenue%20krishnan/20250711_101802.webp",
   },
   {
     id: "media-3",
@@ -67,16 +67,16 @@ export const curatedMediaItems: readonly CarouselMediaItem[] = [
     title: "Ganesh & Tharani SK Garden - Slab Casting & Shuttering",
     category: "Residential Villa",
     duration: "1:15",
-    src: "/projects/folders/ganesh-tharani-sk-garden/20251228_100858.mp4",
-    poster: "/projects/folders/ganesh-tharani-sk-garden/20251124_114729.jpg",
+    src: "/projects/videos/20251228_100858.mp4",
+    poster: "/projects/Ganesh%26Tharani%20SK%20Garden/20251124_114729.webp",
   },
   {
     id: "media-4",
     type: "image",
     title: "Sivaperumal Aishwarya Galaxy - Exterior Masonry & Plastering",
     category: "Turnkey Home",
-    src: "/projects/folders/sivaperumal-aishwarya-galaxy/20260529_063549.jpg",
-    poster: "/projects/folders/sivaperumal-aishwarya-galaxy/20260529_063549.jpg",
+    src: "/projects/Sivaperumal%20Aishwarya%20Galaxy/20260529_063549.webp",
+    poster: "/projects/Sivaperumal%20Aishwarya%20Galaxy/20260529_063549.webp",
   },
   {
     id: "media-5",
@@ -84,16 +84,16 @@ export const curatedMediaItems: readonly CarouselMediaItem[] = [
     title: "Ramaraj Thamarai Site - Plinth Beam & Foundation Concrete",
     category: "Site Construction",
     duration: "0:50",
-    src: "/projects/folders/ramaraj-thamarai-site/20260814_093123.mp4",
-    poster: "/projects/folders/ramaraj-thamarai-site/20260814_093129.jpg",
+    src: "/projects/videos/20250620_103639.mp4",
+    poster: "/projects/RAMARAJ%20THAMARAI%20SITE/20260814_082618.webp",
   },
   {
     id: "media-6",
     type: "image",
     title: "RS Road Site Kinathukadavu - Modern Residential Structure",
     category: "Kinathukadavu Site",
-    src: "/projects/folders/rs-road-site-kkd/20250620_103523.jpg",
-    poster: "/projects/folders/rs-road-site-kkd/20250620_103523.jpg",
+    src: "/projects/RS%20Road%20site%20KKD/20250620_103523.webp",
+    poster: "/projects/RS%20Road%20site%20KKD/20250620_103523.webp",
   },
   {
     id: "media-7",
@@ -101,16 +101,16 @@ export const curatedMediaItems: readonly CarouselMediaItem[] = [
     title: "Senthor Garden 49 - First Floor Slab Concrete Pour",
     category: "Ongoing Project",
     duration: "1:30",
-    src: "/projects/folders/senthor-garden-49/VID20240902111549.mp4",
-    poster: "/projects/folders/senthor-garden-49/IMG20240822082721.jpg",
+    src: "/projects/videos/VID20240902111549.mp4",
+    poster: "/projects/Senthor%20Garden%2049/20251112_175306.webp",
   },
   {
     id: "media-8",
     type: "image",
     title: "Sadhasivam Site Muthugoundanur - Structural Handover",
     category: "Turnkey Project",
-    src: "/projects/folders/sadhasivam-site-muthugoundanur/IMG-20241130-WA0056.jpg",
-    poster: "/projects/folders/sadhasivam-site-muthugoundanur/IMG-20241130-WA0056.jpg",
+    src: "/projects/Sadhasivam%20site%20Muthugoundanur/IMG-20240907-WA0005.webp",
+    poster: "/projects/Sadhasivam%20site%20Muthugoundanur/IMG-20240907-WA0005.webp",
   },
   {
     id: "media-9",
@@ -118,16 +118,16 @@ export const curatedMediaItems: readonly CarouselMediaItem[] = [
     title: "Kangayam Site - Heavy Structural RCC Work & Inspection",
     category: "Structural Construction",
     duration: "1:10",
-    src: "/projects/folders/kangayam-site/VID-20250411-WA0060.mp4",
-    poster: "/projects/folders/kangayam-site/20250624_143136.jpg",
+    src: "/projects/videos/VID-20250411-WA0060.mp4",
+    poster: "/projects/kangayam%20site/20250624_143136.webp",
   },
   {
     id: "media-10",
     type: "image",
     title: "Site No 27 Senthor KKD - Footing & Basement Work",
     category: "Individual Villa",
-    src: "/projects/folders/site-no-27-senthor-kkd/20260526_105333.jpg",
-    poster: "/projects/folders/site-no-27-senthor-kkd/20260526_105333.jpg",
+    src: "/projects/site%20no%2027%20senthor%20Kkd/IMG-20240311-WA0007.webp",
+    poster: "/projects/site%20no%2027%20senthor%20Kkd/IMG-20240311-WA0007.webp",
   },
   {
     id: "media-11",
@@ -135,25 +135,25 @@ export const curatedMediaItems: readonly CarouselMediaItem[] = [
     title: "Sivaperumal Aishwarya Galaxy - On-Site Walkthrough & Finishing",
     category: "Turnkey Villa",
     duration: "1:20",
-    src: "/projects/folders/sivaperumal-aishwarya-galaxy/20260606_075119.mp4",
-    poster: "/projects/folders/sivaperumal-aishwarya-galaxy/20260721_115646.jpg",
+    src: "/projects/videos/20260606_075119.mp4",
+    poster: "/projects/Sivaperumal%20Aishwarya%20Galaxy/20260529_063549.webp",
   },
   {
     id: "media-12",
     type: "image",
-    title: "Site Celebration & Engineering Team - Kinathukadavu",
-    category: "Team & Events",
-    src: "/projects/folders/ayudhapooja/IMG-20261019-WA0070.jpg",
-    poster: "/projects/folders/ayudhapooja/IMG-20261019-WA0070.jpg",
+    title: "Ponmalai Temple Work - Stone & Structural Craftsmanship",
+    category: "Temple & Heritage",
+    src: "/projects/PONMALAI%20TEMPLE%20WORK/20251216_172958.webp",
+    poster: "/projects/PONMALAI%20TEMPLE%20WORK/20251216_172958.webp",
   },
 ];
 
 const processSteps = [
-  { step: "#01", title: "Consultation", icon: MessageCircle },
-  { step: "#02", title: "Design & 3D", icon: PencilRuler },
-  { step: "#03", title: "Approvals & Quotation", icon: FileCheck },
-  { step: "#04", title: "Construction", icon: Building },
-  { step: "#05", title: "Handover", icon: KeyRound },
+  { step: "01", title: "Consultation", icon: MessageCircle },
+  { step: "02", title: "Design & 3D", icon: PencilRuler },
+  { step: "03", title: "Approvals & Quotation", icon: FileCheck },
+  { step: "04", title: "Construction", icon: Building },
+  { step: "05", title: "Handover", icon: KeyRound },
 ] as const;
 
 type FilterMode = "all" | "video" | "image";
@@ -180,14 +180,7 @@ function CarouselCard({
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isMuted, setIsMuted] = useState(false);
-  const [hasActivated, setHasActivated] = useState(false);
   const isVideo = item.type === "video";
-
-  useEffect(() => {
-    if (isPlaying && !hasActivated) {
-      setHasActivated(true);
-    }
-  }, [isPlaying, hasActivated]);
 
   useEffect(() => {
     if (!isVideo || !videoRef.current) return;
@@ -229,7 +222,7 @@ function CarouselCard({
   return (
     <div
       onClick={handleCardClick}
-      className="group absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl sm:rounded-[32px] bg-brand-dark shadow-2xl border border-black/10 transition-all duration-300 cursor-pointer select-none"
+      className="pointer-events-auto group absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-2xl sm:rounded-[32px] bg-brand-dark shadow-2xl border border-black/10 transition-all duration-300 cursor-pointer select-none"
       style={{
         width: `${dimensions.cardWidth}px`,
         height: `${dimensions.cardHeight}px`,
@@ -243,6 +236,7 @@ function CarouselCard({
         src={item.poster}
         alt={item.title}
         fill
+        unoptimized
         sizes="(min-width: 1024px) 300px, 200px"
         className={`object-cover object-center transition-all duration-700 ${
           isPlaying ? "opacity-0 pointer-events-none" : "opacity-100 group-hover:scale-108"
@@ -250,14 +244,14 @@ function CarouselCard({
         draggable={false}
       />
 
-      {/* HTML5 Video for Direct In-Layout Playback (mounted only when activated) */}
-      {isVideo && (hasActivated || isPlaying) && (
+      {/* HTML5 Video for Direct In-Layout Playback (preload="none" prevents initial load download) */}
+      {isVideo && (
         <video
           ref={videoRef}
           src={item.src}
           loop
           playsInline
-          preload="metadata"
+          preload={isPlaying ? "auto" : "none"}
           className={`absolute inset-0 size-full object-cover transition-opacity duration-300 pointer-events-none ${
             isPlaying ? "opacity-100" : "opacity-0"
           }`}
@@ -798,7 +792,7 @@ export function GalleryPreview() {
 
         {/* 3D Perspective Stage Container */}
         <div
-          className="relative flex items-center justify-center w-full h-full"
+          className="pointer-events-none relative flex items-center justify-center w-full h-full"
           style={{
             perspective: `${dimensions.perspective}px`,
             perspectiveOrigin: "50% 50%",
@@ -808,7 +802,7 @@ export function GalleryPreview() {
           {/* Centered Rotating 3D Turntable */}
           <div
             ref={turntableRef}
-            className="relative flex items-center justify-center"
+            className="pointer-events-none relative flex items-center justify-center"
             style={{
               transformStyle: "preserve-3d",
               transform: "rotateY(0deg)",

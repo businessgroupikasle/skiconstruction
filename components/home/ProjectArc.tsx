@@ -29,21 +29,21 @@ const arcCards = [
     id: "card-2",
     title: "Warm Contemporary Villa",
     category: "Residential",
-    src: "/projects/folders/sivaperumal-aishwarya-galaxy/20260529_063549.jpg",
+    src: "/projects/Sivaperumal%20Aishwarya%20Galaxy/20260529_063549.webp",
     angle: -36,
   },
   {
     id: "card-3",
     title: "Luxury Modern Residence",
     category: "Turnkey Villa",
-    src: "/projects/folders/aj-avenue-krishnan/20250711_101802.jpg",
+    src: "/projects/AJ%20Avenue%20krishnan/20250711_101802.webp",
     angle: -24,
   },
   {
     id: "card-4",
     title: "Timber & Glass Villa",
     category: "Residential",
-    src: "/projects/folders/sadhasivam-site-muthugoundanur/IMG-20241130-WA0056.jpg",
+    src: "/projects/Sadhasivam%20site%20Muthugoundanur/IMG-20240907-WA0005.webp",
     angle: -12,
   },
   {
@@ -57,21 +57,21 @@ const arcCards = [
     id: "card-6",
     title: "Modern Minimalist Home",
     category: "Residential",
-    src: "/projects/folders/senthor-garden-49/20251112_175306.jpg",
+    src: "/projects/Senthor%20Garden%2049/20251112_175306.webp",
     angle: 12,
   },
   {
     id: "card-7",
     title: "Coastal Terrace Residence",
     category: "Villa Design",
-    src: "/projects/folders/site-no-27-senthor-kkd/20260526_105333.jpg",
+    src: "/projects/site%20no%2027%20senthor%20Kkd/IMG-20240311-WA0007.webp",
     angle: 24,
   },
   {
     id: "card-8",
     title: "Hillside Stone Villa",
     category: "Turnkey Villa",
-    src: "/projects/folders/rs-road-site-kkd/20250620_103523.jpg",
+    src: "/projects/RS%20Road%20site%20KKD/20250620_103523.webp",
     angle: 36,
   },
   {
@@ -341,6 +341,7 @@ export function ProjectArc({ projects }: ProjectArcProps = {}) {
                         src={card.src}
                         alt={card.title}
                         fill
+                        unoptimized
                         sizes="180px"
                         className="size-full object-cover transition-transform duration-500 group-hover:scale-110"
                       />
@@ -499,6 +500,7 @@ export function ProjectArc({ projects }: ProjectArcProps = {}) {
                       src={card.src}
                       alt={card.title}
                       fill
+                      unoptimized
                       sizes="80px"
                       className="size-full object-cover"
                     />

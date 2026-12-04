@@ -119,6 +119,7 @@ export function ProjectsExplorer() {
                   src={project.image}
                   alt={`${project.title} - ${project.location} by SKI Construction`}
                   fill
+                  unoptimized
                   sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                   className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
