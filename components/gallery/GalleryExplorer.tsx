@@ -37,8 +37,7 @@ const DUPLICATE_PHOTO_SRCS = new Set<string>([
 ]);
 
 const views: readonly { id: MediaView; label: string; icon: LucideIcon }[] = [
-  { id: "mosaic", label: "All Images", icon: LayoutGrid },
-  { id: "folders", label: "Project Folders", icon: Folder },
+  { id: "mosaic", label: "Images", icon: LayoutGrid },
   { id: "videos", label: "Video Gallery", icon: Video },
 ];
 
@@ -133,7 +132,7 @@ export function GalleryExplorer({
     hash.toLowerCase() === "#project-folders";
 
   const view: MediaView =
-    chosenView ?? (isVideoFromUrl ? "videos" : isFoldersFromUrl ? "folders" : "mosaic");
+    chosenView ?? (isVideoFromUrl ? "videos" : "mosaic");
 
   useEffect(() => {
     const handleUrlState = () => {
@@ -148,9 +147,7 @@ export function GalleryExplorer({
         h === "#videos"
       ) {
         setChosenView("videos");
-      } else if (v === "folders" || h === "#folders" || h === "#project-folders") {
-        setChosenView("folders");
-      } else if (v === "mosaic" || h === "#mosaic" || h === "#photo-gallery") {
+      } else if (v === "mosaic" || v === "folders" || h === "#mosaic" || h === "#photo-gallery" || h === "#folders" || h === "#project-folders") {
         setChosenView("mosaic");
       }
     };
@@ -239,13 +236,22 @@ export function GalleryExplorer({
     return combined;
   }, [items, folders, loosePhotos]);
 
-  const PHOTOS_PER_PAGE = 30;
-  const totalPages = Math.max(1, Math.ceil(mosaicPhotos.length / PHOTOS_PER_PAGE));
+  const featuredCount = useMemo(
+    () => mosaicPhotos.filter((p) => p.src.startsWith("/images/gallery/")).length,
+    [mosaicPhotos],
+  );
+  const PHOTOS_PER_PAGE = 24;
+  const page1Count = featuredCount === 5 ? 22 : featuredCount > 0 ? featuredCount + 16 : PHOTOS_PER_PAGE;
+  const remainingCount = Math.max(0, mosaicPhotos.length - page1Count);
+  const totalPages = 1 + Math.ceil(remainingCount / PHOTOS_PER_PAGE);
   const safePage = Math.min(currentPage, totalPages);
   const paginatedMosaicPhotos = useMemo(() => {
-    const start = (safePage - 1) * PHOTOS_PER_PAGE;
+    if (safePage === 1) {
+      return mosaicPhotos.slice(0, page1Count);
+    }
+    const start = page1Count + (safePage - 2) * PHOTOS_PER_PAGE;
     return mosaicPhotos.slice(start, start + PHOTOS_PER_PAGE);
-  }, [mosaicPhotos, safePage]);
+  }, [mosaicPhotos, safePage, page1Count]);
 
   const goToPage = (page: number) => {
     const nextPage = Math.max(1, Math.min(totalPages, page));
@@ -327,8 +333,11 @@ export function GalleryExplorer({
               Built with precision, in every <span className="text-brand-primary">frame.</span>
             </h2>
             <p className="mt-2 text-sm text-brand-muted">
-              Showing {(safePage - 1) * PHOTOS_PER_PAGE + 1}–
-              {Math.min(safePage * PHOTOS_PER_PAGE, mosaicPhotos.length)} of {mosaicPhotos.length} project photographs. Click any photo to inspect in full resolution.
+              Showing {safePage === 1 ? 1 : page1Count + (safePage - 2) * PHOTOS_PER_PAGE + 1}–
+              {safePage === 1
+                ? Math.min(page1Count, mosaicPhotos.length)
+                : Math.min(page1Count + (safePage - 1) * PHOTOS_PER_PAGE, mosaicPhotos.length)}{" "}
+              of {mosaicPhotos.length} project photographs. Click any photo to inspect in full resolution.
             </p>
           </div>
 
@@ -1038,14 +1047,14 @@ export function GalleryExplorer({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/92 p-4 backdrop-blur-xl animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-2 sm:p-4 backdrop-blur-xl animate-fade-in"
           onClick={() => setActiveVideoModal(null)}
         >
           <div
-            className="relative flex w-full max-w-4xl flex-col overflow-hidden rounded-3xl bg-neutral-950 border border-brand-line/20 shadow-2xl"
+            className="relative flex h-[94dvh] w-[96vw] max-w-none flex-col overflow-hidden rounded-2xl sm:rounded-3xl bg-neutral-950 border border-white/10 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-4 sm:px-5 py-3.5 text-white gap-3">
+            <div className="flex items-center justify-between border-b border-white/10 px-4 sm:px-5 py-3 text-white gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => setActiveVideoModal(null)}
@@ -1055,7 +1064,7 @@ export function GalleryExplorer({
                 <ArrowLeft className="size-4 text-emerald-400" />
                 <span>Back</span>
               </button>
-              <h3 className="text-xs sm:text-base font-bold text-white truncate max-w-lg text-center flex-1">
+              <h3 className="text-xs sm:text-base font-bold text-white truncate max-w-2xl text-center flex-1">
                 {activeVideoModal.title}
               </h3>
               <button
@@ -1069,7 +1078,7 @@ export function GalleryExplorer({
             </div>
 
             {/\.(mp4|webm|mov|m4v|ogg)$/i.test(activeVideoModal.src) ? (
-              <div className="relative aspect-video w-full bg-black flex items-center justify-center">
+              <div className="relative flex-1 min-h-0 w-full bg-black flex items-center justify-center">
                 <video
                   src={activeVideoModal.src}
                   poster={activeVideoModal.poster}
@@ -1082,16 +1091,16 @@ export function GalleryExplorer({
                 </video>
               </div>
             ) : (
-              <div className="relative flex max-h-[82vh] w-full items-center justify-center bg-black/50 p-2 sm:p-4">
+              <div className="relative flex-1 min-h-0 w-full flex items-center justify-center bg-black p-2 sm:p-4">
                 <img
                   src={activeVideoModal.src}
                   alt={activeVideoModal.title}
-                  className="max-h-[78vh] w-auto max-w-full rounded-xl object-contain shadow-2xl"
+                  className="size-full object-contain"
                 />
               </div>
             )}
 
-            <div className="flex items-center justify-end border-t border-white/10 px-4 sm:px-5 py-3 bg-neutral-900/80">
+            <div className="flex items-center justify-end border-t border-white/10 px-4 sm:px-5 py-2.5 bg-neutral-900/80 shrink-0">
               <span className="text-[11px] font-mono text-gray-400">SKI Construction Verified Site Media</span>
             </div>
           </div>

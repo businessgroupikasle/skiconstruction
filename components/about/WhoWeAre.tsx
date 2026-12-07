@@ -90,10 +90,10 @@ export function WhoWeAre() {
             </div>
 
             {/* Main Rounded Frame */}
-            <div className="relative aspect-[16/10] sm:aspect-[4/3] w-full overflow-hidden rounded-3xl border border-brand-line/60 bg-brand-soft shadow-card">
+            <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-brand-line/60 bg-brand-soft shadow-card">
               <Image
-                src="/images/about/ref/helmet-blueprint.png"
-                alt="White SKI Construction safety helmet, rolled blueprints and unfinished building at sunset"
+                src="/images/about/Satheeshkumar.png"
+                alt="Er. D. Satheeshkumar, Registered LBS Engineer at SKI Construction"
                 fill
                 sizes="(min-width: 1024px) 35vw, (min-width: 640px) 70vw, 100vw"
                 className="object-cover transition-transform duration-700 hover:scale-105"

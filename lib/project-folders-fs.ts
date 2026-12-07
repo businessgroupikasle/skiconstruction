@@ -78,6 +78,26 @@ export function getLiveProjectGalleryData(): LiveProjectGalleryData {
   const loosePhotos: ProjectMediaFile[] = [];
   const folders: ProjectFolder[] = [];
 
+  // Featured gallery images from `public/images/gallery` appear first
+  const featuredGalleryDir = path.join(process.cwd(), "public", "images", "gallery");
+  if (fs.existsSync(featuredGalleryDir)) {
+    const featuredEntries = fs
+      .readdirSync(featuredGalleryDir, { withFileTypes: true })
+      .filter((e) => e.isFile() && IMAGE_EXT_RE.test(e.name))
+      .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+
+    for (const entry of featuredEntries) {
+      const fullPath = path.join(featuredGalleryDir, entry.name);
+      const h = fileSignature(fullPath);
+      if (seenHashes.has(h)) continue;
+      seenHashes.add(h);
+      loosePhotos.push({
+        name: entry.name,
+        src: encodeWebPath("images", "gallery", entry.name),
+      });
+    }
+  }
+
   const entries = fs.readdirSync(rootDir, { withFileTypes: true });
 
   for (const entry of entries) {

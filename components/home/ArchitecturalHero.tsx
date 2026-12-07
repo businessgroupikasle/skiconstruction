@@ -452,14 +452,6 @@ export function ArchitecturalHero() {
               <span className="h-px flex-1 max-w-[100px] sm:max-w-[120px] bg-white/40" />
             </div>
 
-            {/* Lead Paragraph */}
-            <p
-              className="max-w-[560px] text-xs sm:text-base lg:text-[1.05rem] leading-relaxed text-left !text-left !text-white/95 font-normal drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]"
-              style={{ color: "#f3f4f6", textAlign: "left", wordSpacing: "normal" }}
-            >
-              3D elevation design, DTCP/LBS approvals and turnkey construction across Coimbatore and Kinathukadavu.
-            </p>
-
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1 sm:pt-2">
               <Link
