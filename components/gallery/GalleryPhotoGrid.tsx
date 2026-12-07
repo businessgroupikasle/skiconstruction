@@ -51,21 +51,31 @@ export function GalleryPhotoGrid({ photos, onSelectPhoto }: GalleryPhotoGridProp
   return (
     <div className="flex flex-col gap-4 sm:gap-5">
       {featured.length > 0 && (
-        <div className="grid w-full grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+        <div
+          className={`grid w-full grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 ${
+            featured.length === 8 || featured.length === 4
+              ? "lg:grid-cols-4"
+              : "lg:grid-cols-3"
+          }`}
+        >
           {featured.map((photo) => (
             <button
               key={photo.id}
               type="button"
               onClick={() => onSelectPhoto(photo)}
               aria-label={`View ${photo.title}`}
-              className="group relative aspect-[2/1] w-full cursor-pointer overflow-hidden rounded-2xl border border-brand-line/40 bg-neutral-900 text-left shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
+              className="group relative aspect-[16/9] w-full cursor-pointer overflow-hidden rounded-2xl border border-brand-line/40 bg-neutral-900 text-left shadow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
             >
               <Image
                 src={photo.src}
                 alt={photo.alt}
                 fill
                 unoptimized
-                sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw"
+                sizes={
+                  featured.length === 8 || featured.length === 4
+                    ? "(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 100vw"
+                    : "(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw"
+                }
                 className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
               />
               <span

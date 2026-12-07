@@ -103,29 +103,11 @@ export function SiteFooter() {
               </a>
 
               <a
-                href={telHref}
-                className="flex size-9 items-center justify-center rounded-xl bg-white/8 hover:bg-brand-primary text-gray-300 hover:text-white border border-white/10 hover:border-brand-primary transition-all duration-200 shadow-xs"
-                aria-label={`Call ${contact.phoneDisplay}`}
-              >
-                <Phone className="size-4" />
-              </a>
-
-              <a
                 href={mailtoHref}
                 className="flex size-9 items-center justify-center rounded-xl bg-white/8 hover:bg-brand-primary text-gray-300 hover:text-white border border-white/10 hover:border-brand-primary transition-all duration-200 shadow-xs"
                 aria-label={`Email ${contact.email}`}
               >
                 <Mail className="size-4" />
-              </a>
-
-              <a
-                href={mapsDirectionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex size-9 items-center justify-center rounded-xl bg-white/8 hover:bg-brand-primary text-gray-300 hover:text-white border border-white/10 hover:border-brand-primary transition-all duration-200 shadow-xs"
-                aria-label="Find us on Google Maps"
-              >
-                <MapPin className="size-4" />
               </a>
 
               {socialProfiles.map((profile) => {
