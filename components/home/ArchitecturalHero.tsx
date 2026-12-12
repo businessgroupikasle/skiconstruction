@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ShieldCheck, PhoneCall, ArrowRight, Compass } from "lucide-react";
 import { usePrefersReducedMotion } from "@/lib/hooks";
 
-const TOTAL_FRAMES = 102;
+const TOTAL_FRAMES = 50;
 const FRAME_DIRECTORY = "/images/bannerimages";
 
 /**
@@ -141,15 +141,12 @@ export function ArchitecturalHero() {
           const iw = frame.naturalWidth || 2560;
           const ih = frame.naturalHeight || 1440;
 
-          // Responsive framing: center the rotating building on mobile portrait screens
-          const isMobile = cw < 800;
-          const scale = isMobile
-            ? Math.max(cw / iw, ch / ih) * 1.08
-            : Math.max(cw / iw, ch / ih) * 1.05;
+          // Clean centered cover framing (no artificial zoom or offset)
+          const scale = Math.max(cw / iw, ch / ih);
           const dw = iw * scale;
           const dh = ih * scale;
-          const dx = isMobile ? (cw - dw) * 0.5 : (cw - dw) * 0.44;
-          const dy = isMobile ? (ch - dh) * 0.5 : (ch - dh) * 0.45;
+          const dx = (cw - dw) * 0.5;
+          const dy = (ch - dh) * 0.5;
 
           ctx.imageSmoothingEnabled = true;
           ctx.imageSmoothingQuality = "high";
@@ -229,7 +226,7 @@ export function ArchitecturalHero() {
       preloadStarted = true;
 
       // Load key landmark frames for instant scrub responsiveness
-      const landmarkFrames = [15, 30, 45, 60, 75, 90, 101];
+      const landmarkFrames = [8, 16, 24, 32, 40, 49];
       landmarkFrames.forEach((idx) => loadSingleImage(idx));
 
       if (!reducedMotion) {
@@ -310,10 +307,18 @@ export function ArchitecturalHero() {
           // Calculate exact scroll progress through the runway (0.0 to 1.0)
           const currentScroll = Math.max(0, -rect.top);
           const progress = Math.min(1, Math.max(0, currentScroll / scrollDistance));
-          const targetIndex = Math.min(TOTAL_FRAMES - 1, Math.floor(progress * (TOTAL_FRAMES - 1)));
+          const targetIndex = Math.min(TOTAL_FRAMES - 1, Math.round(progress * (TOTAL_FRAMES - 1)));
 
           if (targetIndex !== currentFrameIndexRef.current) {
             currentFrameIndexRef.current = targetIndex;
+            if (!imagesCacheRef.current[targetIndex]) {
+              loadSingleImage(targetIndex).then((loaded) => {
+                if (loaded && isMountedRef.current && currentFrameIndexRef.current === targetIndex) {
+                  lastDrawnFrameRef.current = null;
+                  renderFrameAtIndex(targetIndex);
+                }
+              });
+            }
             renderFrameAtIndex(targetIndex);
           }
 
@@ -372,7 +377,7 @@ export function ArchitecturalHero() {
             src={getFrameUrl(0)}
             alt="SKI Construction Architectural Project Hero"
             fetchPriority="high"
-            className="absolute inset-0 h-full w-full object-cover pointer-events-none contrast-[1.04] saturate-[1.03] scale-[1.05] origin-[44%_45%]"
+            className="absolute inset-0 h-full w-full object-cover object-center pointer-events-none contrast-[1.04] saturate-[1.03]"
           />
         )}
 
