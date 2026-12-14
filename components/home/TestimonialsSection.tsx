@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, MessageSquareQuote, Star } from "lucide-react";
 import { TestimonialCarousel } from "@/components/home/TestimonialCarousel";
 import { Container } from "@/components/ui/Container";
+import { MotionReveal } from "@/components/ui/MotionReveal";
 import { testimonials } from "@/data/content";
 
 /**
@@ -16,7 +17,7 @@ export function TestimonialsSection() {
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
           {/* Left Column: Social Proof & Trust Badges */}
-          <div className="flex flex-col items-start gap-6">
+          <MotionReveal variant="fade-right" className="flex flex-col items-start gap-6">
             {/* 5-Star Trust Badge */}
             <div className="inline-flex items-center gap-2 rounded-full border border-[#f59e0b]/40 bg-[#fef3c7]/60 px-4 py-1.5 text-xs font-bold text-[#b45309] shadow-xs">
               <div className="flex items-center gap-0.5 text-[#f59e0b]">
@@ -71,12 +72,12 @@ export function TestimonialsSection() {
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </div>
-          </div>
+          </MotionReveal>
 
           {/* Right Column: Carousel Component */}
-          <div className="w-full">
+          <MotionReveal variant="fade-left" delayMs={120} className="w-full">
             <TestimonialCarousel testimonials={testimonials} />
-          </div>
+          </MotionReveal>
         </div>
       </Container>
     </section>

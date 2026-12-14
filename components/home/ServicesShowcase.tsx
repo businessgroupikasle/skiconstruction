@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { MotionReveal } from "@/components/ui/MotionReveal";
 import { ServiceCard } from "@/components/home/ServiceCard";
 import { services } from "@/data/services";
 
@@ -25,7 +26,6 @@ export function ServicesShowcase() {
           src="/images/background/service.png"
           alt="SKI Construction Services Architectural Background"
           fill
-          priority
           sizes="100vw"
           className="object-cover object-center"
         />
@@ -46,7 +46,7 @@ export function ServicesShowcase() {
 
       <Container className="relative z-10 flex flex-col gap-8 sm:gap-10">
         {/* Header Block Matching Reference */}
-        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <MotionReveal variant="fade-up" className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div className="flex flex-col gap-2 max-w-2xl">
             <span className="text-[0.72rem] sm:text-xs font-bold tracking-[0.22em] text-brand-primary uppercase">
               OUR SERVICES
@@ -75,7 +75,7 @@ export function ServicesShowcase() {
               <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
           </div>
-        </div>
+        </MotionReveal>
 
         {/* 9 Services arranged in 3 Rows and 3 Columns (3x3 Grid) */}
         <ul
@@ -84,7 +84,9 @@ export function ServicesShowcase() {
         >
           {services.map((service, index) => (
             <li key={service.slug} className="h-full">
-              <ServiceCard service={service} index={index} />
+              <MotionReveal variant="scale-in" delayMs={index * 55} className="h-full">
+                <ServiceCard service={service} index={index} />
+              </MotionReveal>
             </li>
           ))}
         </ul>

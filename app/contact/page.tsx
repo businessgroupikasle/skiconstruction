@@ -4,6 +4,7 @@ import { ContactDetails } from "@/components/contact/ContactDetails";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { LocationMap } from "@/components/contact/LocationMap";
 import { Container } from "@/components/ui/Container";
+import { MotionReveal } from "@/components/ui/MotionReveal";
 import { enquiryTopics, type EnquiryTopic } from "@/lib/validation/contact-schema";
 
 export const metadata: Metadata = {
@@ -51,15 +52,21 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
       {/* 2. Contact Information & Send Us a Message Card */}
       <section aria-label="Contact options and enquiry form" className="py-6 sm:py-10">
         <Container className="grid grid-cols-1 lg:grid-cols-[0.88fr_1.12fr] gap-8 lg:gap-12 items-stretch">
-          <ContactDetails />
-          <ContactForm defaultTopic={defaultTopic} />
+          <MotionReveal variant="fade-right" className="h-full">
+            <ContactDetails />
+          </MotionReveal>
+          <MotionReveal variant="fade-left" delayMs={100} className="h-full">
+            <ContactForm defaultTopic={defaultTopic} />
+          </MotionReveal>
         </Container>
       </section>
 
       {/* 3. 3-Part Location Section */}
       <section aria-label="Our office location" className="py-4 sm:py-6 pb-12 sm:pb-16">
         <Container>
-          <LocationMap />
+          <MotionReveal variant="fade-up">
+            <LocationMap />
+          </MotionReveal>
         </Container>
       </section>
     </article>

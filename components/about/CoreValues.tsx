@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Award, Handshake, HardHat, Leaf, Users } from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Container } from "@/components/ui/Container";
 
 const valuesData = [
@@ -37,29 +35,27 @@ const valuesData = [
 export function CoreValues() {
   const sectionRef = useRef<HTMLElement>(null);
   const itemsRef = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setVisible(true);
       return;
     }
 
-    gsap.registerPlugin(ScrollTrigger);
-
-    const ctx = gsap.context(() => {
-      gsap.from(itemsRef.current?.querySelectorAll(".value-item") ?? [], {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-        },
-        y: 30,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.12,
-        ease: "power2.out",
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -93,9 +89,10 @@ export function CoreValues() {
             return (
               <div
                 key={val.subtitle}
-                className={`value-item flex flex-col items-center text-center px-4 py-2 ${
-                  !isLast ? "lg:border-r lg:border-brand-line" : ""
-                }`}
+                className={`value-item flex flex-col items-center text-center px-4 py-2 transition-all duration-700 ${
+                  visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+                } ${!isLast ? "lg:border-r lg:border-brand-line" : ""}`}
+                style={{ transitionDelay: `${idx * 80}ms` }}
               >
                 {/* Large Elegant Brand Green Outline Icon */}
                 <div className="flex size-16 sm:size-18 items-center justify-center text-brand-primary mb-3 transition-transform duration-300 hover:scale-110">

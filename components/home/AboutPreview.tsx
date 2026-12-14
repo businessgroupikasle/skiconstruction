@@ -5,6 +5,7 @@ import { GreenCTAButton } from "@/components/ui/GreenCTAButton";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FounderCard } from "@/components/home/FounderCard";
 import { ArchitecturalRuler } from "@/components/ui/ArchitecturalRuler";
+import { MotionReveal } from "@/components/ui/MotionReveal";
 
 const features = [
   { label: "Quality Construction", icon: Award },
@@ -22,7 +23,6 @@ function AboutVisual() {
         fill
         sizes="(min-width: 1024px) 35vw, (min-width: 640px) 50vw, 100vw"
         className="object-cover"
-        priority
       />
     </div>
   );
@@ -53,9 +53,11 @@ export function AboutPreview() {
       </div>
 
       <Container className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr_0.72fr] lg:gap-10">
-        <AboutVisual />
+        <MotionReveal variant="fade-right">
+          <AboutVisual />
+        </MotionReveal>
 
-        <div className="flex flex-col gap-6">
+        <MotionReveal variant="fade-up" delayMs={90} className="flex flex-col gap-6">
           <SectionHeading
             size="compact"
             eyebrow="About SKI Construction"
@@ -88,9 +90,11 @@ export function AboutPreview() {
               Know More About Us
             </GreenCTAButton>
           </div>
-        </div>
+        </MotionReveal>
 
-        <FounderCard imageSrc="/images/helmet-with-logo.jpg" />
+        <MotionReveal variant="fade-left" delayMs={180}>
+          <FounderCard imageSrc="/images/helmet-with-logo.jpg" />
+        </MotionReveal>
       </Container>
     </section>
   );

@@ -174,16 +174,27 @@ export function SiteHeader() {
   }, [pathname]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        const next = window.scrollY > 20;
+        setScrolled((prev) => (prev === next ? prev : next));
+      });
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const isDarkHero = isHome && !scrolled;
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-all duration-300 ${
+      className={`sticky top-0 z-40 transform-gpu transition-all duration-300 ${
         isDarkHero
           ? "bg-gradient-to-b from-black/80 via-black/45 to-transparent border-b border-white/10 -mb-[var(--header-height,76px)]"
           : "bg-white/95 backdrop-blur-md border-b border-brand-line/70 shadow-soft"

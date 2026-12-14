@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Building2, Calendar, MapPin, Users } from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Container } from "@/components/ui/Container";
 import type { Stat } from "@/data/types";
 
@@ -48,53 +46,59 @@ const statsData: StatItem[] = [
  * Company Highlights Statistics Band
  * Standardized across both Homepage and About page for visual and data consistency.
  */
-export function StatisticsBand({ items }: { items?: readonly Stat[] }) {
+export function StatisticsBand({ items: _items }: { items?: readonly Stat[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      setVisible(true);
       return;
     }
 
-    gsap.registerPlugin(ScrollTrigger);
+    let rafId = 0;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        observer.disconnect();
+        setVisible(true);
 
-    const ctx = gsap.context(() => {
-      // Animate stat items entrance
-      gsap.from(containerRef.current?.querySelectorAll(".stat-col") ?? [], {
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 85%",
-        },
-        y: 25,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.12,
-        ease: "power2.out",
-      });
+        const counters = Array.from(el.querySelectorAll<HTMLElement>(".counter-value"));
+        const duration = 1200;
+        const start = performance.now();
 
-      // Animate counter values
-      const counters = containerRef.current?.querySelectorAll(".counter-value") ?? [];
-      counters.forEach((el) => {
-        const target = parseFloat(el.getAttribute("data-target") ?? "0");
-        if (target > 0) {
-          const obj = { val: 0 };
-          gsap.to(obj, {
-            val: target,
-            duration: 1.8,
-            ease: "power2.out",
-            scrollTrigger: {
-              trigger: containerRef.current,
-              start: "top 85%",
-            },
-            onUpdate: () => {
-              el.textContent = Math.floor(obj.val).toString();
-            },
-          });
-        }
-      });
-    }, containerRef);
+        const tick = (now: number) => {
+          const t = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - t, 3);
+          for (const node of counters) {
+            const target = parseFloat(node.getAttribute("data-target") ?? "0");
+            if (target > 0) {
+              node.textContent = Math.floor(target * eased).toString();
+            }
+          }
+          if (t < 1) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            for (const node of counters) {
+              const target = node.getAttribute("data-target");
+              if (target) node.textContent = target;
+            }
+          }
+        };
+        rafId = requestAnimationFrame(tick);
+      },
+      { threshold: 0.15 },
+    );
 
-    return () => ctx.revert();
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return (
@@ -112,8 +116,10 @@ export function StatisticsBand({ items }: { items?: readonly Stat[] }) {
             return (
               <div
                 key={stat.label}
-                className={`stat-col min-w-0 flex flex-col items-center text-center gap-3 px-2 lg:flex-row lg:items-center lg:justify-start lg:gap-3 lg:px-2 xl:gap-4 xl:px-4 lg:text-left ${!isLast ? "md:border-r md:border-brand-line" : ""
-                  }`}
+                className={`stat-col min-w-0 flex flex-col items-center text-center gap-3 px-2 lg:flex-row lg:items-center lg:justify-start lg:gap-3 lg:px-2 xl:gap-4 xl:px-4 lg:text-left transition-all duration-700 ${
+                  visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+                } ${!isLast ? "md:border-r md:border-brand-line" : ""}`}
+                style={{ transitionDelay: `${idx * 80}ms` }}
               >
                 {/* Brand Green Outline Icon */}
                 <div className="flex size-12 sm:size-14 shrink-0 items-center justify-center rounded-2xl bg-white border border-brand-primary/25 shadow-xs text-brand-primary">

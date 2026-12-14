@@ -1,5 +1,6 @@
 import { BenefitCard } from "@/components/home/BenefitCard";
 import { Container } from "@/components/ui/Container";
+import { MotionReveal } from "@/components/ui/MotionReveal";
 import { benefits } from "@/data/content";
 
 /** Why Choose Us: four glassy benefit cards showcasing SKI Construction advantages. */
@@ -20,7 +21,7 @@ export function WhyChooseUsSection() {
       />
 
       <Container className="flex flex-col gap-8 sm:gap-10">
-        <div className="flex flex-col gap-2.5 max-w-2xl">
+        <MotionReveal variant="fade-up" className="flex flex-col gap-2.5 max-w-2xl">
           <p className="text-xs font-bold tracking-[0.22em] text-brand-primary uppercase">Why choose us</p>
           <h2 id="why-heading" className="text-2xl sm:text-3xl lg:text-4xl leading-tight font-extrabold text-brand-dark">
             The SKI Construction Advantage
@@ -28,11 +29,13 @@ export function WhyChooseUsSection() {
           <p className="text-sm sm:text-base text-brand-muted">
             Engineering expertise, municipal compliance, and transparent financial estimates for every homeowner.
           </p>
-        </div>
+        </MotionReveal>
         <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-          {benefits.map((benefit) => (
+          {benefits.map((benefit, index) => (
             <li key={benefit.id} className="h-full">
-              <BenefitCard benefit={benefit} />
+              <MotionReveal variant="fade-up" delayMs={index * 80} className="h-full">
+                <BenefitCard benefit={benefit} />
+              </MotionReveal>
             </li>
           ))}
         </ul>

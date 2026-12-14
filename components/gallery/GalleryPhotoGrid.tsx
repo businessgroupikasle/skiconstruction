@@ -70,7 +70,7 @@ export function GalleryPhotoGrid({ photos, onSelectPhoto }: GalleryPhotoGridProp
                 src={photo.src}
                 alt={photo.alt}
                 fill
-                unoptimized
+                unoptimized={photo.src.includes("&") || photo.src.includes("%26") || photo.src.includes(" ")}
                 sizes={
                   featured.length === 8 || featured.length === 4
                     ? "(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 100vw"
@@ -109,7 +109,7 @@ export function GalleryPhotoGrid({ photos, onSelectPhoto }: GalleryPhotoGridProp
                   src={photo.src}
                   alt={photo.alt}
                   fill
-                  unoptimized
+                  unoptimized={photo.src.includes("&") || photo.src.includes("%26") || photo.src.includes(" ")}
                   sizes={
                     slotIdx === 3
                       ? "(min-width: 1024px) 28vw, (min-width: 640px) 48vw, 100vw"

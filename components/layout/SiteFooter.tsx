@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { SkiLogo } from "@/components/brand/SkiLogo";
 import { Container } from "@/components/ui/Container";
+import { MotionReveal } from "@/components/ui/MotionReveal";
 import { WhatsAppIcon, InstagramIcon, FacebookIcon } from "@/components/ui/icons";
 import { footerQuickLinks } from "@/data/content";
 import { brand, contact, socialProfiles } from "@/lib/brand";
@@ -72,7 +73,8 @@ export function SiteFooter() {
           MAIN 4-COLUMN FOOTER CONTENT (2 COLS ON MOBILE, 4 ON DESKTOP)
          ========================================================= */}
       <Container className="py-12 sm:py-16">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-8 gap-y-8 lg:gap-8 xl:gap-10 items-start">
+        <MotionReveal variant="fade">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-8 gap-y-8 lg:gap-8 xl:gap-10 items-start">
           {/* -------------------------------------------------------
               COL 1: Brand & Company Summary
              ------------------------------------------------------- */}
@@ -278,6 +280,7 @@ export function SiteFooter() {
             </div>
           </div>
         </div>
+        </MotionReveal>
       </Container>
 
       {/* =========================================================

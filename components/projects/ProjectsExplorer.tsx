@@ -15,6 +15,7 @@ import {
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { projectsList, type ProjectStatus, type ProjectItem } from "@/data/projects-list";
 import { buildWhatsAppUrl } from "@/lib/links";
+import { MotionReveal } from "@/components/ui/MotionReveal";
 
 /**
  * Interactive Projects Explorer Component
@@ -103,14 +104,16 @@ export function ProjectsExplorer() {
           PROJECT CARDS GRID: CONSTX OVERLAPPING FLOATING STYLE
          ========================================================= */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 items-start">
-        {displayedProjects.map((project) => {
+        {displayedProjects.map((project, idx) => {
           const isOngoing = project.status === "ongoing";
           const whatsappMsg = `Hello SKI Construction, I saw your ${project.status} project "${project.title}" in ${project.location} and would like to know more details.`;
           const enquiryUrl = buildWhatsAppUrl(whatsappMsg);
 
           return (
-            <div
+            <MotionReveal
               key={project.id}
+              variant="scale-in"
+              delayMs={(idx % 6) * 65}
               className="group flex flex-col transition-all duration-300"
             >
               {/* 1. Upper Rounded Image Container */}
@@ -202,7 +205,7 @@ export function ProjectsExplorer() {
                   </span>
                 </a>
               </div>
-            </div>
+            </MotionReveal>
           );
         })}
       </div>

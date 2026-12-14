@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ChevronDown, HelpCircle } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { MotionReveal } from "@/components/ui/MotionReveal";
 import { homeFaqs } from "@/data/home-faqs";
 
 export function HomeFaqSection() {
@@ -20,7 +21,7 @@ export function HomeFaqSection() {
       <Container>
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
         {/* Left: sticky section header */}
-        <div className="flex flex-col items-start text-left lg:col-span-5 lg:sticky lg:top-[calc(var(--header-height,76px)+2rem)]">
+        <MotionReveal variant="fade-right" className="flex flex-col items-start text-left lg:col-span-5 lg:sticky lg:top-[calc(var(--header-height,76px)+2rem)]">
           <div className="inline-flex items-center gap-2 rounded-full border border-brand-primary/20 bg-brand-soft px-3.5 py-1 text-xs font-semibold text-brand-primary">
             <HelpCircle className="size-3.5" aria-hidden="true" />
             <span>Frequently Asked Questions</span>
@@ -36,10 +37,10 @@ export function HomeFaqSection() {
           <p className="mt-3 text-sm text-brand-muted sm:text-base max-w-md">
             Find clear, honest answers about our construction process, Registered LBS plan approvals, Vastu plans, and engineering consulting services in Kinathukadavu and Coimbatore.
           </p>
-        </div>
+        </MotionReveal>
 
         {/* Right: accordion list */}
-        <div className="lg:col-span-7 divide-y divide-brand-line/70 rounded-2xl border border-brand-line/70 bg-white p-4 sm:p-8 shadow-xs">
+        <MotionReveal variant="fade-up" delayMs={100} className="lg:col-span-7 divide-y divide-brand-line/70 rounded-2xl border border-brand-line/70 bg-white p-4 sm:p-8 shadow-xs">
           {homeFaqs.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
@@ -69,7 +70,7 @@ export function HomeFaqSection() {
               </div>
             );
           })}
-        </div>
+        </MotionReveal>
         </div>
       </Container>
     </section>

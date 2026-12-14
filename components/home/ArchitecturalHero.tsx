@@ -102,7 +102,7 @@ export function ArchitecturalHero() {
     const rect = sticky.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const targetWidth = Math.round(rect.width * dpr);
     const targetHeight = Math.round(rect.height * dpr);
 
@@ -149,7 +149,7 @@ export function ArchitecturalHero() {
           const dy = (ch - dh) * 0.5;
 
           ctx.imageSmoothingEnabled = true;
-          ctx.imageSmoothingQuality = "high";
+          ctx.imageSmoothingQuality = "medium";
           ctx.drawImage(frame, dx, dy, dw, dh);
           lastDrawnFrameRef.current = frame;
         }
@@ -377,6 +377,7 @@ export function ArchitecturalHero() {
             src={getFrameUrl(0)}
             alt="SKI Construction Architectural Project Hero"
             fetchPriority="high"
+            decoding="async"
             className="absolute inset-0 h-full w-full object-cover object-center pointer-events-none contrast-[1.04] saturate-[1.03]"
           />
         )}

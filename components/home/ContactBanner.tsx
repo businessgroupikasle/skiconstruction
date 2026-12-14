@@ -1,5 +1,6 @@
 import { Container } from "@/components/ui/Container";
 import { GreenCTAButton } from "@/components/ui/GreenCTAButton";
+import { MotionReveal } from "@/components/ui/MotionReveal";
 import { contact } from "@/lib/brand";
 import { telHref } from "@/lib/links";
 
@@ -28,21 +29,23 @@ export function ContactBanner({
         <path d="M110 160 V100 H150 V160" />
         <path d="M200 160 V40 H300 V160 M230 60 H270 M230 100 H270" />
       </svg>
-      <Container className="flex flex-col gap-6 py-10 sm:py-12 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-col gap-2">
-          <h2 id="contact-banner-title" className="text-2xl font-extrabold sm:text-3xl lg:text-[2rem]">
-            {title}
-          </h2>
-          <p className="text-sm text-white/90 sm:text-base">{description}</p>
-        </div>
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <GreenCTAButton href={telHref} variant="ghost-light" icon="phone" size="md" ariaLabel={`Call ${contact.phoneDisplay}`}>
-            {contact.phoneDisplay}
-          </GreenCTAButton>
-          <GreenCTAButton href="/contact" variant="white" size="md">
-            Get a Free Quote
-          </GreenCTAButton>
-        </div>
+      <Container className="py-10 sm:py-12">
+        <MotionReveal variant="scale-in" className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-2">
+            <h2 id="contact-banner-title" className="text-2xl font-extrabold sm:text-3xl lg:text-[2rem]">
+              {title}
+            </h2>
+            <p className="text-sm text-white/90 sm:text-base">{description}</p>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <GreenCTAButton href={telHref} variant="ghost-light" icon="phone" size="md" ariaLabel={`Call ${contact.phoneDisplay}`}>
+              {contact.phoneDisplay}
+            </GreenCTAButton>
+            <GreenCTAButton href="/contact" variant="white" size="md">
+              Get a Free Quote
+            </GreenCTAButton>
+          </div>
+        </MotionReveal>
       </Container>
     </section>
   );

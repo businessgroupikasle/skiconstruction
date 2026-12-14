@@ -1,9 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/ui/Container";
 
 export function WhoWeAre() {
@@ -11,55 +9,27 @@ export function WhoWeAre() {
   const leftColRef = useRef<HTMLDivElement>(null);
   const centerColRef = useRef<HTMLDivElement>(null);
   const rightColRef = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setVisible(true);
       return;
     }
 
-    gsap.registerPlugin(ScrollTrigger);
-
-    const ctx = gsap.context(() => {
-      // Left image card entrance
-      gsap.from(leftColRef.current, {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-        },
-        x: -40,
-        opacity: 0,
-        duration: 0.9,
-        ease: "power2.out",
-      });
-
-      // Center text entrance
-      gsap.from(centerColRef.current, {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-        },
-        y: 30,
-        opacity: 0,
-        duration: 0.9,
-        delay: 0.15,
-        ease: "power2.out",
-      });
-
-      // Right wireframe sketch subtle fade-in
-      gsap.from(rightColRef.current, {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top 80%",
-        },
-        x: 40,
-        opacity: 0,
-        duration: 1.1,
-        delay: 0.25,
-        ease: "power2.out",
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -71,7 +41,12 @@ export function WhoWeAre() {
       <Container className="relative">
         <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.1fr_0.8fr] lg:gap-10">
           {/* Left Column: Image with signature brand green top-left swoosh curve */}
-          <div ref={leftColRef} className="relative mx-auto w-full max-w-md lg:max-w-none">
+          <div
+            ref={leftColRef}
+            className={`relative mx-auto w-full max-w-md lg:max-w-none transition-all duration-700 ${
+              visible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-6"
+            }`}
+          >
             {/* Signature Brand Green Corner Swoosh / Frame Accent */}
             <div className="absolute -top-3.5 -left-3.5 z-20 pointer-events-none">
               <svg width="90" height="90" viewBox="0 0 90 90" fill="none">
@@ -102,7 +77,12 @@ export function WhoWeAre() {
           </div>
 
           {/* Center Column: Text Description */}
-          <div ref={centerColRef} className="flex flex-col gap-4 text-left">
+          <div
+            ref={centerColRef}
+            className={`flex flex-col gap-4 text-left transition-all duration-700 delay-150 ${
+              visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+            }`}
+          >
             <h2
               id="who-we-are-heading"
               className="text-2xl xs:text-3xl sm:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight text-brand-dark leading-tight"

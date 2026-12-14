@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import { MapPin, Navigation, ExternalLink, Maximize2 } from "lucide-react";
 import { contact } from "@/lib/brand";
 import { buildMapsEmbedUrl, mapsDirectionsUrl } from "@/lib/links";
@@ -11,22 +14,46 @@ import { buildMapsEmbedUrl, mapsDirectionsUrl } from "@/lib/links";
  * - Right: Office facade photo showing SKI Construction illuminated signage on stone wall
  */
 export function LocationMap() {
+  const mapRef = useRef<HTMLDivElement>(null);
+  const [showMap, setShowMap] = useState(false);
+
+  useEffect(() => {
+    const el = mapRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShowMap(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section aria-labelledby="location-heading" className="py-4">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
         {/* ========================================================================= */}
         {/* 1. LEFT: Interactive Google Map Card (5 cols on lg)                       */}
         {/* ========================================================================= */}
-        <div className="lg:col-span-5 relative h-[250px] sm:h-[280px] lg:h-[300px] rounded-3xl overflow-hidden border border-brand-line/80 bg-brand-soft shadow-card group">
-          {/* Live Google Map iframe */}
-          <iframe
-            title={`Google Map showing ${contact.mapsQuery}`}
-            src={buildMapsEmbedUrl(contact.mapsQuery)}
-            className="absolute inset-0 size-full border-0 filter contrast-[1.02]"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            allowFullScreen
-          />
+        <div
+          ref={mapRef}
+          className="lg:col-span-5 relative h-[250px] sm:h-[280px] lg:h-[300px] rounded-3xl overflow-hidden border border-brand-line/80 bg-brand-soft shadow-card group"
+        >
+          {/* Live Google Map iframe (mounted lazily near viewport) */}
+          {showMap && (
+            <iframe
+              title={`Google Map showing ${contact.mapsQuery}`}
+              src={buildMapsEmbedUrl(contact.mapsQuery)}
+              className="absolute inset-0 size-full border-0 filter contrast-[1.02]"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          )}
 
 
           {/* Direct Fullscreen map link */}
