@@ -47,7 +47,7 @@ export function AboutHero() {
       className="relative w-full overflow-hidden bg-brand-dark"
     >
       {/* Background split layout */}
-      <div className="relative min-h-[520px] sm:min-h-[580px] lg:min-h-[620px] w-full">
+      <div className="relative min-h-[400px] xs:min-h-[460px] sm:min-h-[540px] md:min-h-[600px] lg:min-h-[620px] w-full">
         {/* Right Villa Image */}
         <div
           ref={imageRef}
@@ -74,7 +74,7 @@ export function AboutHero() {
         </div>
 
         {/* Content Container */}
-        <Container className="relative z-20 flex min-h-[520px] sm:min-h-[580px] lg:min-h-[620px] items-center pt-8 pb-20">
+        <Container className="relative z-20 flex min-h-[400px] xs:min-h-[460px] sm:min-h-[540px] md:min-h-[600px] lg:min-h-[620px] items-center pt-6 sm:pt-8 pb-14 sm:pb-20">
           <div ref={textRef} className="max-w-xl py-8 text-white">
             {/* Eyebrow with green accent line */}
             <div className="animate-item flex items-center gap-3 mb-4">
@@ -85,14 +85,14 @@ export function AboutHero() {
             </div>
 
             {/* Main Heading with Brand Green Highlight */}
-            <h1 className="animate-item font-sans text-3xl xs:text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-white leading-[1.12] mb-6">
+            <h1 className="animate-item font-sans text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-white leading-[1.12] mb-4 sm:mb-6">
               Building Spaces <br />
               That Add Value <br />
               <span className="text-brand-accent drop-shadow-xs">To Your Life</span>
             </h1>
 
             {/* Description */}
-            <p className="animate-item text-sm sm:text-base leading-relaxed text-white/85 max-w-md mb-6 font-normal">
+            <p className="animate-item text-xs xs:text-sm sm:text-base leading-relaxed text-white/85 max-w-md mb-4 sm:mb-6 font-normal">
               A trusted construction and engineering partner in Coimbatore, delivering quality spaces with precision,
               transparency and care.
             </p>

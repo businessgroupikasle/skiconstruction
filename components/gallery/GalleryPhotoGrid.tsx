@@ -52,10 +52,10 @@ export function GalleryPhotoGrid({ photos, onSelectPhoto }: GalleryPhotoGridProp
     <div className="flex flex-col gap-4 sm:gap-5">
       {featured.length > 0 && (
         <div
-          className={`grid w-full grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 ${
+          className={`grid w-full grid-cols-1 gap-2.5 xs:gap-3 sm:grid-cols-2 sm:gap-3 md:gap-3.5 lg:gap-4 ${
             featured.length === 8 || featured.length === 4
-              ? "lg:grid-cols-4"
-              : "lg:grid-cols-3"
+              ? "md:grid-cols-3 lg:grid-cols-4"
+              : "md:grid-cols-2 lg:grid-cols-3"
           }`}
         >
           {featured.map((photo) => (
@@ -92,7 +92,7 @@ export function GalleryPhotoGrid({ photos, onSelectPhoto }: GalleryPhotoGridProp
       {blocks.map((block, blockIdx) => (
         <div
           key={`bento-block-${block[0]?.id ?? blockIdx}`}
-          className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-[1.05fr_1fr_1.45fr_1fr_1fr] lg:grid-rows-2 lg:h-[340px] xl:h-[390px]"
+          className="grid grid-cols-1 gap-2.5 xs:gap-3 sm:grid-cols-2 sm:gap-3 md:gap-3.5 lg:grid-cols-[1.05fr_1fr_1.45fr_1fr_1fr] lg:grid-rows-2 md:h-[260px] lg:h-[340px] xl:h-[390px]"
         >
           {block.map((photo, slotIdx) => {
             const slotClass = BENTO_SLOTS[slotIdx] ?? "";

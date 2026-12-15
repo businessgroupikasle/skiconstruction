@@ -239,49 +239,51 @@ export function ContactForm({ defaultTopic }: ContactFormProps) {
         </div>
 
         {/* Quick Send via Choice (WhatsApp or Email toggle) */}
-        <div className="flex items-center gap-4 text-xs font-medium text-gray-600 pt-1">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs font-medium text-gray-600 pt-1">
           <span className="font-semibold text-gray-700">Deliver via:</span>
-          <label className="inline-flex items-center gap-1.5 cursor-pointer">
-            <input
-              type="radio"
-              name="channel"
-              value="whatsapp"
-              checked={channel === "whatsapp"}
-              onChange={() => setChannel("whatsapp")}
-              className="text-[#143d2b] focus:ring-[#143d2b]"
-            />
-            <span>WhatsApp (Fastest)</span>
-          </label>
-          <label className="inline-flex items-center gap-1.5 cursor-pointer">
-            <input
-              type="radio"
-              name="channel"
-              value="email"
-              checked={channel === "email"}
-              onChange={() => setChannel("email")}
-              className="text-[#143d2b] focus:ring-[#143d2b]"
-            />
-            <span>Email</span>
-          </label>
+          <div className="flex flex-wrap gap-3">
+            <label className="inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+              <input
+                type="radio"
+                name="channel"
+                value="whatsapp"
+                checked={channel === "whatsapp"}
+                onChange={() => setChannel("whatsapp")}
+                className="text-[#143d2b] focus:ring-[#143d2b]"
+              />
+              <span>WhatsApp (Fastest)</span>
+            </label>
+            <label className="inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+              <input
+                type="radio"
+                name="channel"
+                value="email"
+                checked={channel === "email"}
+                onChange={() => setChannel("email")}
+                className="text-[#143d2b] focus:ring-[#143d2b]"
+              />
+              <span>Email</span>
+            </label>
+          </div>
         </div>
 
         {/* Form Footer */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-gray-100 mt-1">
+        <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pt-3 border-t border-gray-100 mt-1">
+          {/* Trust Badge */}
+          <div className="flex items-center gap-2 text-xs font-medium text-gray-500 text-center sm:text-left">
+            <ShieldCheck className="size-4 text-brand-primary shrink-0" />
+            <span className="line-clamp-2">Your information is safe with us.</span>
+          </div>
+
           {/* Submit Button */}
           <button
             type="submit"
             disabled={isSubmitting}
-            className="inline-flex items-center justify-center gap-2.5 rounded-xl bg-[#143d2b] hover:bg-[#0c2e1f] text-white px-7 py-3 text-sm font-bold shadow-md hover:shadow-lg transition-all active:scale-98 cursor-pointer disabled:opacity-70"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 sm:gap-2.5 rounded-xl bg-[#143d2b] hover:bg-[#0c2e1f] text-white px-5 sm:px-7 py-2.5 sm:py-3 text-sm font-bold shadow-md hover:shadow-lg transition-all active:scale-98 cursor-pointer disabled:opacity-70 shrink-0"
           >
             <span>Send Message</span>
             <ArrowRight className="size-4" />
           </button>
-
-          {/* Trust Badge */}
-          <div className="flex items-center gap-2 text-xs font-medium text-gray-500">
-            <ShieldCheck className="size-4 text-brand-primary shrink-0" />
-            <span>Your information is safe with us.</span>
-          </div>
         </div>
       </form>
 
