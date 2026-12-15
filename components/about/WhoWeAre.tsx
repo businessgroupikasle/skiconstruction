@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { UserRound } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { founder } from "@/lib/brand";
 
 export function WhoWeAre() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -39,7 +41,7 @@ export function WhoWeAre() {
       className="relative bg-white pt-10 sm:pt-14 pb-14 sm:pb-20 overflow-hidden"
     >
       <Container className="relative">
-        <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.1fr_0.8fr] lg:gap-10">
+        <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-[1fr_1.1fr_0.8fr] lg:gap-10">
           {/* Left Column: Image with signature brand green top-left swoosh curve */}
           <div
             ref={leftColRef}
@@ -71,8 +73,24 @@ export function WhoWeAre() {
                 alt="Er. D. Satheeshkumar, Registered LBS Engineer at SKI Construction"
                 fill
                 sizes="(min-width: 1024px) 35vw, (min-width: 640px) 70vw, 100vw"
-                className="object-cover transition-transform duration-700 hover:scale-105"
+                className="object-cover object-top transition-transform duration-700 hover:scale-105"
               />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"
+              />
+              <div className="absolute left-3 bottom-3 max-w-[calc(100%-1.5rem)] flex items-center gap-2 rounded-xl bg-white/95 px-2.5 py-1.5 shadow-soft backdrop-blur">
+                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-brand-primary text-white">
+                  <UserRound aria-hidden="true" className="size-3.5" />
+                </span>
+                <div className="min-w-0">
+                  <div className="truncate text-[11px] sm:text-xs leading-tight font-extrabold text-brand-dark">
+                    {founder.name}
+                    <span className="font-semibold text-brand-primary"> · {founder.credentials}</span>
+                  </div>
+                  <div className="truncate text-[10px] text-brand-muted">{founder.role}</div>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -100,9 +118,9 @@ export function WhoWeAre() {
           {/* Right Column: Modern 3D Architectural Building Render */}
           <div
             ref={rightColRef}
-            className="hidden md:flex justify-center lg:justify-end items-center select-none"
+            className="hidden lg:flex justify-end items-center select-none"
           >
-            <div className="relative w-[230px] sm:w-[270px] lg:w-[310px] aspect-[1000/1135] overflow-hidden transition-transform duration-500 hover:scale-105">
+            <div className="relative w-[280px] lg:w-[310px] aspect-[1000/1135] overflow-hidden transition-transform duration-500 hover:scale-105">
               <Image
                 src="/images/cutouts/building-transparent-2.png"
                 alt="SKI Construction Modern 3D Architectural Building"

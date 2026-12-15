@@ -42,7 +42,7 @@ function ServiceCard({ service }: { service?: Service }) {
         className="flex flex-col focus:outline-none"
       >
         {/* Upper Rounded Image */}
-        <div className="relative h-[230px] sm:h-[260px] lg:h-[270px] w-full overflow-hidden rounded-3xl bg-brand-soft border border-brand-line/70 shadow-sm">
+        <div className="relative h-[160px] xs:h-[180px] sm:h-[220px] md:h-[240px] lg:h-[270px] w-full overflow-hidden rounded-2xl sm:rounded-3xl bg-brand-soft border border-brand-line/70 shadow-sm">
           <Image
             src={service.image.src}
             alt={service.image.alt}
@@ -57,7 +57,7 @@ function ServiceCard({ service }: { service?: Service }) {
         </div>
 
         {/* Floating Overlapping White Card (Signature layout from reference) */}
-        <div className="-mt-12 mx-4 sm:mx-5 relative z-10 flex items-center justify-between gap-4 rounded-2xl bg-white p-5 sm:p-5.5 shadow-card border border-brand-line/80 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-2xl group-hover:border-brand-primary/40">
+        <div className="-mt-8 sm:-mt-10 md:-mt-12 mx-3 sm:mx-4 md:mx-5 relative z-10 flex items-center justify-between gap-3 sm:gap-4 rounded-xl sm:rounded-2xl bg-white p-3.5 sm:p-4 md:p-5 md:p-5.5 shadow-sm sm:shadow-card border border-brand-line/80 transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-2xl group-hover:border-brand-primary/40">
           {/* Left Side: Title & Read More */}
           <div className="flex flex-col min-w-0 pr-2">
             <h3 className="text-base sm:text-lg font-bold text-brand-dark group-hover:text-brand-primary transition-colors leading-snug line-clamp-2">
@@ -134,7 +134,7 @@ export function FlowingServicesShowcase() {
       </div>
 
       {/* Main Flowing Viewport Window */}
-      <div className="relative h-[720px] sm:h-[800px] lg:h-[860px] overflow-hidden rounded-3xl">
+      <div className="relative h-[400px] xs:h-[480px] sm:h-[600px] md:h-[720px] lg:h-[860px] overflow-hidden rounded-3xl">
         {/* Top Gradient Fade Overlay for seamless infinite transition */}
         <div
           aria-hidden="true"
@@ -148,7 +148,7 @@ export function FlowingServicesShowcase() {
         />
 
         {/* 3-Column Flowing Grid with Guaranteed Pause on Hover */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-8 xl:gap-10 h-full">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-7 lg:gap-8 xl:gap-10 h-full">
           {/* =====================================================
               COLUMN 1 (LEFT): FLOWS UP (Smooth 30s Pace)
              ===================================================== */}
@@ -166,7 +166,7 @@ export function FlowingServicesShowcase() {
           {/* =====================================================
               COLUMN 2 (CENTER): FLOWS DOWN (Dynamic 24s Counter-Pace)
              ===================================================== */}
-          <div className="flowing-showcase-column overflow-hidden h-full hidden md:block">
+          <div className="flowing-showcase-column overflow-hidden h-full hidden sm:block">
             <div
               className="flex flex-col animate-flow-col-2 will-change-transform pt-8"
               style={{ animationPlayState: isPaused ? "paused" : "running" }}

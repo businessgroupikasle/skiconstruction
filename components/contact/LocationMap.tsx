@@ -35,13 +35,13 @@ export function LocationMap() {
 
   return (
     <section aria-labelledby="location-heading" className="py-4">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-center">
         {/* ========================================================================= */}
         {/* 1. LEFT: Interactive Google Map Card (5 cols on lg)                       */}
         {/* ========================================================================= */}
         <div
           ref={mapRef}
-          className="lg:col-span-5 relative h-[250px] sm:h-[280px] lg:h-[300px] rounded-3xl overflow-hidden border border-brand-line/80 bg-brand-soft shadow-card group"
+          className="md:col-span-1 lg:col-span-5 relative h-[220px] sm:h-[260px] md:h-[280px] lg:h-[300px] rounded-2xl sm:rounded-3xl overflow-hidden border border-brand-line/80 bg-brand-soft shadow-card group"
         >
           {/* Live Google Map iframe (mounted lazily near viewport) */}
           {showMap && (
@@ -71,7 +71,7 @@ export function LocationMap() {
         {/* ========================================================================= */}
         {/* 2. MIDDLE: Address Details & Directions CTA (3 cols on lg)                */}
         {/* ========================================================================= */}
-        <div className="lg:col-span-3 flex flex-col justify-center gap-4 py-2">
+        <div className="md:col-span-1 lg:col-span-3 flex flex-col justify-center gap-3 sm:gap-4 py-2">
           {/* Header */}
           <div className="flex items-center gap-2">
             <MapPin className="size-6 text-[#f5b838] fill-[#f5b838]/20 shrink-0" />
@@ -106,7 +106,7 @@ export function LocationMap() {
         {/* ========================================================================= */}
         {/* 3. RIGHT: Office Facade Image (4 cols on lg)                              */}
         {/* ========================================================================= */}
-        <div className="lg:col-span-4 relative h-[250px] sm:h-[280px] lg:h-[300px] rounded-3xl overflow-hidden border border-brand-line/80 shadow-card bg-stone-900 group">
+        <div className="md:col-span-2 lg:col-span-4 relative aspect-[16/9] w-full rounded-2xl sm:rounded-3xl overflow-hidden border border-brand-line/80 shadow-card bg-stone-900 group">
           <Image
             src="/images/contact/ski.png"
             alt="SKI Construction Office Entrance & Showroom"
