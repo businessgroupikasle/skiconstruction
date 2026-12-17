@@ -41,7 +41,7 @@ export function WhoWeAre() {
       className="relative bg-white pt-10 sm:pt-14 pb-14 sm:pb-20 overflow-hidden"
     >
       <Container className="relative">
-        <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-[1fr_1.1fr_0.8fr] lg:gap-10">
+        <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-[1.2fr_1.05fr_0.75fr] lg:gap-10">
           {/* Left Column: Image with signature brand green top-left swoosh curve */}
           <div
             ref={leftColRef}
@@ -67,13 +67,13 @@ export function WhoWeAre() {
             </div>
 
             {/* Main Rounded Frame */}
-            <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-brand-line/60 bg-brand-soft shadow-card">
+            <div className="relative aspect-[1550/1015] w-full overflow-hidden rounded-3xl border border-brand-line/60 bg-brand-soft shadow-card">
               <Image
                 src="/images/about/Satheeshkumar.png"
                 alt="Er. D. Satheeshkumar, Registered LBS Engineer at SKI Construction"
                 fill
-                sizes="(min-width: 1024px) 35vw, (min-width: 640px) 70vw, 100vw"
-                className="object-cover object-top transition-transform duration-700 hover:scale-105"
+                sizes="(min-width: 1024px) 40vw, (min-width: 640px) 70vw, 100vw"
+                className="object-cover object-center transition-transform duration-700 hover:scale-105"
               />
               <div
                 aria-hidden="true"
@@ -109,9 +109,11 @@ export function WhoWeAre() {
             </h2>
 
             <p className="text-sm sm:text-base leading-relaxed text-brand-muted font-normal">
-              SKI Construction is a Coimbatore-based construction and engineering company, known for high-quality
-              construction, reliable consulting and end-to-end plan approval support. We design and build homes,
-              commercial spaces and real estate assets that are functional, aesthetic and built to last.
+              Led by Registered LBS Engineer Er. D. Satheeshkumar, SKI Construction is a trusted construction and
+              civil engineering company in Kinathukadavu, Coimbatore, specializing in turnkey residential and
+              commercial building construction, 3D elevation design, and end-to-end DTCP and LPA plan approval
+              consulting. We design and build functional, aesthetic, and structurally durable homes and real
+              estate assets built to last across Coimbatore and Tamil Nadu.
             </p>
           </div>
 

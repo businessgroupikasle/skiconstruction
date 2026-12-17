@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { contact } from "@/lib/brand";
-import { mailtoHref, officeTelHref, telHref } from "@/lib/links";
+import { mailtoHref, officeMailtoHref, officeTelHref, telHref } from "@/lib/links";
 
 /**
  * Contact Information Column
@@ -9,7 +9,7 @@ import { mailtoHref, officeTelHref, telHref } from "@/lib/links";
  * - "GET IN TOUCH ──" gold eyebrow
  * - "Contact Information" prominent headline
  * - Subtitle description
- * - 3 dark green rounded-square icon list items (Phone, Email, Office Address)
+ * - 5 dark green rounded-square icon list items (Phone, Office Phone, Email, Office Email, Office Address)
  * - Faint architectural wireframe sketch watermark in the background
  */
 export function ContactDetails() {
@@ -34,7 +34,7 @@ export function ContactDetails() {
           Reach out to us through phone, email or visit our office. Our team will be happy to assist you.
         </p>
 
-        {/* 3 Contact Info Items */}
+        {/* 5 Contact Info Items */}
         <div className="flex flex-col gap-5 sm:gap-6">
           {/* Phone Item */}
           <div className="flex items-start gap-4 group">
@@ -42,18 +42,28 @@ export function ContactDetails() {
               <Phone className="size-5" />
             </span>
             <div className="flex flex-col pt-0.5">
-              <span className="text-xs font-semibold text-gray-500">Phone</span>
+              <span className="text-xs font-normal text-gray-500">Phone</span>
               <a
                 href={telHref}
-                className="text-base sm:text-lg font-bold text-[#11231a] hover:text-brand-primary transition-colors"
+                className="text-sm sm:text-base font-normal text-[#11231a] hover:text-brand-primary transition-colors mt-0.5"
               >
                 {contact.phoneDisplay}
               </a>
+            </div>
+          </div>
+
+          {/* Office Phone Item */}
+          <div className="flex items-start gap-4 group">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#143d2b] text-white shadow-md transition-transform duration-300 group-hover:scale-105 group-hover:bg-[#0c2e1f]">
+              <Phone className="size-5" />
+            </span>
+            <div className="flex flex-col pt-0.5">
+              <span className="text-xs font-normal text-gray-500">Office Phone</span>
               <a
                 href={officeTelHref}
-                className="text-sm sm:text-base font-bold text-[#11231a] hover:text-brand-primary transition-colors mt-0.5"
+                className="text-sm sm:text-base font-normal text-[#11231a] hover:text-brand-primary transition-colors mt-0.5"
               >
-                Office: {contact.officePhoneDisplay}
+                {contact.officePhoneDisplay}
               </a>
             </div>
           </div>
@@ -64,12 +74,28 @@ export function ContactDetails() {
               <Mail className="size-5" />
             </span>
             <div className="flex flex-col pt-0.5">
-              <span className="text-xs font-semibold text-gray-500">Email</span>
+              <span className="text-xs font-normal text-gray-500">Email</span>
               <a
                 href={mailtoHref}
-                className="text-sm sm:text-base font-bold text-[#11231a] hover:text-brand-primary transition-colors break-all"
+                className="text-sm sm:text-base font-normal text-[#11231a] hover:text-brand-primary transition-colors break-all mt-0.5"
               >
                 {contact.email}
+              </a>
+            </div>
+          </div>
+
+          {/* Office Email Item */}
+          <div className="flex items-start gap-4 group">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#143d2b] text-white shadow-md transition-transform duration-300 group-hover:scale-105 group-hover:bg-[#0c2e1f]">
+              <Mail className="size-5" />
+            </span>
+            <div className="flex flex-col pt-0.5">
+              <span className="text-xs font-normal text-gray-500">Office Email</span>
+              <a
+                href={officeMailtoHref}
+                className="text-sm sm:text-base font-normal text-[#11231a] hover:text-brand-primary transition-colors break-all mt-0.5"
+              >
+                {contact.officeEmail}
               </a>
             </div>
           </div>
@@ -80,8 +106,8 @@ export function ContactDetails() {
               <MapPin className="size-5" />
             </span>
             <div className="flex flex-col pt-0.5 max-w-sm">
-              <span className="text-xs font-semibold text-gray-500">Office Address</span>
-              <address className="text-sm sm:text-base font-medium leading-snug text-[#11231a] not-italic mt-0.5">
+              <span className="text-xs font-normal text-gray-500">Office Address</span>
+              <address className="text-sm sm:text-base font-normal leading-snug text-[#11231a] not-italic mt-0.5">
                 {contact.addressLine1},
                 <br />
                 {contact.addressLine2}

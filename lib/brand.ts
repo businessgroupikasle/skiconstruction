@@ -31,6 +31,7 @@ export const contact = {
   /** WhatsApp click-to-chat uses the number without "+" */
   whatsappNumber: "918526224354",
   email: "skiconstruction.cbe@gmail.com",
+  officeEmail: "skiconstruction.cbe.office@gmail.com",
   addressLine1: "Near MLA Office, Krishnasamypuram",
   addressLine2: "Kinathukadavu, Coimbatore – 642109, Tamil Nadu, India",
   address: "Near MLA Office, Krishnasamypuram, Kinathukadavu, Coimbatore – 642109, Tamil Nadu, India.",

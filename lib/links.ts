@@ -4,6 +4,7 @@ import { brand, contact } from "@/lib/brand";
 export const telHref = `tel:${contact.phoneE164}`;
 export const officeTelHref = `tel:${contact.officePhoneE164}`;
 export const mailtoHref = `mailto:${contact.email}`;
+export const officeMailtoHref = `mailto:${contact.officeEmail}`;
 
 /** WhatsApp click-to-chat link with an optional pre-filled message. */
 export function buildWhatsAppUrl(message?: string): string {

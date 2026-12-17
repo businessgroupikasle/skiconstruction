@@ -23,6 +23,7 @@ import {
   officeTelHref,
   telHref,
   mailtoHref,
+  officeMailtoHref,
 } from "@/lib/links";
 
 const featuredServices = [
@@ -268,6 +269,16 @@ export function SiteFooter() {
                   <Mail className="size-3.5" />
                 </span>
                 <span>{contact.email}</span>
+              </a>
+
+              <a
+                href={officeMailtoHref}
+                className="group flex items-center gap-2.5 break-all text-gray-300 hover:text-white transition-colors py-0.5"
+              >
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500/30 transition-colors">
+                  <Mail className="size-3.5" />
+                </span>
+                <span>Office: {contact.officeEmail}</span>
               </a>
             </div>
 
