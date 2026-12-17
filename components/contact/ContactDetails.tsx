@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Mail, MapPin, Phone } from "lucide-react";
 import { contact } from "@/lib/brand";
 import { mailtoHref, officeMailtoHref, officeTelHref, telHref } from "@/lib/links";
 
@@ -37,82 +36,65 @@ export function ContactDetails() {
         {/* 5 Contact Info Items */}
         <div className="flex flex-col gap-5 sm:gap-6">
           {/* Phone Item */}
-          <div className="flex items-start gap-4 group">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#143d2b] text-white shadow-md transition-transform duration-300 group-hover:scale-105 group-hover:bg-[#0c2e1f]">
-              <Phone className="size-5" />
-            </span>
-            <div className="flex flex-col pt-0.5">
-              <span className="text-xs font-normal text-gray-500">Phone</span>
-              <a
-                href={telHref}
-                className="text-sm sm:text-base font-normal text-[#11231a] hover:text-brand-primary transition-colors mt-0.5"
-              >
-                {contact.phoneDisplay}
-              </a>
-            </div>
+          <div className="flex flex-col">
+            <span className="text-xs font-bold text-gray-500">Phone</span>
+            <a
+              href={telHref}
+              className="text-sm sm:text-base font-normal text-[#11231a] hover:text-brand-primary transition-colors mt-0.5"
+            >
+              {contact.phoneDisplay}
+            </a>
           </div>
 
           {/* Office Phone Item */}
-          <div className="flex items-start gap-4 group">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#143d2b] text-white shadow-md transition-transform duration-300 group-hover:scale-105 group-hover:bg-[#0c2e1f]">
-              <Phone className="size-5" />
-            </span>
-            <div className="flex flex-col pt-0.5">
-              <span className="text-xs font-normal text-gray-500">Office Phone</span>
-              <a
-                href={officeTelHref}
-                className="text-sm sm:text-base font-normal text-[#11231a] hover:text-brand-primary transition-colors mt-0.5"
-              >
-                {contact.officePhoneDisplay}
-              </a>
-            </div>
+          <div className="flex flex-col">
+            <span className="text-xs font-bold text-gray-500">Office</span>
+            <a
+              href={officeTelHref}
+              className="text-sm sm:text-base font-normal text-[#11231a] hover:text-brand-primary transition-colors mt-0.5"
+            >
+              {contact.officePhoneDisplay}
+            </a>
           </div>
 
           {/* Email Item */}
-          <div className="flex items-start gap-4 group">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#143d2b] text-white shadow-md transition-transform duration-300 group-hover:scale-105 group-hover:bg-[#0c2e1f]">
-              <Mail className="size-5" />
-            </span>
-            <div className="flex flex-col pt-0.5">
-              <span className="text-xs font-normal text-gray-500">Email</span>
-              <a
-                href={mailtoHref}
-                className="text-sm sm:text-base font-normal text-[#11231a] hover:text-brand-primary transition-colors break-all mt-0.5"
-              >
-                {contact.email}
-              </a>
-            </div>
+          <div className="flex flex-col">
+            <span className="text-xs font-bold text-gray-500">Email</span>
+            <a
+              href={mailtoHref}
+              className="text-sm sm:text-base font-normal text-[#11231a] hover:text-brand-primary transition-colors break-all mt-0.5"
+            >
+              {contact.email}
+            </a>
           </div>
 
           {/* Office Email Item */}
-          <div className="flex items-start gap-4 group">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#143d2b] text-white shadow-md transition-transform duration-300 group-hover:scale-105 group-hover:bg-[#0c2e1f]">
-              <Mail className="size-5" />
-            </span>
-            <div className="flex flex-col pt-0.5">
-              <span className="text-xs font-normal text-gray-500">Office Email</span>
-              <a
-                href={officeMailtoHref}
-                className="text-sm sm:text-base font-normal text-[#11231a] hover:text-brand-primary transition-colors break-all mt-0.5"
-              >
-                {contact.officeEmail}
-              </a>
-            </div>
+          <div className="flex flex-col">
+            <span className="text-xs font-bold text-gray-500">Office</span>
+            <a
+              href={officeMailtoHref}
+              className="text-sm sm:text-base font-normal text-[#11231a] hover:text-brand-primary transition-colors break-all mt-0.5"
+            >
+              {contact.officeEmail}
+            </a>
           </div>
 
           {/* Address Item */}
-          <div className="flex items-start gap-4 group">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#143d2b] text-white shadow-md transition-transform duration-300 group-hover:scale-105 group-hover:bg-[#0c2e1f]">
-              <MapPin className="size-5" />
+          <div className="flex flex-col max-w-sm">
+            <span className="text-xs font-bold text-gray-500">Office Address</span>
+            <address className="text-sm sm:text-base font-normal leading-snug text-[#11231a] not-italic mt-0.5">
+              {contact.addressLine1},
+              <br />
+              {contact.addressLine2}
+            </address>
+          </div>
+
+          {/* GSTIN Item */}
+          <div className="flex flex-col">
+            <span className="text-xs font-bold text-gray-500">GSTIN</span>
+            <span className="text-sm sm:text-base font-normal text-[#11231a] mt-0.5">
+              {contact.gstin}
             </span>
-            <div className="flex flex-col pt-0.5 max-w-sm">
-              <span className="text-xs font-normal text-gray-500">Office Address</span>
-              <address className="text-sm sm:text-base font-normal leading-snug text-[#11231a] not-italic mt-0.5">
-                {contact.addressLine1},
-                <br />
-                {contact.addressLine2}
-              </address>
-            </div>
           </div>
         </div>
       </div>

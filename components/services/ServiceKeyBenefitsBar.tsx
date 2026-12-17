@@ -4,7 +4,7 @@ import {
   Users,
   HardHat,
   Calendar,
-  Sparkles,
+  Award,
 } from "lucide-react";
 
 /**
@@ -20,7 +20,7 @@ export function ServiceKeyBenefitsBar() {
     { title: "Experienced Team", icon: Users },
     { title: "Safety & Compliance", icon: HardHat },
     { title: "On-Time Completion", icon: Calendar },
-    { title: "Long-Lasting & Durable", icon: Sparkles },
+    { title: "Long-Lasting & Durable", icon: Award },
   ];
 
   return (

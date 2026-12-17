@@ -1,4 +1,4 @@
-import { AlertCircle, CheckCircle2, ShieldAlert, Sparkles, ArrowRight } from "lucide-react";
+import { AlertCircle, CheckCircle2, ShieldAlert, ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 
 /**

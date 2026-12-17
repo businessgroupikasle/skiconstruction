@@ -5,7 +5,6 @@ import {
   Mail,
   MapPin,
   Phone,
-  ArrowRight,
   ArrowUp,
   ShieldCheck,
   Compass,
@@ -73,13 +72,13 @@ export function SiteFooter() {
       {/* =========================================================
           MAIN 4-COLUMN FOOTER CONTENT (2 COLS ON MOBILE, 4 ON DESKTOP)
          ========================================================= */}
-      <Container className="py-12 sm:py-16">
+      <Container className="py-7 sm:py-9">
         <MotionReveal variant="fade">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-8 gap-y-8 lg:gap-8 xl:gap-10 items-start">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-8 gap-y-6 lg:gap-8 xl:gap-10 items-start">
           {/* -------------------------------------------------------
               COL 1: Brand & Company Summary
              ------------------------------------------------------- */}
-          <div className="flex flex-col gap-4 col-span-2 md:col-span-1 lg:col-span-1">
+          <div className="flex flex-col gap-3 col-span-2 md:col-span-1 lg:col-span-1">
             {/* Logo in bright card */}
             <div>
               <div className="inline-flex items-center rounded-2xl bg-white px-3.5 py-2 shadow-md shadow-black/20 border border-white/20">
@@ -144,7 +143,7 @@ export function SiteFooter() {
           {/* -------------------------------------------------------
               COL 2: Core Engineering Services (Mobile Col 1 of Row 2)
              ------------------------------------------------------- */}
-          <div className="flex flex-col gap-4 col-span-1">
+          <div className="flex flex-col gap-2.5 col-span-1">
             <div className="flex items-center gap-2">
               <span className="size-2 rounded-full bg-emerald-400" />
               <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
@@ -152,15 +151,14 @@ export function SiteFooter() {
               </h4>
             </div>
 
-            <ul className="flex flex-col gap-2">
+            <ul className="flex flex-col gap-1">
               {featuredServices.map((service) => (
                 <li key={service.href}>
                   <Link
                     href={service.href}
-                    className="group flex items-center justify-between py-1 text-xs sm:text-sm text-gray-300 hover:text-emerald-300 transition-colors duration-150"
+                    className="inline-flex items-center py-0.5 text-xs sm:text-sm text-gray-300 hover:text-emerald-300 transition-colors duration-150"
                   >
                     <span>{service.name}</span>
-                    <ArrowRight className="size-3 text-gray-500 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-emerald-400 transition-all duration-200 hidden sm:inline-block shrink-0" />
                   </Link>
                 </li>
               ))}
@@ -170,7 +168,7 @@ export function SiteFooter() {
           {/* -------------------------------------------------------
               COL 3: Quick Navigation & Legal (Mobile Col 2 of Row 2)
              ------------------------------------------------------- */}
-          <div className="flex flex-col gap-4 col-span-1">
+          <div className="flex flex-col gap-2.5 col-span-1">
             <div className="flex items-center gap-2">
               <span className="size-2 rounded-full bg-emerald-400" />
               <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
@@ -178,7 +176,7 @@ export function SiteFooter() {
               </h4>
             </div>
 
-            <ul className="flex flex-col gap-2">
+            <ul className="flex flex-col gap-1">
               {footerQuickLinks.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -189,10 +187,9 @@ export function SiteFooter() {
                         window.scrollTo({ top: 0, left: 0, behavior: "instant" });
                       }
                     }}
-                    className="group flex items-center justify-between py-1 text-xs sm:text-sm text-gray-300 hover:text-emerald-300 transition-colors duration-150"
+                    className="inline-flex items-center py-0.5 text-xs sm:text-sm text-gray-300 hover:text-emerald-300 transition-colors duration-150"
                   >
                     <span>{link.label}</span>
-                    <ArrowRight className="size-3 text-gray-500 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-emerald-400 transition-all duration-200 hidden sm:inline-block shrink-0" />
                   </Link>
                 </li>
               ))}
@@ -202,7 +199,7 @@ export function SiteFooter() {
           {/* -------------------------------------------------------
               COL 4: Visit & Office Coordinates (Equal 1 col)
              ------------------------------------------------------- */}
-          <div className="flex flex-col gap-4 col-span-2 md:col-span-1 lg:col-span-1">
+          <div className="flex flex-col gap-2.5 col-span-2 md:col-span-1 lg:col-span-1">
             <div className="flex items-center gap-2">
               <span className="size-2 rounded-full bg-emerald-400" />
               <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
@@ -211,7 +208,7 @@ export function SiteFooter() {
             </div>
 
             {/* Address box */}
-            <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex flex-col gap-2.5">
+            <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 flex flex-col gap-2">
               <div className="flex items-start gap-2.5">
                 <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-emerald-500/20 text-emerald-400 mt-0.5">
                   <MapPin className="size-3.5" />
@@ -240,46 +237,46 @@ export function SiteFooter() {
             </div>
 
             {/* Direct Contact links */}
-            <div className="flex flex-col gap-2 text-xs">
-              <a
-                href={telHref}
-                className="group flex items-center gap-2.5 text-gray-300 hover:text-white transition-colors py-0.5"
-              >
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500/30 transition-colors">
+            <div className="flex flex-col gap-1.5 text-xs">
+              <div className="flex items-start gap-2.5 py-0.5">
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-emerald-500/20 text-emerald-400 mt-0.5">
                   <Phone className="size-3.5" />
                 </span>
-                <span>{contact.phoneDisplay}</span>
-              </a>
+                <div className="flex flex-col gap-1">
+                  <a
+                    href={telHref}
+                    className="text-gray-300 hover:text-white transition-colors"
+                  >
+                    {contact.phoneDisplay}
+                  </a>
+                  <a
+                    href={officeTelHref}
+                    className="text-gray-300 hover:text-white transition-colors"
+                  >
+                    Office: {contact.officePhoneDisplay}
+                  </a>
+                </div>
+              </div>
 
-              <a
-                href={officeTelHref}
-                className="group flex items-center gap-2.5 text-gray-300 hover:text-white transition-colors py-0.5"
-              >
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500/30 transition-colors">
-                  <Phone className="size-3.5" />
-                </span>
-                <span>Office: {contact.officePhoneDisplay}</span>
-              </a>
-
-              <a
-                href={mailtoHref}
-                className="group flex items-center gap-2.5 break-all text-gray-300 hover:text-white transition-colors py-0.5"
-              >
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500/30 transition-colors">
+              <div className="flex items-start gap-2.5 py-0.5">
+                <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-emerald-500/20 text-emerald-400 mt-0.5">
                   <Mail className="size-3.5" />
                 </span>
-                <span>{contact.email}</span>
-              </a>
-
-              <a
-                href={officeMailtoHref}
-                className="group flex items-center gap-2.5 break-all text-gray-300 hover:text-white transition-colors py-0.5"
-              >
-                <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500/30 transition-colors">
-                  <Mail className="size-3.5" />
-                </span>
-                <span>Office: {contact.officeEmail}</span>
-              </a>
+                <div className="flex flex-col gap-1 break-all">
+                  <a
+                    href={mailtoHref}
+                    className="text-gray-300 hover:text-white transition-colors"
+                  >
+                    {contact.email}
+                  </a>
+                  <a
+                    href={officeMailtoHref}
+                    className="text-gray-300 hover:text-white transition-colors"
+                  >
+                    Office: {contact.officeEmail}
+                  </a>
+                </div>
+              </div>
             </div>
 
             {/* Verified Compliance Badge */}
@@ -298,7 +295,7 @@ export function SiteFooter() {
           CREATIVE BOTTOM BAR
          ========================================================= */}
       <div className="border-t border-white/10 bg-[#030d07]">
-        <Container className="flex flex-col lg:flex-row items-center justify-between gap-4 py-5 text-xs text-gray-400">
+        <Container className="flex flex-col lg:flex-row items-center justify-between gap-3 py-3.5 text-xs text-gray-400">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
             <p className="!text-center sm:!text-left text-xs leading-relaxed text-gray-400 [text-align-last:center] sm:[text-align-last:left] [word-spacing:normal]">
               © {year} <span className="text-white font-medium">{brand.name}</span>. All rights reserved.

@@ -1,4 +1,4 @@
-import { Shield, Eye, MapPin, Sparkles, CheckCircle2 } from "lucide-react";
+import { Shield, Eye, MapPin, Award, CheckCircle2 } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { founder } from "@/lib/brand";
 
@@ -29,7 +29,7 @@ export function ServiceWhyChooseUs({ serviceName }: { serviceName: string }) {
     {
       title: "Generational Structural Longevity",
       desc: "Engineered for durability. From seismic framing and waterproofing to anti-termite treatment and electrical load balancing, we build spaces that stand the test of time.",
-      icon: Sparkles,
+      icon: Award,
       tag: "LONG-LASTING QUALITY",
     },
   ];

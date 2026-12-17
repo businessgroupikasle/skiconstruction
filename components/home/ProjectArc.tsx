@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { ChevronRight, Sparkles } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -364,8 +364,7 @@ export function ProjectArc({ projects }: ProjectArcProps = {}) {
             {/* Center Content Inside the Arc */}
             <div className="absolute inset-x-0 top-[242px] z-20 flex flex-col items-center text-center px-4">
               {/* Tag Pill */}
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-line/80 bg-white/90 backdrop-blur-xs px-3.5 py-1 text-xs font-semibold text-brand-dark shadow-xs mb-3">
-                <Sparkles className="size-3.5 text-brand-primary" />
+              <span className="inline-flex items-center rounded-full border border-brand-line/80 bg-white/90 backdrop-blur-xs px-3.5 py-1 text-xs font-semibold text-brand-dark shadow-xs mb-3">
                 About SKI Construction
               </span>
 
@@ -514,8 +513,7 @@ export function ProjectArc({ projects }: ProjectArcProps = {}) {
           {/* Center Content Inside the Arc on Mobile */}
           <div className="absolute inset-x-0 top-[110px] xs:top-[118px] sm:top-[135px] z-20 flex flex-col items-center text-center px-4">
             {/* Tag Pill */}
-            <span className="inline-flex items-center gap-1 rounded-full border border-brand-line/80 bg-white/95 backdrop-blur-xs px-2.5 py-0.5 text-[10px] xs:text-[11px] font-semibold text-brand-dark shadow-xs mb-2">
-              <Sparkles className="size-3 text-brand-primary" />
+            <span className="inline-flex items-center rounded-full border border-brand-line/80 bg-white/95 backdrop-blur-xs px-2.5 py-0.5 text-[10px] xs:text-[11px] font-semibold text-brand-dark shadow-xs mb-2">
               About SKI Construction
             </span>
 

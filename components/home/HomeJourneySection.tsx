@@ -8,7 +8,6 @@ import {
   CheckCircle2,
   ArrowRight,
   Clock,
-  Sparkles,
   PhoneCall,
   Layers,
   FileSpreadsheet,
@@ -280,8 +279,7 @@ export function HomeJourneySection() {
                         <span className="flex size-9 sm:size-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#65b516] to-[#367c08] text-xs sm:text-sm font-black text-white shadow-md ring-4 ring-white/20">
                           {item.step}
                         </span>
-                        <span className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 px-2.5 sm:px-3.5 py-1 text-[0.68rem] sm:text-xs font-bold text-white uppercase tracking-wider">
-                          <Sparkles className="size-2.5 sm:size-3 text-brand-accent" />
+                        <span className="inline-flex items-center rounded-full bg-white/20 backdrop-blur-md border border-white/30 px-2.5 sm:px-3.5 py-1 text-[0.68rem] sm:text-xs font-bold text-white uppercase tracking-wider">
                           {item.phase}
                         </span>
                       </div>
@@ -297,7 +295,7 @@ export function HomeJourneySection() {
                       <h3 className="text-xl sm:text-3xl lg:text-[2.2rem] font-black tracking-tight text-white mb-1 sm:mb-2 leading-tight">
                         {item.title}
                       </h3>
-                      <p className="text-xs sm:text-sm font-semibold text-[#84cc16] mb-2 sm:mb-3">
+                      <p className="text-xs sm:text-sm font-semibold !text-[#84cc16] text-left mb-2 sm:mb-3">
                         {item.tagline}
                       </p>
                       <p className="text-xs sm:text-sm text-white/85 leading-relaxed font-normal mb-3 sm:mb-5 line-clamp-3 sm:line-clamp-none">
