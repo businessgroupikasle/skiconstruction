@@ -64,7 +64,7 @@ export function MissionVision() {
 
   return (
     <div className="w-full">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-10 lg:gap-14 items-start">
         {/* =======================================================
             LEFT COLUMN: Eyebrow + Heading + Chamfered Image
            ======================================================= */}
@@ -79,13 +79,13 @@ export function MissionVision() {
           </div>
 
           {/* Heading in Brand Dark */}
-          <h2 className="text-2xl sm:text-3xl lg:text-[2.35rem] font-extrabold text-brand-dark tracking-tight leading-[1.2] mb-6 sm:mb-8">
+          <h2 className="text-xl sm:text-3xl lg:text-[2.35rem] font-extrabold text-brand-dark tracking-tight leading-[1.2] mb-3 sm:mb-8">
             We Deliver Lasting Quality Using The Best Skilled Engineering.
           </h2>
 
           {/* Big Photo with Diagonal Chamfered Top-Right Corner */}
           <div
-            className="relative h-[340px] sm:h-[400px] lg:h-[450px] w-full overflow-hidden shadow-card rounded-2xl bg-brand-soft border border-brand-line/60"
+            className="relative h-[190px] sm:h-[400px] lg:h-[450px] w-full overflow-hidden shadow-card rounded-2xl bg-brand-soft border border-brand-line/60"
             style={{
               clipPath:
                 "polygon(0 0, calc(100% - 48px) 0, 100% 48px, 100% 100%, 0 100%)",
@@ -104,7 +104,7 @@ export function MissionVision() {
         {/* =======================================================
             RIGHT COLUMN: Experience Card + Tabs + Checklist + CTA
            ======================================================= */}
-        <div className="lg:col-span-6 flex flex-col gap-7 sm:gap-8">
+        <div className="lg:col-span-6 flex flex-col gap-3 sm:gap-8">
           {/* 1. Top Experience Badge Card with Chamfered Top-Right Corner in Forest Green Theme */}
           <div
             className="flex items-stretch overflow-hidden bg-gradient-to-r from-[#072415] via-[#0d3822] to-[#12452a] shadow-card rounded-xl border border-white/10"
@@ -114,7 +114,7 @@ export function MissionVision() {
             }}
           >
             {/* Left Photo with Brand Accent Border */}
-            <div className="relative w-24 sm:w-28 shrink-0 border-l-4 border-brand-accent bg-white">
+            <div className="relative w-16 sm:w-28 shrink-0 border-l-4 border-brand-accent bg-white">
               <Image
                 src="/images/about/ref/helmet-blueprint.png"
                 alt="Construction engineering leadership"
@@ -125,8 +125,8 @@ export function MissionVision() {
             </div>
 
             {/* Right Text */}
-            <div className="p-4 sm:p-5 flex flex-col justify-center text-white">
-              <h3 className="text-sm sm:text-base lg:text-lg font-black uppercase tracking-tight text-white leading-snug">
+            <div className="p-2 sm:p-5 flex flex-col justify-center text-white">
+              <h3 className="text-xs sm:text-base lg:text-lg font-black uppercase tracking-tight text-white leading-snug">
                 CONSTRUCTION WORK EXPERIENCE AND BUILDING{" "}
                 <span className="text-brand-accent">QUALITY.</span>
               </h3>
@@ -143,7 +143,7 @@ export function MissionVision() {
           <div
             role="tablist"
             aria-label="Mission, Vision and Values Tabs"
-            className="flex flex-wrap items-center gap-2.5 sm:gap-3"
+            className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 sm:gap-3 max-sm:[&>button]:flex-1 max-sm:[&>button]:min-w-0 max-sm:[&>button]:!px-1 max-sm:[&>button]:!py-2 max-sm:[&>button]:!text-[10px] max-sm:[&>button]:!tracking-normal max-sm:[&>button]:whitespace-nowrap"
           >
             {/* Tab 1: OUR MISSION */}
             <button
@@ -192,13 +192,13 @@ export function MissionVision() {
           </div>
 
           {/* 3. Tab Narrative Paragraph in Brand Typography */}
-          <p className="text-sm sm:text-[0.95rem] text-brand-dark/85 leading-relaxed font-medium">
+          <p className="text-sm sm:text-[0.95rem] text-brand-dark/85 leading-relaxed font-medium max-sm:!text-xs max-sm:!leading-snug max-sm:text-left">
             {current.description}
           </p>
 
           {/* 4. 2-Column Checklist Grid in Brand Green Theme */}
           <div className="border-t border-brand-line">
-            <div className="grid grid-cols-1 sm:grid-cols-2">
+            <div className="grid grid-cols-2 max-sm:[&>div]:!gap-1.5 max-sm:[&>div]:!py-2 max-sm:[&>div]:!px-1 max-sm:[&>div>span:last-child]:!text-[10px]">
               {/* Row 1 */}
               <div className="flex items-center gap-3 py-3 pr-4 border-b border-brand-line sm:border-r">
                 <span className="flex size-4 shrink-0 items-center justify-center rounded-xs bg-brand-primary text-white shadow-2xs">

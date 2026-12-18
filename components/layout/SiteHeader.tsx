@@ -194,9 +194,14 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-40 transform-gpu transition-all duration-300 ${
+      // On the home page the header always overlaps the hero (negative margin is
+      // constant), so switching styles on scroll never moves the page content.
+      // Only colours animate: animating layout here caused layout shifts (CLS).
+      className={`sticky top-0 z-40 transform-gpu transition-[background-color,border-color,box-shadow] duration-300 ${
+        isHome ? "-mb-[var(--header-height,76px)]" : ""
+      } ${
         isDarkHero
-          ? "bg-gradient-to-b from-black/80 via-black/45 to-transparent border-b border-white/10 -mb-[var(--header-height,76px)]"
+          ? "bg-gradient-to-b from-black/80 via-black/45 to-transparent border-b border-white/10"
           : "bg-white/95 backdrop-blur-md border-b border-brand-line/70 shadow-soft"
       }`}
     >
@@ -205,10 +210,10 @@ export function SiteHeader() {
 
         <nav
           aria-label="Primary"
-          className={`hidden items-center gap-6 xl:gap-8 lg:flex transition-all duration-300 ${
+          className={`hidden items-center gap-6 xl:gap-8 lg:flex rounded-full border px-6 py-2 transition-[background-color,border-color,box-shadow] duration-300 ${
             isDarkHero
-              ? "rounded-full bg-black/40 backdrop-blur-md border border-white/20 px-6 py-2 shadow-lg"
-              : ""
+              ? "bg-black/40 backdrop-blur-md border-white/20 shadow-lg"
+              : "border-transparent"
           }`}
         >
           {navigationItems.map((item) =>

@@ -236,7 +236,6 @@ function CarouselCard({
         src={item.poster}
         alt={item.title}
         fill
-        unoptimized
         sizes="(min-width: 1024px) 300px, 200px"
         className={`object-cover object-center transition-all duration-700 ${
           isPlaying ? "opacity-0 pointer-events-none" : "opacity-100 group-hover:scale-108"
@@ -376,6 +375,23 @@ export function GalleryPreview() {
   const pauseAutoRotateUntilRef = useRef<number>(0);
   const activeIndexRef = useRef<number>(0);
   const modalVideoRef = useRef<HTMLVideoElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  // The turntable loop only runs while the section is on screen, so it never
+  // competes with page scrolling elsewhere.
+  const isOnScreenRef = useRef<boolean>(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isOnScreenRef.current = entries.some((entry) => entry.isIntersecting);
+      },
+      { rootMargin: "200px 0px" },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   const reducedMotion = usePrefersReducedMotion();
 
@@ -410,12 +426,12 @@ export function GalleryPreview() {
 
       if (w < 400) {
         cardWidth = 130;
-        cardHeight = 195;
+        cardHeight = 165;
         gap = 10;
         perspective = 500;
       } else if (w < 640) {
         cardWidth = 155;
-        cardHeight = 230;
+        cardHeight = 195;
         gap = 14;
         perspective = 580;
       } else if (w < 1024) {
@@ -447,6 +463,10 @@ export function GalleryPreview() {
     let animationFrameId: number;
 
     const tick = () => {
+      if (!isOnScreenRef.current) {
+        animationFrameId = requestAnimationFrame(tick);
+        return;
+      }
       const total = displayedItems.length;
       const stepAngle = total > 0 ? 360 / total : 30;
 
@@ -651,9 +671,10 @@ export function GalleryPreview() {
 
   return (
     <section
+      ref={sectionRef}
       id="gallery"
       aria-label="Architectural Project Gallery (Photos & Videos)"
-      className="relative isolate overflow-hidden bg-gradient-to-b from-brand-soft/40 via-white to-brand-soft/20 pt-12 sm:pt-16 lg:pt-20 pb-12 sm:pb-16 lg:pb-20"
+      className="relative isolate overflow-hidden bg-gradient-to-b from-brand-soft/40 via-white to-brand-soft/20 pt-6 sm:pt-16 lg:pt-20 pb-6 sm:pb-16 lg:pb-20"
     >
       {/* Soft Ambient Radial Light for Theme Depth */}
       <div
@@ -664,24 +685,25 @@ export function GalleryPreview() {
       {/* ========================================================================= */}
       {/* 1. Header & Call-to-Action Pill in SKI Brand Theme Style                 */}
       {/* ========================================================================= */}
-      <div className="flex flex-col items-center text-center px-6 max-w-4xl mx-auto mb-10 sm:mb-12">
+      <div className="flex flex-col items-center text-center px-3 sm:px-6 max-w-4xl mx-auto mb-3 sm:mb-12">
         {/* Brand Theme Eyebrow */}
-        <p className="text-xs font-bold tracking-[0.22em] text-brand-primary uppercase mb-3">
+        <p className="text-[10px] sm:text-xs font-bold tracking-[0.12em] sm:tracking-[0.22em] text-brand-primary uppercase mb-1.5 sm:mb-3">
           Project Gallery &amp; Walkthroughs
         </p>
 
         {/* Brand Theme Heading */}
-        <h2 className="text-balance font-extrabold leading-[1.14] text-brand-dark text-2xl xs:text-3xl sm:text-4xl lg:text-[2.6rem] tracking-tight">
+        <h2 className="text-balance font-extrabold leading-[1.14] text-brand-dark text-xl sm:text-4xl lg:text-[2.6rem] tracking-tight">
           Curious What Else We&apos;ve <span className="text-brand-primary">Built?</span>
         </h2>
 
         {/* Brand Theme Description */}
-        <p className="mt-4 text-[0.95rem] leading-relaxed text-brand-muted max-w-xl mx-auto">
-          Explore our interactive showcase of on-site construction videos, 3D elevation walkthroughs, and completed luxury villa photographs.
+        <p className="mt-2 sm:mt-4 text-[0.95rem] leading-relaxed text-brand-muted max-w-xl mx-auto max-sm:!text-xs max-sm:!leading-snug max-sm:text-center">
+          <span className="sm:hidden">Explore construction videos, 3D walkthroughs and completed homes.</span>
+          <span className="hidden sm:inline">Explore our interactive showcase of on-site construction videos, 3D elevation walkthroughs, and completed luxury villa photographs.</span>
         </p>
 
         {/* Media Filter Tabs: All, Videos, Photos */}
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 p-1 rounded-2xl sm:rounded-full bg-brand-soft border border-brand-line shadow-2xs">
+        <div className="mt-3 sm:mt-6 flex flex-nowrap items-center justify-center gap-1 sm:gap-2 p-1 rounded-2xl sm:rounded-full bg-brand-soft border border-brand-line shadow-2xs max-sm:w-full max-sm:max-w-[380px]">
           <button
             type="button"
             onClick={() => setFilterMode("all")}
@@ -691,7 +713,7 @@ export function GalleryPreview() {
                 : "text-brand-dark hover:text-brand-primary"
             }`}
           >
-            All Perspectives ({curatedMediaItems.length})
+            <span className="sm:hidden whitespace-nowrap">All ({curatedMediaItems.length})</span><span className="hidden sm:inline">All Perspectives ({curatedMediaItems.length})</span>
           </button>
           <button
             type="button"
@@ -703,7 +725,7 @@ export function GalleryPreview() {
             }`}
           >
             <Film className="size-3 sm:size-3.5" />
-            Project Videos ({curatedMediaItems.filter((i) => i.type === "video").length})
+            <span className="sm:hidden whitespace-nowrap">Videos ({curatedMediaItems.filter((i) => i.type === "video").length})</span><span className="hidden sm:inline">Project Videos ({curatedMediaItems.filter((i) => i.type === "video").length})</span>
           </button>
           <button
             type="button"
@@ -715,14 +737,14 @@ export function GalleryPreview() {
             }`}
           >
             <Camera className="size-3 sm:size-3.5" />
-            Photo Gallery ({curatedMediaItems.filter((i) => i.type === "image").length})
+            <span className="sm:hidden whitespace-nowrap">Photos ({curatedMediaItems.filter((i) => i.type === "image").length})</span><span className="hidden sm:inline">Photo Gallery ({curatedMediaItems.filter((i) => i.type === "image").length})</span>
           </button>
         </div>
 
         {/* Brand Theme CTA Button */}
         <Link
           href="/gallery"
-          className="group mt-6 inline-flex items-center gap-3 rounded-full border-2 border-brand-primary bg-white py-2 pl-6 pr-2 text-sm sm:text-base font-bold text-brand-primary shadow-soft transition-all duration-300 hover:bg-brand-primary hover:text-white hover:shadow-button cursor-pointer"
+          className="group mt-3 sm:mt-6 inline-flex items-center gap-3 rounded-full border-2 border-brand-primary bg-white py-1 sm:py-2 pl-4 sm:pl-6 pr-2 text-xs sm:text-base font-bold text-brand-primary shadow-soft transition-all duration-300 hover:bg-brand-primary hover:text-white hover:shadow-button cursor-pointer"
         >
           <span>See Full Gallery &amp; Videos</span>
           <span className="flex size-8 sm:size-9 items-center justify-center rounded-full bg-brand-primary text-white transition-all duration-300 group-hover:bg-white group-hover:text-brand-primary group-hover:translate-x-0.5">
@@ -740,7 +762,7 @@ export function GalleryPreview() {
         aria-label="Architectural projects carousel"
         tabIndex={0}
         onKeyDown={handleCarouselKeyDown}
-        className="relative w-full h-[270px] xs:h-[310px] sm:h-[460px] lg:h-[520px] select-none touch-pan-y overflow-hidden cursor-grab active:cursor-grabbing focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/40"
+        className="relative w-full h-[220px] xs:h-[260px] sm:h-[460px] lg:h-[520px] select-none touch-pan-y overflow-hidden cursor-grab active:cursor-grabbing focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/40"
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
@@ -840,13 +862,13 @@ export function GalleryPreview() {
       {/* 3. 4-Step Engineering & Delivery Process Cards with Connecting Lines      */}
       {/* ========================================================================= */}
       <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 mt-6 sm:mt-10 lg:mt-12">
-        <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
+        <div className="relative grid grid-cols-6 sm:grid-cols-2 lg:grid-cols-5 gap-2 sm:gap-5">
           {processSteps.map((step, index) => {
             const Icon = step.icon;
             return (
               <div
                 key={step.step}
-                className="group relative flex flex-col items-center text-center rounded-2xl bg-white border border-brand-line/80 p-5 sm:p-6 shadow-soft transition-all duration-300 hover:shadow-card hover:-translate-y-1 hover:border-brand-primary/50"
+                className={`group relative flex min-w-0 flex-col items-center text-center rounded-2xl bg-white border border-brand-line/80 p-2 sm:p-6 shadow-soft transition-all duration-300 hover:shadow-card hover:-translate-y-1 hover:border-brand-primary/50 max-sm:col-span-2 ${index === 3 ? "max-sm:col-start-2" : ""}`}
               >
                 {/* Connecting arrow indicator between cards on desktop */}
                 {index < processSteps.length - 1 && (
@@ -859,17 +881,17 @@ export function GalleryPreview() {
                 )}
 
                 {/* Top Badge: Step Number & Icon */}
-                <div className="flex items-center justify-between w-full mb-3.5">
-                  <span className="font-mono text-xs font-extrabold text-brand-primary px-2.5 py-1 rounded-full bg-brand-soft border border-brand-line/60">
+                <div className="flex items-center justify-between w-full mb-2 sm:mb-3.5">
+                  <span className="font-mono text-[10px] sm:text-xs font-extrabold text-brand-primary px-1.5 sm:px-2.5 py-1 rounded-full bg-brand-soft border border-brand-line/60">
                     {step.step}
                   </span>
-                  <div className="flex size-9 items-center justify-center rounded-xl bg-brand-soft text-brand-primary border border-brand-line/50 transition-colors duration-300 group-hover:bg-brand-primary group-hover:text-white">
+                  <div className="flex size-7 sm:size-9 items-center justify-center rounded-xl bg-brand-soft text-brand-primary border border-brand-line/50 transition-colors duration-300 group-hover:bg-brand-primary group-hover:text-white">
                     <Icon className="size-4.5" />
                   </div>
                 </div>
 
                 {/* Step Title */}
-                <h3 className="text-sm sm:text-base font-extrabold text-brand-dark tracking-tight leading-snug w-full text-left sm:text-center mt-1">
+                <h3 className="text-[11px] sm:text-base font-extrabold text-brand-dark tracking-tight leading-snug w-full text-center mt-1">
                   {step.title}
                 </h3>
               </div>

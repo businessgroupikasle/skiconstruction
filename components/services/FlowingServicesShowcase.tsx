@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -85,10 +84,9 @@ function ServiceCard({ service }: { service?: Service }) {
  * - Left column cards flow UP continuously (infinite smooth marquee)
  * - Right column cards flow DOWN continuously (infinite smooth marquee)
  * - Center column flows in harmonized cadence
- * - Hover any column or card to pause
+ * - Desktop pauses on hover; mobile continues flowing
  */
 export function FlowingServicesShowcase() {
-  const [isPaused, setIsPaused] = useState(false);
 
   // Split 8 verified services across 3 balanced columns with 3 cards each for seamless looping
   const col1: Service[] = [services[0], services[3], services[6]].filter((s): s is Service => Boolean(s));
@@ -103,32 +101,19 @@ export function FlowingServicesShowcase() {
   return (
     <div
       className="flowing-showcase-container relative w-full"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Top Status Pill: Explains the live motion & dynamic pause state */}
+      {/* Top Status Pill */}
       <div className="flex justify-center mb-6">
         <span
-          className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-xs font-mono font-semibold shadow-xs transition-colors duration-200 ${
-            isPaused
-              ? "bg-amber-500/10 border-amber-500/30 text-amber-800"
-              : "bg-brand-soft border-brand-line text-brand-primary"
-          }`}
+          className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-xs font-mono font-semibold shadow-xs bg-brand-soft border-brand-line text-brand-primary"
         >
           <span className="relative flex size-2">
-            {isPaused ? (
-              <span className="relative inline-flex rounded-full size-2 bg-amber-500" />
-            ) : (
-              <>
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full size-2 bg-emerald-500" />
-              </>
-            )}
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative inline-flex rounded-full size-2 bg-emerald-500" />
           </span>
           <span>
-            {isPaused
-              ? "Flow Paused · Click any card to explore"
-              : "Live Flow Showcase · Hover any card to pause"}
+            <span className="lg:hidden">Live Flow Showcase · Click any card to explore</span>
+            <span className="hidden lg:inline">Live Flow Showcase · Hover any card to pause</span>
           </span>
         </span>
       </div>
@@ -147,7 +132,7 @@ export function FlowingServicesShowcase() {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#fcfdfa] via-[#fcfdfa]/80 to-transparent z-20"
         />
 
-        {/* 3-Column Flowing Grid with Guaranteed Pause on Hover */}
+        {/* 3-Column Flowing Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 md:gap-7 lg:gap-8 xl:gap-10 h-full">
           {/* =====================================================
               COLUMN 1 (LEFT): FLOWS UP (Smooth 30s Pace)
@@ -155,7 +140,6 @@ export function FlowingServicesShowcase() {
           <div className="flowing-showcase-column overflow-hidden h-full">
             <div
               className="flex flex-col animate-flow-col-1 will-change-transform"
-              style={{ animationPlayState: isPaused ? "paused" : "running" }}
             >
               {col1Doubled.map((service, idx) => (
                 <ServiceCard key={`col1-${service.slug}-${idx}`} service={service} />
@@ -169,7 +153,6 @@ export function FlowingServicesShowcase() {
           <div className="flowing-showcase-column overflow-hidden h-full hidden sm:block">
             <div
               className="flex flex-col animate-flow-col-2 will-change-transform pt-8"
-              style={{ animationPlayState: isPaused ? "paused" : "running" }}
             >
               {col2Doubled.map((service, idx) => (
                 <ServiceCard key={`col2-${service.slug}-${idx}`} service={service} />
@@ -183,7 +166,6 @@ export function FlowingServicesShowcase() {
           <div className="flowing-showcase-column overflow-hidden h-full hidden lg:block">
             <div
               className="flex flex-col animate-flow-col-3 will-change-transform pt-16"
-              style={{ animationPlayState: isPaused ? "paused" : "running" }}
             >
               {col3Doubled.map((service, idx) => (
                 <ServiceCard key={`col3-${service.slug}-${idx}`} service={service} />

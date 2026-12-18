@@ -22,12 +22,30 @@ export function TestimonialCarousel({ testimonials }: { testimonials: readonly T
   const go = (next: number) => setIndex((next + total) % total);
 
   return (
-    <div className="relative flex flex-col gap-6 w-full">
+    <div className="relative flex flex-col gap-2 sm:gap-6 w-full">
+      <div className="grid grid-cols-2 gap-2 sm:hidden" aria-label="Client testimonials">
+        {Array.from({ length: Math.min(2, total) }, (_, offset) => testimonials[(index + offset) % total]).map((review) => (
+          <figure key={review.id} className="flex min-w-0 flex-col gap-2 rounded-xl border border-brand-line/80 bg-white p-2.5 shadow-xs">
+            <div className="flex items-center gap-0.5 text-[#f59e0b]" aria-label="5 out of 5 stars">
+              {Array.from({ length: 5 }, (_, i) => <Star key={i} className="size-3 fill-[#f59e0b]" />)}
+            </div>
+            <blockquote className="text-[11px] leading-snug text-brand-ink break-words">&ldquo;{review.quote}&rdquo;</blockquote>
+            <figcaption className="mt-auto flex flex-col gap-0.5 border-t border-brand-line/60 pt-2">
+              <span className="text-[11px] font-bold text-brand-dark">{review.author}</span>
+              <span className="text-[10px] leading-tight text-brand-muted">{review.location}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <div className="flex justify-end gap-2 sm:hidden">
+        <button type="button" aria-label="Previous two testimonials" onClick={() => go(index - 2)} className="flex size-8 items-center justify-center rounded-full border border-brand-line bg-white text-brand-dark"><ChevronLeft className="size-4" /></button>
+        <button type="button" aria-label="Next two testimonials" onClick={() => go(index + 2)} className="flex size-8 items-center justify-center rounded-full border border-brand-line bg-white text-brand-dark"><ChevronRight className="size-4" /></button>
+      </div>
       {/* Featured Testimonial Card */}
       <figure
         aria-roledescription="carousel"
         aria-label="Client Testimonials"
-        className="relative flex flex-col gap-6 rounded-3xl border border-brand-line/80 bg-white p-7 sm:p-9 shadow-card transition-all duration-300"
+        className="relative hidden sm:flex flex-col gap-6 rounded-3xl border border-brand-line/80 bg-white p-7 sm:p-9 shadow-card transition-all duration-300"
       >
         {/* Top Header: 5 Gold Stars & Quote Icon */}
         <div className="flex items-center justify-between">

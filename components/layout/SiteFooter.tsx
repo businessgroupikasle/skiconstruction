@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import {
   Mail,
   MapPin,
@@ -38,6 +39,14 @@ const featuredServices = [
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    const update = () => setShowBackToTop(window.scrollY > 300);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
 
   const scrollToTop = () => {
     if (typeof window !== "undefined") {
@@ -50,6 +59,7 @@ export function SiteFooter() {
   );
 
   return (
+    <>
     <footer className="relative bg-[#05140b] text-white overflow-hidden border-t border-emerald-950">
       {/* Subtle architectural grid pattern overlay */}
       <div
@@ -86,7 +96,7 @@ export function SiteFooter() {
               </div>
             </div>
 
-            <p className="text-xs text-gray-300 leading-relaxed !text-left">
+            <p className="text-xs text-gray-300 leading-relaxed !text-left max-sm:!text-[11px]">
               Delivering turnkey residential & commercial construction, realistic 3D
               elevation designs, and statutory LBS/DTCP plan approvals across
               Coimbatore, Kinathukadavu, and surrounding areas.
@@ -146,9 +156,9 @@ export function SiteFooter() {
           <div className="flex flex-col gap-2.5 col-span-1">
             <div className="flex items-center gap-2">
               <span className="size-2 rounded-full bg-emerald-400" />
-              <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
+              <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
                 Our Services
-              </h4>
+              </h2>
             </div>
 
             <ul className="flex flex-col gap-1">
@@ -171,9 +181,9 @@ export function SiteFooter() {
           <div className="flex flex-col gap-2.5 col-span-1">
             <div className="flex items-center gap-2">
               <span className="size-2 rounded-full bg-emerald-400" />
-              <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
+              <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
                 Navigation
-              </h4>
+              </h2>
             </div>
 
             <ul className="flex flex-col gap-1">
@@ -202,9 +212,9 @@ export function SiteFooter() {
           <div className="flex flex-col gap-2.5 col-span-2 md:col-span-1 lg:col-span-1">
             <div className="flex items-center gap-2">
               <span className="size-2 rounded-full bg-emerald-400" />
-              <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
+              <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
                 Visit & Contact
-              </h4>
+              </h2>
             </div>
 
             {/* Address box */}
@@ -295,8 +305,13 @@ export function SiteFooter() {
           CREATIVE BOTTOM BAR
          ========================================================= */}
       <div className="border-t border-white/10 bg-[#030d07]">
-        <Container className="flex flex-col lg:flex-row items-center justify-between gap-3 py-3.5 text-xs text-gray-400">
-          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+        <Container className="flex flex-col lg:flex-row items-center justify-between gap-2 sm:gap-3 py-2.5 sm:py-3.5 text-xs text-gray-400 max-sm:!px-2">
+          <div className="order-last flex w-full items-center justify-center gap-1 whitespace-nowrap text-[9px] min-[360px]:text-[10px] sm:hidden">
+            <span>© {year} <span className="font-semibold text-white">{brand.name}</span></span>
+            <span className="text-white/30">·</span>
+            <span>By <a href="https://www.ikasletechnologies.com/" target="_blank" rel="noopener noreferrer" className="font-semibold text-emerald-400">Ikaslé Technologies</a></span>
+          </div>
+          <div className="hidden sm:flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
             <p className="!text-center sm:!text-left text-xs leading-relaxed text-gray-400 [text-align-last:center] sm:[text-align-last:left] [word-spacing:normal]">
               © {year} <span className="text-white font-medium">{brand.name}</span>. All rights reserved.
             </p>
@@ -315,7 +330,7 @@ export function SiteFooter() {
           </div>
 
           {/* Legal & Directory Links */}
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-gray-400">
+          <div className="flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-1.5 text-[10px] sm:text-xs text-gray-400">
             <Link
               href="/privacy-policy"
               className="hover:text-emerald-300 transition-colors duration-150"
@@ -342,7 +357,7 @@ export function SiteFooter() {
           <button
             onClick={scrollToTop}
             type="button"
-            className="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 hover:bg-brand-primary text-gray-300 hover:text-white border border-white/10 hover:border-brand-primary transition-all duration-200 cursor-pointer text-xs font-semibold"
+            className="group hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 hover:bg-brand-primary text-gray-300 hover:text-white border border-white/10 hover:border-brand-primary transition-all duration-200 cursor-pointer text-xs font-semibold"
             aria-label="Scroll back to top"
           >
             <span>Back to top</span>
@@ -351,5 +366,11 @@ export function SiteFooter() {
         </Container>
       </div>
     </footer>
+    {showBackToTop && (
+      <button type="button" onClick={scrollToTop} aria-label="Scroll back to top" className="fixed right-3 bottom-[calc(env(safe-area-inset-bottom)+1rem)] z-50 flex size-10 items-center justify-center rounded-full border border-white/70 bg-brand-primary text-white shadow-lg active:scale-95 sm:hidden">
+        <ArrowUp className="size-5" aria-hidden="true" />
+      </button>
+    )}
+    </>
   );
 }

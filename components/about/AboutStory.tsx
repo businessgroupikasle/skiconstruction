@@ -36,57 +36,57 @@ export function AboutStory() {
   ];
 
   return (
-    <section aria-labelledby="story-heading" className="bg-[#fcfdfa] py-14 sm:py-20 border-b border-brand-line/60">
+    <section aria-labelledby="story-heading" className="bg-[#fcfdfa] py-6 sm:py-20 border-b border-brand-line/60">
       <Container>
         {/* Section Header */}
-        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 rounded-full bg-brand-primary/10 border border-brand-primary/20 px-3.5 py-1 text-xs font-mono font-bold text-brand-primary uppercase tracking-widest mb-3">
+        <div className="flex flex-col items-center text-center max-w-3xl mx-auto mb-4 sm:mb-16">
+          <div className="inline-flex items-center gap-2 rounded-full bg-brand-primary/10 border border-brand-primary/20 px-2.5 sm:px-3.5 py-1 text-[10px] sm:text-xs font-mono font-bold text-brand-primary uppercase tracking-widest mb-2 sm:mb-3">
             <History className="size-3.5" />
             <span>Our Heritage & Milestones</span>
           </div>
 
           <h2
             id="story-heading"
-            className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-dark tracking-tight"
+            className="text-xl sm:text-3xl lg:text-4xl font-extrabold text-brand-dark tracking-tight"
           >
             Rooted in Kinathukadavu, Built for Coimbatore
           </h2>
 
-          <p className="mt-3.5 text-sm sm:text-base text-brand-muted leading-relaxed">
+          <p className="mt-2 sm:mt-3.5 text-sm sm:text-base text-brand-muted leading-relaxed max-sm:!text-xs max-sm:!leading-snug max-sm:text-center">
             From our founding headquarters near the MLA Office in Kinathukadavu to iconic projects across Coimbatore, our journey has been defined by one non-negotiable rule: engineering integrity comes before profit.
           </p>
         </div>
 
         {/* Milestone Timeline Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-6">
           {milestones.map((item, idx) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.title}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-white p-6 sm:p-7 border border-brand-line shadow-xs hover:border-brand-primary/40 hover:shadow-card hover:-translate-y-1 transition-all duration-300"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-3xl bg-white p-3 sm:p-7 border border-brand-line shadow-xs hover:border-brand-primary/40 hover:shadow-card hover:-translate-y-1 transition-all duration-300"
               >
                 <div>
                   {/* Top Bar: Era Badge & Icon */}
-                  <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center justify-between mb-2 sm:mb-4">
                     <span className="font-mono text-xs font-bold text-brand-primary bg-brand-soft px-3 py-1 rounded-lg border border-brand-line">
                       {item.year}
                     </span>
-                    <span className="flex size-10 items-center justify-center rounded-xl bg-brand-soft text-brand-primary border border-brand-line group-hover:bg-brand-primary group-hover:text-white transition-colors duration-300">
+                    <span className="flex size-8 sm:size-10 items-center justify-center rounded-xl bg-brand-soft text-brand-primary border border-brand-line group-hover:bg-brand-primary group-hover:text-white transition-colors duration-300">
                       <Icon className="size-5" />
                     </span>
                   </div>
 
-                  <h3 className="text-base sm:text-lg font-bold text-brand-dark mb-2">
+                  <h3 className="text-sm sm:text-lg font-bold text-brand-dark mb-1 sm:mb-2">
                     {item.title}
                   </h3>
 
-                  <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
+                  <p className="text-xs sm:text-sm text-brand-muted leading-relaxed max-sm:!text-[11px] max-sm:!leading-snug max-sm:text-left">
                     {item.desc}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-3 border-t border-brand-line/60 flex items-center justify-between text-[11px] font-mono text-brand-primary">
+                <div className="mt-2 sm:mt-6 pt-1.5 sm:pt-3 border-t border-brand-line/60 flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-brand-primary">
                   <span>PHASE 0{idx + 1}</span>
                   <span className="text-brand-primary">●</span>
                 </div>

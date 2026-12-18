@@ -62,15 +62,15 @@ export function CoreValues() {
     <section
       ref={sectionRef}
       aria-labelledby="values-heading"
-      className="relative bg-white pt-14 sm:pt-20 pb-24 sm:pb-32 overflow-hidden"
+      className="relative bg-white pt-6 sm:pt-20 pb-12 sm:pb-32 overflow-hidden"
     >
       <Container className="relative z-10">
         {/* Section Heading with brand green horizontal accent lines */}
-        <div className="flex items-center justify-center gap-4 sm:gap-6 mb-12 sm:mb-16">
+        <div className="flex items-center justify-center gap-2 sm:gap-6 mb-4 sm:mb-16">
           <span className="h-[2px] w-10 sm:w-16 bg-brand-accent" />
           <h2
             id="values-heading"
-            className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-brand-dark text-center"
+            className="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-brand-dark text-center"
           >
             Our <span className="text-brand-primary">Core Values</span>
           </h2>
@@ -80,7 +80,7 @@ export function CoreValues() {
         {/* 5 Horizontally Aligned Value Items */}
         <div
           ref={itemsRef}
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8 lg:gap-0"
+          className="grid grid-cols-6 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-8 lg:gap-0"
         >
           {valuesData.map((val, idx) => {
             const Icon = val.icon;
@@ -89,18 +89,18 @@ export function CoreValues() {
             return (
               <div
                 key={val.subtitle}
-                className={`value-item flex flex-col items-center text-center px-4 py-2 transition-all duration-700 ${
+                className={`value-item min-w-0 flex flex-col items-center text-center px-1 sm:px-4 py-1 sm:py-2 transition-all duration-700 max-sm:col-span-2 ${idx === 3 ? "max-sm:col-start-2" : ""} ${
                   visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
                 } ${!isLast ? "lg:border-r lg:border-brand-line" : ""}`}
                 style={{ transitionDelay: `${idx * 80}ms` }}
               >
                 {/* Large Elegant Brand Green Outline Icon */}
-                <div className="flex size-16 sm:size-18 items-center justify-center text-brand-primary mb-3 transition-transform duration-300 hover:scale-110">
-                  <Icon className="size-10 sm:size-12" strokeWidth={1.6} />
+                <div className="flex size-9 sm:size-18 items-center justify-center text-brand-primary mb-1 sm:mb-3 transition-transform duration-300 hover:scale-110">
+                  <Icon className="size-7 sm:size-12" strokeWidth={1.6} />
                 </div>
 
                 {/* Title */}
-                <div className="text-sm sm:text-base font-bold text-brand-dark leading-tight">
+                <div className="text-[11px] sm:text-base font-bold text-brand-dark leading-tight max-sm:[&>p]:!text-[11px] max-sm:[&>p]:!leading-tight max-sm:[&>p]:!text-center">
                   <p>{val.title}</p>
                   <p>{val.subtitle}</p>
                 </div>
@@ -116,7 +116,7 @@ export function CoreValues() {
           viewBox="0 0 1440 90"
           fill="none"
           preserveAspectRatio="none"
-          className="w-full h-16 sm:h-20 lg:h-24"
+          className="w-full h-8 sm:h-20 lg:h-24"
         >
           {/* Brand Accent Green Underline Curve */}
           <path

@@ -223,31 +223,31 @@ export function MorphServiceContent({ service, detail }: MorphServiceContentProp
             {/* ---------------------------------------------------
                 BLOCK 3: Sectors & Applications We Serve
                --------------------------------------------------- */}
-            <div className="flex flex-col gap-6 pt-8 border-t border-brand-line/80">
+            <div className="flex flex-col gap-3 sm:gap-6 pt-4 sm:pt-8 border-t border-brand-line/80">
               <div>
-                <h3 className="text-2xl sm:text-3xl font-extrabold text-brand-dark tracking-tight leading-tight mb-2">
+                <h3 className="text-xl sm:text-3xl font-extrabold text-brand-dark tracking-tight leading-tight mb-1 sm:mb-2">
                   Applications & Sectors We Serve
                 </h3>
-                <p className="text-xs sm:text-sm text-brand-muted leading-relaxed">
+                <p className="text-xs sm:text-sm text-brand-muted leading-relaxed max-sm:!text-[11px] max-sm:!leading-snug max-sm:text-left">
                   Delivering specialized architectural planning, structural execution, and statutory permissions across multiple building categories in Coimbatore.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4">
                 {sectors.map((sector) => {
                   const Icon = sector.icon;
                   return (
                     <div
                       key={sector.title}
-                      className="flex flex-col gap-2 p-5 rounded-2xl bg-white border border-brand-line shadow-xs hover:border-brand-primary/40 hover:shadow-soft transition-all duration-200"
+                      className="flex flex-col gap-1 sm:gap-2 p-3 sm:p-5 rounded-2xl bg-white border border-brand-line shadow-xs hover:border-brand-primary/40 hover:shadow-soft transition-all duration-200"
                     >
-                      <span className="flex size-10 items-center justify-center rounded-xl bg-brand-soft text-brand-primary border border-brand-line">
-                        <Icon className="size-5" />
+                      <span className="flex size-7 sm:size-10 items-center justify-center rounded-xl bg-brand-soft text-brand-primary border border-brand-line">
+                        <Icon className="size-4 sm:size-5" />
                       </span>
-                      <h4 className="text-sm font-bold text-brand-dark mt-1">
+                      <h4 className="text-xs sm:text-sm font-bold text-brand-dark mt-1">
                         {sector.title}
                       </h4>
-                      <p className="text-xs text-brand-muted leading-relaxed">
+                      <p className="text-xs text-brand-muted leading-relaxed max-sm:!text-[11px] max-sm:!leading-snug max-sm:text-left">
                         {sector.desc}
                       </p>
                     </div>
@@ -259,25 +259,25 @@ export function MorphServiceContent({ service, detail }: MorphServiceContentProp
             {/* ---------------------------------------------------
                 BLOCK 6: Direct LBS Supervision Trust Banner
                --------------------------------------------------- */}
-            <div className="rounded-3xl bg-gradient-to-r from-emerald-950 via-[#0a2c19] to-[#082213] text-white p-6 sm:p-8 shadow-card border border-brand-primary/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div className="w-full min-w-0 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-emerald-950 via-[#0a2c19] to-[#082213] text-white p-3.5 sm:p-8 shadow-card border border-brand-primary/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 sm:gap-6">
               <div className="max-w-xl">
-                <div className="flex items-center gap-2 mb-2">
-                  <Award className="size-4 text-brand-accent" />
-                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-300">
+                <div className="flex items-center gap-1.5 sm:gap-2 mb-1 sm:mb-2">
+                  <Award className="size-3.5 sm:size-4 shrink-0 text-brand-accent" />
+                  <span className="text-[9px] sm:text-xs font-mono font-bold uppercase tracking-wider text-emerald-300">
                     Coimbatore Corporation Registered LBS
                   </span>
                 </div>
-                <h4 className="text-lg sm:text-xl font-bold text-white mb-1.5">
+                <h4 className="text-sm sm:text-xl font-bold text-white mb-1.5">
                   Direct Leadership by {founder.name}
                 </h4>
-                <p className="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                <p className="text-xs sm:text-sm text-gray-300 leading-relaxed max-sm:!text-[11px] max-sm:!leading-snug max-sm:!text-justify">
                   No middlemen or third-party contractors. Every architectural drawing, statutory submission, and concrete pour is personally supervised by our licensed chief engineer.
                 </p>
               </div>
 
               <Link
                 href="/contact"
-                className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-brand-primary px-5 py-3 text-xs sm:text-sm font-bold text-white shadow-button hover:bg-brand-accent transition-all duration-200"
+                className="shrink-0 inline-flex items-center justify-center gap-2 rounded-xl bg-brand-primary px-3 sm:px-5 py-2 sm:py-3 text-[11px] sm:text-sm font-bold text-white shadow-button hover:bg-brand-accent transition-all duration-200"
               >
                 <span>Contact Office</span>
                 <ArrowRight className="size-4" />
@@ -290,20 +290,20 @@ export function MorphServiceContent({ service, detail }: MorphServiceContentProp
              ===================================================== */}
           <aside className="lg:col-span-4 flex flex-col gap-6 lg:sticky lg:top-24">
             {/* 1. Dark CTA Card matching the reference screenshot */}
-            <div className="relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-[#071911] via-[#0d2a1d] to-[#133d2a] text-white p-7 sm:p-8 shadow-card border border-brand-primary/30">
+            <div className="relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-[#071911] via-[#0d2a1d] to-[#133d2a] text-white p-4 sm:p-8 shadow-card border border-brand-primary/30">
               <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-300 bg-emerald-500/15 px-3 py-1 rounded-md border border-emerald-400/30 w-fit block mb-4">
                 GET IN TOUCH
               </span>
 
-              <h3 className="text-xl sm:text-2xl font-extrabold text-white leading-tight mb-3">
+              <h3 className="text-base sm:text-2xl font-extrabold text-white leading-tight mb-2 sm:mb-3">
                 Build Your Dream Home with Us
               </h3>
 
-              <p className="text-xs sm:text-sm text-gray-200/90 leading-relaxed mb-6">
+              <p className="text-xs sm:text-sm text-gray-200/90 leading-relaxed mb-3 sm:mb-6 max-sm:!text-[11px] max-sm:!leading-snug">
                 Turn your vision into reality with {service.name} by SKI Construction.
               </p>
 
-              <div className="flex flex-col gap-2.5">
+              <div className="flex flex-col gap-2 sm:gap-2.5 max-sm:[&>a]:!py-2 max-sm:[&>a]:!px-2 max-sm:[&>a]:!text-[11px]">
                 <a
                   href={telHref}
                   className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-brand-primary px-5 py-3.5 text-xs sm:text-sm font-bold text-white shadow-button hover:bg-brand-accent transition-all duration-200"
@@ -323,7 +323,7 @@ export function MorphServiceContent({ service, detail }: MorphServiceContentProp
             </div>
 
             {/* Services Navigation List */}
-            <div className="rounded-3xl bg-white border border-brand-line p-6 shadow-card">
+            <div className="hidden sm:block rounded-3xl bg-white border border-brand-line p-6 shadow-card">
               <h4 className="text-base font-bold text-brand-dark mb-4 pb-3 border-b border-brand-line flex items-center justify-between">
                 <span>Our Services</span>
                 <span className="text-[10px] font-mono text-brand-primary bg-brand-soft px-2 py-0.5 rounded-md border border-brand-line">

@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Montserrat } from "next/font/google";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { RouteScrollRestoration } from "@/components/layout/RouteScrollRestoration";
+import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { OrganizationJsonLd } from "@/components/seo/OrganizationJsonLd";
 import { brand, brandColors } from "@/lib/brand";
 import { siteUrl } from "@/lib/site";
@@ -59,8 +61,14 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${montserrat.variable} ${instrumentSerif.variable}`}>
+      <head>
+        {/* Pages always open at the top. Stop the browser restoring the old scroll
+            position on reload, which raced with the top reset and smooth scrolling. */}
+        <script dangerouslySetInnerHTML={{ __html: "history.scrollRestoration='manual'" }} />
+      </head>
       <body className="flex min-h-dvh flex-col">
         <RouteScrollRestoration />
+        <SmoothScroll />
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>

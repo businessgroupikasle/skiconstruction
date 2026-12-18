@@ -161,7 +161,7 @@ export function HomeJourneySection() {
     <section
       id="how-we-work"
       aria-labelledby="journey-heading"
-      className="relative bg-gradient-to-b from-[#f9fbf6] via-[#f3f7ef] to-[#f9fbf6] py-14 sm:py-20 lg:py-24 overflow-hidden border-t border-brand-line/50"
+      className="relative bg-gradient-to-b from-[#f9fbf6] via-[#f3f7ef] to-[#f9fbf6] py-8 sm:py-20 lg:py-24 overflow-hidden border-t border-brand-line/50"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -179,7 +179,7 @@ export function HomeJourneySection() {
         {/* ========================================================================= */}
         {/* SECTION HEADER                                                            */}
         {/* ========================================================================= */}
-        <div className="flex flex-col items-center text-center gap-3 mb-8 sm:mb-12">
+        <div className="flex flex-col items-center text-center gap-2 sm:gap-3 mb-4 sm:mb-12">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-accent/40 bg-white px-4 py-1.5 text-xs font-bold text-brand-dark shadow-xs uppercase tracking-wider">
             <Compass className="size-3.5 text-brand-primary" />
             How We Work • 5-Step Process
@@ -205,7 +205,7 @@ export function HomeJourneySection() {
         {/* ========================================================================= */}
         <div
           ref={cardContainerRef}
-          className="flex gap-3 sm:gap-4 w-full h-[460px] sm:h-[480px] overflow-x-auto lg:overflow-visible no-scrollbar py-2 -mx-4 px-4 lg:mx-0 lg:px-0 snap-x snap-mandatory"
+          className="flex gap-3 sm:gap-4 w-full h-[340px] sm:h-[480px] overflow-x-auto lg:overflow-visible no-scrollbar py-2 -mx-4 px-4 lg:mx-0 lg:px-0 snap-x snap-mandatory"
         >
           {journeySteps.map((item, idx) => {
             const isActive = idx === activeStep;
@@ -272,11 +272,11 @@ export function HomeJourneySection() {
                 {/* ACTIVE STATE: Rich Cinematic Editorial Content                  */}
                 {/* =============================================================== */}
                 {isActive && (
-                  <div className="absolute inset-0 p-5 sm:p-7 lg:p-8 flex flex-col justify-between text-white z-20 animate-fadeIn">
+                  <div className="absolute inset-0 p-3.5 sm:p-7 lg:p-8 flex flex-col justify-between text-white z-20 animate-fadeIn">
                     {/* Top Row: Phase Tag & Timeline Badge */}
                     <div className="flex items-center justify-between gap-2 sm:gap-3">
                       <div className="flex items-center gap-2">
-                        <span className="flex size-9 sm:size-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#65b516] to-[#367c08] text-xs sm:text-sm font-black text-white shadow-md ring-4 ring-white/20">
+                        <span className="flex size-7 sm:size-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#65b516] to-[#367c08] text-xs sm:text-sm font-black text-white shadow-md ring-4 ring-white/20">
                           {item.step}
                         </span>
                         <span className="inline-flex items-center rounded-full bg-white/20 backdrop-blur-md border border-white/30 px-2.5 sm:px-3.5 py-1 text-[0.68rem] sm:text-xs font-bold text-white uppercase tracking-wider">
@@ -298,12 +298,12 @@ export function HomeJourneySection() {
                       <p className="text-xs sm:text-sm font-semibold !text-[#84cc16] text-left mb-2 sm:mb-3">
                         {item.tagline}
                       </p>
-                      <p className="text-xs sm:text-sm text-white/85 leading-relaxed font-normal mb-3 sm:mb-5 line-clamp-3 sm:line-clamp-none">
+                      <p className="text-xs sm:text-sm text-white/85 leading-snug sm:leading-relaxed font-normal mb-2 sm:mb-5 line-clamp-3 sm:line-clamp-none">
                         {item.description}
                       </p>
 
                       {/* 3 Key Deliverable Checkmarks */}
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-2.5 pt-2 sm:pt-3 border-t border-white/20">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-2.5 pt-2 sm:pt-3 border-t border-white/20">
                         {item.points.map((pt) => (
                           <div key={pt} className="flex items-start gap-1.5 text-[0.72rem] sm:text-xs text-white/90">
                             <CheckCircle2 className="size-3.5 text-[#84cc16] shrink-0 mt-0.5" />
@@ -320,7 +320,7 @@ export function HomeJourneySection() {
         </div>
 
         {/* Mobile / Tablet Next & Prev Controls */}
-        <div className="lg:hidden flex items-center justify-between mt-3 px-2">
+        <div className="lg:hidden flex items-center justify-between mt-1 sm:mt-3 px-2">
           <div className="flex items-center gap-1.5">
             {journeySteps.map((_, i) => (
               <button

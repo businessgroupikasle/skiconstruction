@@ -1,6 +1,12 @@
 @import "tailwindcss";
 
 /*
+ * Portrait-ish screens where a 16:9 hero frame can't fill the screen without cutting
+ * off the villa. Must match HERO_FIT_QUERY in components/home/ArchitecturalHero.tsx.
+ */
+@custom-variant hero-fit (@media (max-aspect-ratio: 16/15));
+
+/*
  * Brand tokens. These are the single source for colours and shadows in Tailwind
  * utilities (bg-brand-primary, text-brand-dark, shadow-card, ...). Matching hex
  * values for JavaScript live in lib/brand.ts.
@@ -36,6 +42,12 @@ html {
   -webkit-text-size-adjust: 100%;
   overflow-x: clip;
   max-width: 100%;
+}
+
+/* Lenis owns wheel smoothing; native smooth-scroll would fight it. */
+html.lenis,
+html.lenis body {
+  scroll-behavior: auto;
 }
 
 body {
@@ -212,18 +224,10 @@ button, input, select, textarea {
   will-change: transform;
 }
 
-/* Pause ALL flowing columns whenever hovering anywhere on the showcase container or any card */
-.flowing-showcase-container:hover .animate-flow-col-1,
-.flowing-showcase-container:hover .animate-flow-col-2,
-.flowing-showcase-container:hover .animate-flow-col-3,
-.flowing-showcase-container:hover [class*="animate-flow-col"],
-.flowing-showcase-column:hover .animate-flow-col-1,
-.flowing-showcase-column:hover .animate-flow-col-2,
-.flowing-showcase-column:hover .animate-flow-col-3,
-.animate-flow-col-1:hover,
-.animate-flow-col-2:hover,
-.animate-flow-col-3:hover {
-  animation-play-state: paused !important;
+@media (min-width: 1024px) and (hover: hover) {
+  .flowing-showcase-container:hover [class*="animate-flow-col"] {
+    animation-play-state: paused !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

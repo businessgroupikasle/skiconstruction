@@ -543,7 +543,6 @@ export function GalleryExplorer({
                           src={activeFolder.photos[0]?.src || activeFolder.coverPhoto}
                           alt={`${activeFolder.name} photos folder`}
                           fill
-                          unoptimized
                           sizes="(min-width: 768px) 50vw, 100vw"
                           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                         />
@@ -610,7 +609,6 @@ export function GalleryExplorer({
                           src={activeFolder.videos[0]?.poster || activeFolder.coverPhoto}
                           alt={`${activeFolder.name} videos folder`}
                           fill
-                          unoptimized
                           sizes="(min-width: 768px) 50vw, 100vw"
                           className="object-cover opacity-90 transition-transform duration-700 ease-out group-hover:scale-105"
                         />
@@ -713,7 +711,7 @@ export function GalleryExplorer({
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                  <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2 sm:gap-5">
                     {activeFolder.videos.slice(0, visibleVideosCount).map((vid, idx) => (
                       <div
                         key={`vid-${idx}`}
@@ -730,13 +728,12 @@ export function GalleryExplorer({
                           src={vid.poster || activeFolder.coverPhoto}
                           alt={`${activeFolder.name} video`}
                           fill
-                          unoptimized
-                          sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw"
+                          sizes="(min-width: 1280px) 25vw, 50vw"
                           className="object-cover opacity-85 transition-transform duration-500 group-hover:scale-106"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
                         <div className="absolute inset-0 flex items-center justify-center">
-                          <span className="flex size-14 items-center justify-center rounded-full bg-amber-500 text-white shadow-xl transition-all duration-300 group-hover:scale-115 group-hover:bg-amber-400">
+                          <span className="flex size-8 sm:size-14 items-center justify-center rounded-full bg-amber-500 text-white shadow-xl transition-all duration-300 group-hover:scale-115 group-hover:bg-amber-400">
                             <Play className="ml-0.5 size-6 fill-current" />
                           </span>
                         </div>
@@ -843,7 +840,6 @@ export function GalleryExplorer({
                           src={folder.coverPhoto}
                           alt={folder.name}
                           fill
-                          unoptimized
                           sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                           className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                         />
@@ -884,7 +880,6 @@ export function GalleryExplorer({
                                 src={folder.photos[1].src}
                                 alt={`${folder.name} preview 1`}
                                 fill
-                                unoptimized
                                 sizes="120px"
                                 className="object-cover group-hover:scale-105 transition-transform duration-500"
                               />
@@ -900,7 +895,6 @@ export function GalleryExplorer({
                                 src={folder.photos[2].src}
                                 alt={`${folder.name} preview 2`}
                                 fill
-                                unoptimized
                                 sizes="120px"
                                 className="object-cover group-hover:scale-105 transition-transform duration-500"
                               />
@@ -916,7 +910,6 @@ export function GalleryExplorer({
                                 src={folder.videos[0].poster || folder.coverPhoto}
                                 alt={`${folder.name} video preview`}
                                 fill
-                                unoptimized
                                 sizes="120px"
                                 className="object-cover opacity-85"
                               />
@@ -935,7 +928,6 @@ export function GalleryExplorer({
                                 src={folder.photos[3].src}
                                 alt={`${folder.name} preview 3`}
                                 fill
-                                unoptimized
                                 sizes="120px"
                                 className="object-cover group-hover:scale-105 transition-transform duration-500"
                               />
@@ -971,7 +963,7 @@ export function GalleryExplorer({
             <span aria-hidden="true" className="hidden h-px w-20 bg-brand-accent sm:block" />
           </div>
 
-          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 w-full min-w-0">
+          <ul className="grid grid-cols-2 gap-2 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 w-full min-w-0">
             {paginatedVideos.map((vid) => (
               <li key={vid.id} className="w-full min-w-0">
                 <div
@@ -990,8 +982,7 @@ export function GalleryExplorer({
                         src={vid.poster}
                         alt={vid.title}
                         fill
-                        unoptimized
-                        sizes="(min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
+                        sizes="(min-width: 1024px) 31vw, 48vw"
                         className="object-cover opacity-90 transition-transform duration-700 group-hover:scale-105"
                       />
                     ) : (
@@ -1003,7 +994,7 @@ export function GalleryExplorer({
                       </span>
                     </span>
                   </span>
-                  <span className="flex items-center gap-2.5 sm:gap-3 p-3.5 sm:p-4 text-xs sm:text-sm font-bold text-brand-ink min-w-0 w-full">
+                  <span className="flex items-center gap-1.5 sm:gap-3 p-2 sm:p-4 text-[10px] sm:text-sm font-bold text-brand-ink min-w-0 w-full">
                     <Film aria-hidden="true" className="size-4 shrink-0 text-brand-primary" />
                     <span className="min-w-0 flex-1 line-clamp-2 leading-snug break-words">{vid.title}</span>
                   </span>

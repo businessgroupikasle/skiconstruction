@@ -101,10 +101,10 @@ export default function ServicesPage() {
       </section>
 
       {/* 3. Bottom Conversion Call-to-Action Banner */}
-      <section aria-labelledby="cta-heading" className="bg-[#fcfdfa] pb-16 sm:pb-24">
+      <section aria-labelledby="cta-heading" className="bg-[#fcfdfa] pb-6 sm:pb-24">
         <Container>
-          <div className="relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-[#071911] via-[#0d2a1d] to-[#123a28] text-white p-8 sm:p-12 lg:p-14 shadow-2xl border border-brand-primary/30">
-            <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div className="relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-[#071911] via-[#0d2a1d] to-[#123a28] text-white p-4 sm:p-12 lg:p-14 shadow-2xl border border-brand-primary/30">
+            <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 sm:gap-8">
               <div className="max-w-xl">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="w-1.5 h-6 bg-[#d4972a] rounded-full inline-block" />
@@ -113,16 +113,16 @@ export default function ServicesPage() {
                   </span>
                 </div>
 
-                <h2 id="cta-heading" className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
+                <h2 id="cta-heading" className="text-lg sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight leading-tight">
                   Let&apos;s Build <span className="text-[#e5b357]">Your Dream Space</span>
                 </h2>
 
-                <p className="mt-3 text-sm sm:text-base text-gray-200/90 leading-relaxed">
+                <p className="mt-2 sm:mt-3 text-sm sm:text-base text-gray-200/90 leading-relaxed max-sm:!text-xs max-sm:!leading-snug">
                   Speak directly with {founder.name} ({founder.role}) to discuss your floor plan, 3D elevation, or Coimbatore municipal approvals.
                 </p>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full lg:w-auto shrink-0">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3.5 w-full lg:w-auto shrink-0 max-sm:[&>a]:!px-2 max-sm:[&>a]:!py-2 max-sm:[&>a]:!text-[11px]">
                 <a
                   href={whatsappUrl}
                   target="_blank"

@@ -11,6 +11,9 @@ import { usePrefersReducedMotion } from "@/lib/hooks";
 
 gsap.registerPlugin(ScrollTrigger);
 
+/** Rounds SVG coordinates to 2 decimals so server and browser render identical markup (avoids hydration mismatch). */
+const roundCoord = (value: number) => Math.round(value * 100) / 100;
+
 /**
  * 9 Curated Architectural Cards matching the Circular Arc design
  * From architectural wireframe/sketch on the far-left to luxury completed homes in center,
@@ -87,18 +90,22 @@ const pillars = [
   {
     title: "One team",
     description: "Plan, 3D, structure and interiors under one roof",
+    mobileDescription: "Plan, design & build",
   },
   {
     title: "Coimbatore-ready",
     description: "Designed for our rain, sun and local plot sizes",
+    mobileDescription: "Built for local plots & climate",
   },
   {
     title: "Open pricing",
     description: "Itemised quotes and stage-wise payments",
+    mobileDescription: "Clear quotes & payments",
   },
   {
     title: "Always informed",
     description: "Photos and progress directly from Er. Satheeshkumar",
+    mobileDescription: "Photos & progress updates",
   },
 ] as const;
 
@@ -233,7 +240,7 @@ export function ProjectArc({ projects }: ProjectArcProps = {}) {
     <section
       id="projects"
       aria-labelledby="arc-heading"
-      className="relative overflow-hidden bg-[#f4f6ee] pt-10 sm:pt-12 lg:pt-12 pb-12 sm:pb-14"
+      className="relative overflow-hidden bg-[#f4f6ee] pt-5 sm:pt-12 lg:pt-12 pb-6 sm:pb-14"
     >
       <div className="relative mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         {/* ========================================================================= */}
@@ -258,10 +265,10 @@ export function ProjectArc({ projects }: ProjectArcProps = {}) {
               {Array.from({ length: 18 }).map((_, i) => {
                 const deg = -76 + i * 1.6;
                 const rad = (deg * Math.PI) / 180;
-                const x1 = 660 + 630 * Math.sin(rad);
-                const y1 = centerY - 630 * Math.cos(rad);
-                const x2 = 660 + 665 * Math.sin(rad);
-                const y2 = centerY - 665 * Math.cos(rad);
+                const x1 = roundCoord(660 + 630 * Math.sin(rad));
+                const y1 = roundCoord(centerY - 630 * Math.cos(rad));
+                const x2 = roundCoord(660 + 665 * Math.sin(rad));
+                const y2 = roundCoord(centerY - 665 * Math.cos(rad));
                 return (
                   <line
                     key={`left-tick-${deg}`}
@@ -281,10 +288,10 @@ export function ProjectArc({ projects }: ProjectArcProps = {}) {
               {Array.from({ length: 18 }).map((_, i) => {
                 const deg = 48 + i * 1.6;
                 const rad = (deg * Math.PI) / 180;
-                const x1 = 660 + 630 * Math.sin(rad);
-                const y1 = centerY - 630 * Math.cos(rad);
-                const x2 = 660 + 665 * Math.sin(rad);
-                const y2 = centerY - 665 * Math.cos(rad);
+                const x1 = roundCoord(660 + 630 * Math.sin(rad));
+                const y1 = roundCoord(centerY - 630 * Math.cos(rad));
+                const x2 = roundCoord(660 + 665 * Math.sin(rad));
+                const y2 = roundCoord(centerY - 665 * Math.cos(rad));
                 return (
                   <line
                     key={`right-tick-${deg}`}
@@ -326,7 +333,7 @@ export function ProjectArc({ projects }: ProjectArcProps = {}) {
                     ref={(el) => {
                       cardRefs.current[index] = el;
                     }}
-                    className="absolute left-1/2 top-[780px] -ml-[69px] -mt-[98px] w-[138px] h-[196px] group"
+                    className="absolute left-1/2 top-[780px] -ml-[69px] -mt-[98px] w-[138px] h-[196px] group will-change-transform"
                     style={{
                       transform: `rotate(${card.angle}deg) translateY(-${radius}px)`,
                       transformOrigin: "center center",
@@ -341,7 +348,6 @@ export function ProjectArc({ projects }: ProjectArcProps = {}) {
                         src={card.src}
                         alt={card.title}
                         fill
-                        unoptimized
                         sizes="180px"
                         className="size-full object-cover transition-transform duration-500 group-hover:scale-110"
                       />
@@ -403,7 +409,7 @@ export function ProjectArc({ projects }: ProjectArcProps = {}) {
         {/* MOBILE & TABLET CIRCULAR ARC (< lg screens)                               */}
         {/* Exact same semicircular fan of 9 project cards, ticks, and centered CTA   */}
         {/* ========================================================================= */}
-        <div ref={mobileContainerRef} className="lg:hidden relative w-full h-[450px] xs:h-[480px] sm:h-[520px] overflow-hidden select-none mb-2">
+        <div ref={mobileContainerRef} className="lg:hidden relative w-full min-h-[300px] sm:h-[520px] overflow-hidden select-none mb-2">
           <div
             className="absolute inset-0 origin-top"
             style={{ transform: `scale(${mobileScale})` }}
@@ -419,10 +425,10 @@ export function ProjectArc({ projects }: ProjectArcProps = {}) {
             {Array.from({ length: 14 }).map((_, i) => {
               const deg = -74 + i * 2.0;
               const rad = (deg * Math.PI) / 180;
-              const x1 = 210 + 225 * Math.sin(rad);
-              const y1 = 285 - 225 * Math.cos(rad);
-              const x2 = 210 + 242 * Math.sin(rad);
-              const y2 = 285 - 242 * Math.cos(rad);
+              const x1 = roundCoord(210 + 225 * Math.sin(rad));
+              const y1 = roundCoord(285 - 225 * Math.cos(rad));
+              const x2 = roundCoord(210 + 242 * Math.sin(rad));
+              const y2 = roundCoord(285 - 242 * Math.cos(rad));
               return (
                 <line
                   key={`m-left-tick-${deg}`}
@@ -442,10 +448,10 @@ export function ProjectArc({ projects }: ProjectArcProps = {}) {
             {Array.from({ length: 14 }).map((_, i) => {
               const deg = 48 + i * 2.0;
               const rad = (deg * Math.PI) / 180;
-              const x1 = 210 + 225 * Math.sin(rad);
-              const y1 = 285 - 225 * Math.cos(rad);
-              const x2 = 210 + 242 * Math.sin(rad);
-              const y2 = 285 - 242 * Math.cos(rad);
+              const x1 = roundCoord(210 + 225 * Math.sin(rad));
+              const y1 = roundCoord(285 - 225 * Math.cos(rad));
+              const x2 = roundCoord(210 + 242 * Math.sin(rad));
+              const y2 = roundCoord(285 - 242 * Math.cos(rad));
               return (
                 <line
                   key={`m-right-tick-${deg}`}
@@ -499,7 +505,6 @@ export function ProjectArc({ projects }: ProjectArcProps = {}) {
                       src={card.src}
                       alt={card.title}
                       fill
-                      unoptimized
                       sizes="80px"
                       className="size-full object-cover"
                     />
@@ -511,7 +516,7 @@ export function ProjectArc({ projects }: ProjectArcProps = {}) {
           </div>{/* end scaled arc wrapper */}
 
           {/* Center Content Inside the Arc on Mobile */}
-          <div className="absolute inset-x-0 top-[110px] xs:top-[118px] sm:top-[135px] z-20 flex flex-col items-center text-center px-4">
+          <div className="relative pt-[110px] xs:pt-[118px] sm:absolute sm:pt-0 sm:inset-x-0 sm:top-[135px] z-20 flex flex-col items-center text-center px-2 sm:px-4 pb-4 sm:pb-0">
             {/* Tag Pill */}
             <span className="inline-flex items-center rounded-full border border-brand-line/80 bg-white/95 backdrop-blur-xs px-2.5 py-0.5 text-[10px] xs:text-[11px] font-semibold text-brand-dark shadow-xs mb-2">
               About SKI Construction
@@ -528,7 +533,7 @@ export function ProjectArc({ projects }: ProjectArcProps = {}) {
             </h2>
 
             {/* Subtext Paragraph */}
-            <p className="text-[11px] xs:text-xs sm:text-sm leading-relaxed text-brand-muted max-w-[260px] xs:max-w-[290px] sm:max-w-sm mb-3.5 line-clamp-3 sm:line-clamp-none">
+            <p className="text-[11px] xs:text-xs sm:text-sm leading-relaxed text-brand-muted max-w-[290px] sm:max-w-sm mb-3.5">
               SKI Construction is a design-and-build team from Kinathukadavu, Coimbatore. We listen first, design in 3D,
               quote every item clearly and build with updates you can see.
             </p>
@@ -549,15 +554,16 @@ export function ProjectArc({ projects }: ProjectArcProps = {}) {
         {/* ========================================================================= */}
         {/* BOTTOM 4-COLUMN VALUE PILLARS                                             */}
         {/* ========================================================================= */}
-        <Container className="pt-2 sm:pt-4">
-          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8 border-t border-brand-line/60 pt-6 sm:pt-8">
+        <Container className="pt-2 sm:pt-4 max-sm:!px-0">
+          <div className="grid grid-cols-4 sm:grid-cols-2 lg:grid-cols-4 gap-1.5 sm:gap-6 lg:gap-8 border-t border-brand-line/60 pt-2 sm:pt-8">
             {pillars.map((pillar) => (
-              <div key={pillar.title} className="flex flex-col gap-1.5 text-center sm:text-left">
-                <h3 className="text-lg sm:text-xl font-bold tracking-tight text-brand-ink">
+              <div key={pillar.title} className="flex min-w-0 flex-col gap-0.5 text-center sm:gap-1.5 sm:text-left max-sm:rounded-lg max-sm:border max-sm:border-brand-line/70 max-sm:bg-white/80 max-sm:px-1 max-sm:py-1 max-sm:shadow-xs">
+                <h3 className="text-[10px] sm:text-xl font-bold tracking-tight text-brand-ink max-sm:leading-tight max-sm:break-normal">
                   {pillar.title}
                 </h3>
-                <p className="text-xs sm:text-sm leading-relaxed text-brand-muted">
-                  {pillar.description}
+                <p className="text-xs sm:text-sm leading-relaxed text-brand-muted max-sm:text-center max-sm:!text-[10px] max-sm:leading-[1.2] max-sm:[overflow-wrap:anywhere]">
+                  <span className="sm:hidden">{pillar.mobileDescription}</span>
+                  <span className="hidden sm:inline">{pillar.description}</span>
                 </p>
               </div>
             ))}

@@ -9,6 +9,25 @@ const TOTAL_FRAMES = 50;
 const FRAME_DIRECTORY = "/images/bannerimages";
 
 /**
+ * The villa spans roughly x = 21%–76% of each 16:9 frame. Plain "cover" framing on a
+ * portrait phone shows only ~31% of the frame width and slices the house off on both
+ * sides. On such screens ("fit mode") the hero is not pinned: the headline sits on top
+ * and the frame is drawn below it showing this fraction of its width, so the whole
+ * house is in view. The frame is then 0.6 × 16/9 = 16/15 times wider than it is tall
+ * on screen, which is the aspect-[16/15] spacer in the markup.
+ */
+const MIN_VISIBLE_WIDTH = 0.6;
+/** Screens narrower than 16:15 would cut the house with cover framing. Matches the
+ * `hero-fit` custom variant in app/globals.css. */
+const HERO_FIT_QUERY = "(max-aspect-ratio: 16/15)";
+/** Fraction of the fitted frame's height faded into the sky colour at its top edge. */
+const FITTED_FRAME_FEATHER = 0.18;
+
+function isHeroFitMode(): boolean {
+  return typeof window !== "undefined" && window.matchMedia(HERO_FIT_QUERY).matches;
+}
+
+/**
  * Builds the URL for any 0-based frame index:
  * index 0   -> /images/bannerimages/ezgif-frame-001.jpg
  * index 199 -> /images/bannerimages/ezgif-frame-200.jpg
@@ -16,6 +35,121 @@ const FRAME_DIRECTORY = "/images/bannerimages";
 function getFrameUrl(index: number): string {
   const frameNumber = String(index + 1).padStart(3, "0");
   return `${FRAME_DIRECTORY}/ezgif-frame-${frameNumber}.jpg`;
+}
+
+const FALLBACK_EDGE_COLORS: [string, string] = ["#c9d6e3", "#8a7a6a"];
+/** Average sky (top) and ground (bottom) colour of each frame, computed once per image. */
+const edgeColorCache = new WeakMap<HTMLImageElement, [string, string]>();
+
+/** Averages the colours of a thin strip at the top and at the bottom of the frame. */
+function getEdgeColors(
+  scratch: HTMLCanvasElement,
+  frame: HTMLImageElement,
+  iw: number,
+  ih: number
+): [string, string] {
+  const cached = edgeColorCache.get(frame);
+  if (cached) return cached;
+
+  const sw = 32;
+  const sh = 4;
+  if (scratch.width !== sw || scratch.height !== sh * 2) {
+    scratch.width = sw;
+    scratch.height = sh * 2;
+  }
+  const sctx = scratch.getContext("2d", { willReadFrequently: true });
+  if (!sctx) return FALLBACK_EDGE_COLORS;
+
+  const strip = Math.round(ih * 0.06);
+  sctx.imageSmoothingEnabled = true;
+  sctx.imageSmoothingQuality = "high";
+  sctx.drawImage(frame, 0, 0, iw, strip, 0, 0, sw, sh);
+  sctx.drawImage(frame, 0, ih - strip, iw, strip, 0, sh, sw, sh);
+
+  let data: Uint8ClampedArray;
+  try {
+    data = sctx.getImageData(0, 0, sw, sh * 2).data;
+  } catch {
+    return FALLBACK_EDGE_COLORS;
+  }
+
+  const average = (fromRow: number) => {
+    let r = 0;
+    let g = 0;
+    let b = 0;
+    const start = fromRow * sw * 4;
+    const end = start + sw * sh * 4;
+    for (let i = start; i < end; i += 4) {
+      r += data[i] ?? 0;
+      g += data[i + 1] ?? 0;
+      b += data[i + 2] ?? 0;
+    }
+    const n = sw * sh;
+    return `rgb(${Math.round(r / n)}, ${Math.round(g / n)}, ${Math.round(b / n)})`;
+  };
+
+  const colors: [string, string] = [average(0), average(sh)];
+  edgeColorCache.set(frame, colors);
+  return colors;
+}
+
+/**
+ * Fills the space above the fitted frame with its sky colour and the space below with
+ * its ground colour, so the feathered frame edges look like the picture continues.
+ */
+function drawEdgeColorBackdrop(
+  ctx: CanvasRenderingContext2D,
+  scratch: HTMLCanvasElement,
+  frame: HTMLImageElement,
+  iw: number,
+  ih: number,
+  cw: number,
+  ch: number,
+  splitY: number
+) {
+  const [top, bottom] = getEdgeColors(scratch, frame, iw, ih);
+  ctx.fillStyle = top;
+  ctx.fillRect(0, 0, cw, splitY);
+  ctx.fillStyle = bottom;
+  ctx.fillRect(0, splitY, cw, ch - splitY);
+}
+
+/** Draws the frame with its top edge faded so it melts into the sky-coloured backdrop. */
+function drawFeatheredFrame(
+  ctx: CanvasRenderingContext2D,
+  scratch: HTMLCanvasElement,
+  frame: HTMLImageElement,
+  dx: number,
+  dy: number,
+  dw: number,
+  dh: number
+) {
+  if (scratch.width !== dw || scratch.height !== dh) {
+    scratch.width = dw;
+    scratch.height = dh;
+  }
+  const sctx = scratch.getContext("2d");
+  if (!sctx) {
+    ctx.drawImage(frame, dx, dy, dw, dh);
+    return;
+  }
+
+  sctx.globalCompositeOperation = "source-over";
+  sctx.clearRect(0, 0, dw, dh);
+  sctx.imageSmoothingEnabled = true;
+  sctx.imageSmoothingQuality = "medium";
+  sctx.drawImage(frame, 0, 0, dw, dh);
+
+  const mask = sctx.createLinearGradient(0, 0, 0, dh);
+  mask.addColorStop(0, "rgba(0,0,0,0)");
+  mask.addColorStop(FITTED_FRAME_FEATHER, "rgba(0,0,0,1)");
+  mask.addColorStop(1, "rgba(0,0,0,1)");
+  sctx.globalCompositeOperation = "destination-in";
+  sctx.fillStyle = mask;
+  sctx.fillRect(0, 0, dw, dh);
+  sctx.globalCompositeOperation = "source-over";
+
+  ctx.drawImage(scratch, dx, dy);
 }
 
 export function ArchitecturalHero() {
@@ -35,6 +169,9 @@ export function ArchitecturalHero() {
   const currentFrameIndexRef = useRef<number>(0);
   const isMountedRef = useRef(false);
   const rafScrollIdRef = useRef<number | null>(null);
+  // Scratch canvases for the narrow-screen framing (edge-colour sampling + feathered frame)
+  const backdropCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const featherCanvasRef = useRef<HTMLCanvasElement | null>(null);
 
   // Touch swipe scrubbing support for mobile users to rotate the building horizontally
   const touchStartXRef = useRef<number>(0);
@@ -141,16 +278,38 @@ export function ArchitecturalHero() {
           const iw = frame.naturalWidth || 2560;
           const ih = frame.naturalHeight || 1440;
 
-          // Clean centered cover framing (no artificial zoom or offset)
-          const scale = Math.max(cw / iw, ch / ih);
-          const dw = iw * scale;
-          const dh = ih * scale;
-          const dx = (cw - dw) * 0.5;
-          const dy = (ch - dh) * 0.5;
-
           ctx.imageSmoothingEnabled = true;
           ctx.imageSmoothingQuality = "medium";
-          ctx.drawImage(frame, dx, dy, dw, dh);
+
+          if (!isHeroFitMode()) {
+            // Wide screens: clean centered cover framing
+            const coverScale = Math.max(cw / iw, ch / ih);
+            const dw = iw * coverScale;
+            const dh = ih * coverScale;
+            ctx.drawImage(frame, (cw - dw) * 0.5, (ch - dh) * 0.5, dw, dh);
+          } else {
+            // Portrait screens: whole villa in view, pinned to the bottom of the hero
+            // (under the headline), with the frame's sky colour behind the headline
+            backdropCanvasRef.current ??= document.createElement("canvas");
+            featherCanvasRef.current ??= document.createElement("canvas");
+            const scale = cw / (iw * MIN_VISIBLE_WIDTH);
+            const dw = Math.round(iw * scale);
+            const dh = Math.round(ih * scale);
+            const dx = Math.round((cw - dw) * 0.5);
+            const dy = ch - dh;
+
+            drawEdgeColorBackdrop(
+              ctx,
+              backdropCanvasRef.current,
+              frame,
+              iw,
+              ih,
+              cw,
+              ch,
+              dy + Math.round(dh / 2)
+            );
+            drawFeatheredFrame(ctx, featherCanvasRef.current, frame, dx, dy, dw, dh);
+          }
           lastDrawnFrameRef.current = frame;
         }
       }
@@ -301,7 +460,19 @@ export function ArchitecturalHero() {
         if (!container) return;
 
         const rect = container.getBoundingClientRect();
-        const scrollDistance = rect.height - window.innerHeight;
+        const fitMode = isHeroFitMode();
+        let scrollDistance: number;
+        if (fitMode) {
+          // Not pinned: the house finishes building as the image's top reaches the header
+          const imageHeight = (rect.width * 15) / 16;
+          const headerHeight =
+            parseFloat(
+              getComputedStyle(document.documentElement).getPropertyValue("--header-height")
+            ) || 76;
+          scrollDistance = Math.max(160, rect.height - imageHeight - headerHeight);
+        } else {
+          scrollDistance = rect.height - window.innerHeight;
+        }
 
         if (scrollDistance > 0) {
           // Calculate exact scroll progress through the runway (0.0 to 1.0)
@@ -322,8 +493,13 @@ export function ArchitecturalHero() {
             renderFrameAtIndex(targetIndex);
           }
 
-          // Editorial Text Layer: Smoothly fades out and lifts during the initial 26% of scroll
-          if (contentRef.current) {
+          // Editorial Text Layer: Smoothly fades out and lifts during the initial 26% of scroll.
+          // In fit mode the headline sits above the image and simply scrolls away.
+          if (contentRef.current && fitMode) {
+            contentRef.current.style.opacity = "1";
+            contentRef.current.style.transform = "none";
+            contentRef.current.style.pointerEvents = "auto";
+          } else if (contentRef.current) {
             const fadeThreshold = 0.26;
             const textProgress = Math.min(1, progress / fadeThreshold);
             const textOpacity = Math.max(0, 1 - textProgress * 1.15);
@@ -361,7 +537,7 @@ export function ArchitecturalHero() {
       aria-labelledby="hero-title"
       className={`relative w-full bg-brand-ink select-none ${
         reducedMotion ? "h-[92vh] sm:h-[95vh] lg:h-screen" : "h-[220vh] sm:h-[250vh]"
-      }`}
+      } hero-fit:h-auto hero-fit:bg-[#cfc7bd]`}
     >
       {/* Sticky Viewport Container: Locks to screen while user scrubs the villa construction */}
       <div
@@ -369,7 +545,7 @@ export function ArchitecturalHero() {
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
-        className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-start touch-pan-y"
+        className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-start touch-pan-y hero-fit:relative hero-fit:h-auto"
       >
         {/* Instant First-Frame Fallback (visible immediately on HTML parse before JS/canvas mount) */}
         {!firstFrameLoaded && (
@@ -378,7 +554,7 @@ export function ArchitecturalHero() {
             alt="SKI Construction Architectural Project Hero"
             fetchPriority="high"
             decoding="async"
-            className="absolute inset-0 h-full w-full object-cover object-center pointer-events-none contrast-[1.04] saturate-[1.03]"
+            className="absolute inset-0 h-full w-full object-cover object-center pointer-events-none contrast-[1.04] saturate-[1.03] hero-fit:inset-auto hero-fit:bottom-0 hero-fit:left-[-33.333%] hero-fit:h-auto hero-fit:w-[166.667%] hero-fit:max-w-none"
           />
         )}
 
@@ -414,7 +590,7 @@ export function ArchitecturalHero() {
         </div>
 
         {/* Hero Editorial Content Layer */}
-        <div className="relative z-10 flex flex-1 w-full flex-col justify-start px-5 sm:px-10 lg:pl-[12vw] lg:pr-10 pt-[calc(var(--header-height,76px)+0.75rem)] sm:pt-[calc(var(--header-height,76px)+2rem)] lg:pt-[calc(var(--header-height,76px)+2.5rem)] pb-8 sm:pb-14 lg:pb-16">
+        <div className="relative z-10 flex flex-1 w-full flex-col justify-start px-5 sm:px-10 lg:pl-[12vw] lg:pr-10 pt-[calc(var(--header-height,76px)+0.75rem)] sm:pt-[calc(var(--header-height,76px)+2rem)] lg:pt-[calc(var(--header-height,76px)+2.5rem)] pb-8 sm:pb-14 lg:pb-16 hero-fit:flex-none hero-fit:pb-4 hero-fit:sm:pb-6">
           <div
             ref={contentRef}
             className="my-auto flex w-full max-w-[880px] flex-col gap-3 sm:gap-5 lg:gap-6 text-white will-change-transform transition-[opacity,transform] duration-75"
@@ -471,7 +647,7 @@ export function ArchitecturalHero() {
               </Link>
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-2 sm:gap-3 rounded-full border border-white/50 bg-white/10 py-1 sm:py-1.5 pl-1 sm:pl-1.5 pr-4 sm:pr-6 text-xs sm:text-[0.95rem] font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/20"
+                className="group inline-flex items-center gap-2 sm:gap-3 rounded-full border border-white/50 bg-white/10 py-1 sm:py-1.5 pl-1 sm:pl-1.5 pr-4 sm:pr-6 text-xs sm:text-[0.95rem] font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:bg-white/20 hero-fit:bg-black/30 hero-fit:hover:bg-black/40"
               >
                 <span className="flex size-7 sm:size-10 items-center justify-center rounded-full bg-brand-primary text-white">
                   <PhoneCall className="size-3.5 sm:size-4" aria-hidden="true" />
@@ -482,8 +658,11 @@ export function ArchitecturalHero() {
           </div>
         </div>
 
-        {/* Bottom Interactive Progress Bar */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1.5 bg-black/40 z-30">
+        {/* Fit mode: reserves the space the full-width villa frame is drawn into, below the headline */}
+        <div aria-hidden="true" className="hidden w-full shrink-0 aspect-[16/15] hero-fit:block" />
+
+        {/* Bottom Interactive Progress Bar (in fit mode the next section overlaps this edge) */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1.5 bg-black/40 z-30 hero-fit:hidden">
           <span
             ref={progressBarRef}
             className="block h-full origin-left scale-x-0 bg-gradient-to-r from-brand-primary via-brand-accent to-emerald-400 will-change-transform transition-transform duration-75"

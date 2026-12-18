@@ -52,7 +52,7 @@ export function GalleryPhotoGrid({ photos, onSelectPhoto }: GalleryPhotoGridProp
     <div className="flex flex-col gap-4 sm:gap-5">
       {featured.length > 0 && (
         <div
-          className={`grid w-full grid-cols-1 gap-2.5 xs:gap-3 sm:grid-cols-2 sm:gap-3 md:gap-3.5 lg:gap-4 ${
+          className={`grid w-full grid-cols-2 gap-2 xs:gap-3 sm:gap-3 md:gap-3.5 lg:gap-4 ${
             featured.length === 8 || featured.length === 4
               ? "md:grid-cols-3 lg:grid-cols-4"
               : "md:grid-cols-2 lg:grid-cols-3"
@@ -70,11 +70,10 @@ export function GalleryPhotoGrid({ photos, onSelectPhoto }: GalleryPhotoGridProp
                 src={photo.src}
                 alt={photo.alt}
                 fill
-                unoptimized={photo.src.includes("&") || photo.src.includes("%26") || photo.src.includes(" ")}
                 sizes={
                   featured.length === 8 || featured.length === 4
-                    ? "(min-width: 1024px) 24vw, (min-width: 640px) 48vw, 100vw"
-                    : "(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 100vw"
+                    ? "(min-width: 1024px) 24vw, 48vw"
+                    : "(min-width: 1024px) 32vw, 48vw"
                 }
                 className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
               />
@@ -92,7 +91,7 @@ export function GalleryPhotoGrid({ photos, onSelectPhoto }: GalleryPhotoGridProp
       {blocks.map((block, blockIdx) => (
         <div
           key={`bento-block-${block[0]?.id ?? blockIdx}`}
-          className="grid grid-cols-1 gap-2.5 xs:gap-3 sm:grid-cols-2 sm:gap-3 md:gap-3.5 lg:grid-cols-[1.05fr_1fr_1.45fr_1fr_1fr] lg:grid-rows-2 md:h-[260px] lg:h-[340px] xl:h-[390px]"
+          className="grid grid-cols-2 gap-2 xs:gap-3 sm:gap-3 md:gap-3.5 lg:grid-cols-[1.05fr_1fr_1.45fr_1fr_1fr] lg:grid-rows-2 md:h-[260px] lg:h-[340px] xl:h-[390px]"
         >
           {block.map((photo, slotIdx) => {
             const slotClass = BENTO_SLOTS[slotIdx] ?? "";
@@ -109,11 +108,10 @@ export function GalleryPhotoGrid({ photos, onSelectPhoto }: GalleryPhotoGridProp
                   src={photo.src}
                   alt={photo.alt}
                   fill
-                  unoptimized={photo.src.includes("&") || photo.src.includes("%26") || photo.src.includes(" ")}
                   sizes={
                     slotIdx === 3
-                      ? "(min-width: 1024px) 28vw, (min-width: 640px) 48vw, 100vw"
-                      : "(min-width: 1024px) 18vw, (min-width: 640px) 48vw, 100vw"
+                      ? "(min-width: 1024px) 28vw, 48vw"
+                      : "(min-width: 1024px) 18vw, 48vw"
                   }
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                 />
