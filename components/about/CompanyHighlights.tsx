@@ -71,7 +71,7 @@ export function CompanyHighlights() {
           for (const node of counters) {
             const target = parseFloat(node.getAttribute("data-target") ?? "0");
             if (target > 0) {
-              node.textContent = Math.floor(target * eased).toString();
+              node.textContent = Math.max(1, Math.floor(target * eased)).toString();
             }
           }
           if (t < 1) {

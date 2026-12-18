@@ -23,7 +23,7 @@ export const projectsList: ProjectItem[] = [
     area: "3,800 sq.ft.",
     image: "/projects/Aishwarya%20Galaxy%20152%20%26%20153/20260811_183257.webp",
     description: "Multi-level contemporary luxury villa featuring framed concrete cantilevers, double-height living areas, and landscaped courtyards.",
-    highlights: ["First-floor slab completed", "Registered LBS supervision", "Highest Standards seismic detailing"],
+    highlights: ["First-floor slab completed", "Registered LBS supervision", "Seismic structural detailing"],
   },
   {
     id: "ongoing-commercial-hub",
@@ -80,7 +80,7 @@ export const projectsList: ProjectItem[] = [
     area: "2,850 sq.ft.",
     image: "/projects/AJ%20Avenue%20krishnan/20250711_101802.webp",
     description: "Sleek minimalist home designed with expansive outdoor terraces, floor-to-ceiling glass windows, and thermal insulated roofing.",
-    highlights: ["Completed in 9 months", "LBS approval fast-tracked", "Highest Standards cube tested"],
+    highlights: ["Completed in 9 months", "LBS approval fast-tracked", "Concrete cube strength tested"],
   },
   {
     id: "completed-timber-villa",

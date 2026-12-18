@@ -86,6 +86,22 @@ function LazyVideoThumb({ src }: { src: string }) {
   );
 }
 
+function formatPhotoDisplayTitle(rawName: string, index: number): string {
+  const stem = rawName.replace(/\.[^.]+$/, "").trim();
+  if (/^\d+$/.test(stem)) {
+    return `Architectural Elevation & Site Photo #${stem}`;
+  }
+  const waMatch = stem.match(/^IMG-(\d{4})(\d{2})(\d{2})-WA\d+$/i);
+  if (waMatch) {
+    return `Site Photograph (${waMatch[1]}-${waMatch[2]}-${waMatch[3]})`;
+  }
+  const dateMatch = stem.match(/^(\d{4})(\d{2})(\d{2})_\d+$/);
+  if (dateMatch) {
+    return `Site Photograph (${dateMatch[1]}-${dateMatch[2]}-${dateMatch[3]})`;
+  }
+  return stem.replace(/[-_]+/g, " ").trim() || `Project Photo #${index + 1}`;
+}
+
 function getCompactPages(current: number, total: number): (number | "ellipsis")[] {
   if (total <= 7) {
     return Array.from({ length: total }, (_, i) => i + 1);
@@ -167,12 +183,29 @@ export function GalleryExplorer({
   const [visibleVideosCount, setVisibleVideosCount] = useState(12);
   const [folderMediaFilter, setFolderMediaFilter] = useState<"all" | "photos" | "videos">("all");
 
-  // Video modal player state
+  // Video modal player / photo lightbox state
   const [activeVideoModal, setActiveVideoModal] = useState<{
     src: string;
     title: string;
     poster?: string;
+    photoIndex?: number;
   } | null>(null);
+  const lastFocusedRef = useRef<HTMLElement | null>(null);
+  const closeModalBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  const openMediaModal = (modal: { src: string; title: string; poster?: string; photoIndex?: number }) => {
+    if (typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
+      lastFocusedRef.current = document.activeElement;
+    }
+    setActiveVideoModal(modal);
+  };
+
+  const closeMediaModal = () => {
+    setActiveVideoModal(null);
+    requestAnimationFrame(() => {
+      lastFocusedRef.current?.focus();
+    });
+  };
 
   const activeFolder = useMemo(
     () => folders.find((f) => f.id === activeFolderId),
@@ -210,11 +243,12 @@ export function GalleryExplorer({
     loosePhotos.forEach((photo, idx) => {
       if (DUPLICATE_PHOTO_SRCS.has(photo.src) || seen.has(photo.src)) return;
       seen.add(photo.src);
+      const readableTitle = formatPhotoDisplayTitle(photo.name, idx);
       combined.push({
         id: `loose-photo-${idx}-${photo.name}`,
         src: photo.src,
-        alt: `SKI Construction - ${photo.name}`,
-        title: photo.name,
+        alt: `SKI Construction — ${readableTitle}`,
+        title: readableTitle,
         subtitle: "Project Gallery",
       });
     });
@@ -235,6 +269,47 @@ export function GalleryExplorer({
 
     return combined;
   }, [items, folders, loosePhotos]);
+
+  useEffect(() => {
+    if (!activeVideoModal) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeModalBtnRef.current?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        closeMediaModal();
+      } else if (e.key === "ArrowLeft" && typeof activeVideoModal.photoIndex === "number" && activeVideoModal.photoIndex > 0) {
+        const prev = mosaicPhotos[activeVideoModal.photoIndex - 1];
+        if (prev) {
+          setActiveVideoModal({
+            src: prev.src,
+            title: prev.title,
+            photoIndex: activeVideoModal.photoIndex - 1,
+          });
+        }
+      } else if (
+        e.key === "ArrowRight" &&
+        typeof activeVideoModal.photoIndex === "number" &&
+        activeVideoModal.photoIndex < mosaicPhotos.length - 1
+      ) {
+        const next = mosaicPhotos[activeVideoModal.photoIndex + 1];
+        if (next) {
+          setActiveVideoModal({
+            src: next.src,
+            title: next.title,
+            photoIndex: activeVideoModal.photoIndex + 1,
+          });
+        }
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [activeVideoModal, mosaicPhotos]);
 
   const featuredCount = useMemo(
     () => mosaicPhotos.filter((p) => p.src.startsWith("/images/gallery/")).length,
@@ -343,12 +418,14 @@ export function GalleryExplorer({
 
           <GalleryPhotoGrid
             photos={paginatedMosaicPhotos}
-            onSelectPhoto={(photo) =>
-              setActiveVideoModal({
+            onSelectPhoto={(photo) => {
+              const photoIndex = mosaicPhotos.findIndex((p) => p.id === photo.id);
+              openMediaModal({
                 src: photo.src,
                 title: photo.title,
-              })
-            }
+                photoIndex: photoIndex >= 0 ? photoIndex : undefined,
+              });
+            }}
           />
 
           {totalPages > 1 && (
@@ -1047,8 +1124,9 @@ export function GalleryExplorer({
         <div
           role="dialog"
           aria-modal="true"
+          aria-labelledby="gallery-modal-title"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 p-2 sm:p-4 backdrop-blur-xl animate-fade-in"
-          onClick={() => setActiveVideoModal(null)}
+          onClick={closeMediaModal}
         >
           <div
             className="relative flex h-[94dvh] w-[96vw] max-w-none flex-col overflow-hidden rounded-2xl sm:rounded-3xl bg-neutral-950 border border-white/10 shadow-2xl"
@@ -1057,21 +1135,25 @@ export function GalleryExplorer({
             <div className="flex items-center justify-between border-b border-white/10 px-4 sm:px-5 py-3 text-white gap-3 shrink-0">
               <button
                 type="button"
-                onClick={() => setActiveVideoModal(null)}
+                onClick={closeMediaModal}
                 aria-label="Back to Gallery"
                 className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 text-white px-3.5 py-1.5 text-xs sm:text-sm font-bold transition-all cursor-pointer shrink-0 border border-white/10 hover:border-emerald-400/50"
               >
                 <ArrowLeft className="size-4 text-emerald-400" />
                 <span>Back</span>
               </button>
-              <h3 className="text-xs sm:text-base font-bold text-white truncate max-w-2xl text-center flex-1">
+              <h3
+                id="gallery-modal-title"
+                className="text-xs sm:text-base font-bold text-white truncate max-w-2xl text-center flex-1"
+              >
                 {activeVideoModal.title}
               </h3>
               <button
+                ref={closeModalBtnRef}
                 type="button"
-                onClick={() => setActiveVideoModal(null)}
+                onClick={closeMediaModal}
                 aria-label="Close"
-                className="flex size-9 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white cursor-pointer shrink-0"
+                className="flex size-9 items-center justify-center rounded-full bg-white/10 text-white/80 transition-colors hover:bg-white/20 hover:text-white cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-emerald-400"
               >
                 <X className="size-5" />
               </button>
@@ -1092,11 +1174,50 @@ export function GalleryExplorer({
               </div>
             ) : (
               <div className="relative flex-1 min-h-0 w-full flex items-center justify-center bg-black p-2 sm:p-4">
+                {typeof activeVideoModal.photoIndex === "number" && activeVideoModal.photoIndex > 0 && (
+                  <button
+                    type="button"
+                    aria-label="Previous photo"
+                    onClick={() => {
+                      const prev = mosaicPhotos[activeVideoModal.photoIndex! - 1];
+                      if (prev) {
+                        setActiveVideoModal({
+                          src: prev.src,
+                          title: prev.title,
+                          photoIndex: activeVideoModal.photoIndex! - 1,
+                        });
+                      }
+                    }}
+                    className="absolute left-3 z-10 flex size-10 items-center justify-center rounded-full bg-black/60 text-white border border-white/20 hover:bg-brand-primary transition-colors cursor-pointer"
+                  >
+                    <ChevronLeft className="size-5" />
+                  </button>
+                )}
                 <img
                   src={activeVideoModal.src}
                   alt={activeVideoModal.title}
                   className="size-full object-contain"
                 />
+                {typeof activeVideoModal.photoIndex === "number" &&
+                  activeVideoModal.photoIndex < mosaicPhotos.length - 1 && (
+                    <button
+                      type="button"
+                      aria-label="Next photo"
+                      onClick={() => {
+                        const next = mosaicPhotos[activeVideoModal.photoIndex! + 1];
+                        if (next) {
+                          setActiveVideoModal({
+                            src: next.src,
+                            title: next.title,
+                            photoIndex: activeVideoModal.photoIndex! + 1,
+                          });
+                        }
+                      }}
+                      className="absolute right-3 z-10 flex size-10 items-center justify-center rounded-full bg-black/60 text-white border border-white/20 hover:bg-brand-primary transition-colors cursor-pointer"
+                    >
+                      <ChevronRight className="size-5" />
+                    </button>
+                  )}
               </div>
             )}
 

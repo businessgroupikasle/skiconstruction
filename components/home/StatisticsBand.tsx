@@ -47,18 +47,15 @@ const statsData: StatItem[] = [
  * Standardized across both Homepage and About page for visual and data consistency.
  */
 export function StatisticsBand({ items: _items }: { items?: readonly Stat[] }) {
+  void _items;
   const containerRef = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
 
   useEffect(() => {
     const el = containerRef.current;
-    if (!el) return;
-
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      setVisible(true);
-      return;
-    }
+    if (!el || visible) return;
 
     let rafId = 0;
     const observer = new IntersectionObserver(
@@ -77,7 +74,7 @@ export function StatisticsBand({ items: _items }: { items?: readonly Stat[] }) {
           for (const node of counters) {
             const target = parseFloat(node.getAttribute("data-target") ?? "0");
             if (target > 0) {
-              node.textContent = Math.floor(target * eased).toString();
+              node.textContent = Math.max(1, Math.floor(target * eased)).toString();
             }
           }
           if (t < 1) {
@@ -99,7 +96,7 @@ export function StatisticsBand({ items: _items }: { items?: readonly Stat[] }) {
       observer.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [visible]);
 
   return (
     <section

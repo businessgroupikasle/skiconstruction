@@ -16,12 +16,12 @@ export const services: readonly Service[] = [
     slug: "building-construction",
     name: "Construction",
     summary:
-      "Turnkey residential and commercial building construction with supervised engineering quality, Highest Standards compliance, and transparent stage-wise schedules.",
+      "Turnkey residential and commercial building construction with supervised engineering quality, structural code compliance, and transparent stage-wise schedules.",
     description:
       "End-to-end turnkey building construction for individual houses, modern duplex villas, and commercial premises across Coimbatore and Kinathukadavu. We manage site preparation, structural RCC framework, masonry, services integration, and premium interior-exterior finishes with scheduled milestone oversight.",
     benefits: [
       "Supervised directly by Er. D. Satheeshkumar, Registered LBS Engineer",
-      "Reinforced concrete casting compliant with Highest Standards",
+      "Reinforced concrete casting compliant with structural engineering standards",
       "Transparent stage-wise BOQ billing and zero hidden costs",
       "Quality certified raw materials and verified concrete testing",
     ],

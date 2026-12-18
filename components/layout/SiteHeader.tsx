@@ -69,11 +69,6 @@ function ServicesDropdown({
   const dropdownRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
 
-  // Close when route changes
-  useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
-
   // Close automatically whenever the user scrolls anywhere on the page
   useEffect(() => {
     if (!isOpen) return;
@@ -169,13 +164,8 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    // Re-evaluate scroll state on route transition
-    setScrolled(window.scrollY > 20);
-  }, [pathname]);
-
-  useEffect(() => {
     let rafId = 0;
-    const onScroll = () => {
+    const syncScroll = () => {
       if (rafId) return;
       rafId = requestAnimationFrame(() => {
         rafId = 0;
@@ -183,12 +173,13 @@ export function SiteHeader() {
         setScrolled((prev) => (prev === next ? prev : next));
       });
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
+    syncScroll();
+    window.addEventListener("scroll", syncScroll, { passive: true });
     return () => {
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", syncScroll);
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [pathname]);
 
   const isDarkHero = isHome && !scrolled;
 
@@ -201,7 +192,12 @@ export function SiteHeader() {
       }`}
     >
       <Container className="relative flex h-[var(--header-height,76px)] items-center justify-between gap-4">
-        <SkiLogo className={`shrink-0 ${isDarkHero ? "drop-shadow-[0_2px_12px_rgba(0,0,0,0.7)]" : ""}`} />
+        <SkiLogo
+          className={`shrink-0 transition-all duration-300 ${
+            isDarkHero ? "drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]" : ""
+          }`}
+          imageClassName="h-16 sm:h-[76px] lg:h-[88px] w-auto object-contain transition-transform duration-200 hover:scale-[1.02]"
+        />
 
         <nav
           aria-label="Primary"
@@ -214,7 +210,7 @@ export function SiteHeader() {
           {navigationItems.map((item) =>
             item.children ? (
               <ServicesDropdown
-                key={item.label}
+                key={`${item.label}-${pathname}`}
                 item={item}
                 active={pathname.startsWith("/services")}
                 isDarkHero={isDarkHero}

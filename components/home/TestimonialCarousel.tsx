@@ -42,7 +42,11 @@ export function TestimonialCarousel({ testimonials }: { testimonials: readonly T
         </div>
 
         {/* Quote Content */}
-        <blockquote className="text-base sm:text-lg leading-relaxed text-brand-ink font-medium">
+        <blockquote
+          key={current.id}
+          aria-live="polite"
+          className="text-base sm:text-lg leading-relaxed text-brand-ink font-medium animate-fadeIn"
+        >
           &ldquo;{current.quote}&rdquo;
         </blockquote>
 

@@ -327,7 +327,7 @@ export function MorphServiceContent({ service, detail }: MorphServiceContentProp
               <h4 className="text-base font-bold text-brand-dark mb-4 pb-3 border-b border-brand-line flex items-center justify-between">
                 <span>Our Services</span>
                 <span className="text-[10px] font-mono text-brand-primary bg-brand-soft px-2 py-0.5 rounded-md border border-brand-line">
-                  9 SERVICES
+                  {services.length} SERVICES
                 </span>
               </h4>
 

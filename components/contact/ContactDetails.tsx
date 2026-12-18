@@ -99,19 +99,18 @@ export function ContactDetails() {
         </div>
       </div>
 
-      {/* Architectural Wireframe Sketch Watermark in the background (backside of text) */}
+      {/* Architectural Wireframe Sketch Watermark in the background (kept subtle so it never obscures text) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute right-[-20px] bottom-0 sm:right-[-32px] sm:bottom-0 lg:right-[-48px] lg:bottom-0 w-[260px] xs:w-[300px] sm:w-[380px] lg:w-[480px] xl:w-[520px] h-[280px] xs:h-[320px] sm:h-[400px] lg:h-[500px] xl:h-[540px] select-none z-0"
+        className="pointer-events-none absolute right-[-16px] bottom-0 sm:right-[-24px] lg:right-[-32px] w-[200px] sm:w-[260px] lg:w-[320px] xl:w-[360px] h-[220px] sm:h-[280px] lg:h-[340px] xl:h-[380px] select-none z-0"
       >
-        <div className="relative w-full h-full opacity-25 sm:opacity-40 lg:opacity-85">
+        <div className="relative w-full h-full opacity-15 sm:opacity-20 lg:opacity-25">
           <Image
             src="/images/contact/sketch.png"
-            alt="Architectural modern building sketch"
+            alt=""
             fill
-            sizes="(min-width: 1280px) 520px, (min-width: 1024px) 480px, 90vw"
+            sizes="(min-width: 1280px) 360px, (min-width: 1024px) 320px, 260px"
             className="object-contain object-bottom-right"
-            priority
           />
         </div>
       </div>

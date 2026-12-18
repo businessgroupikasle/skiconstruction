@@ -61,7 +61,6 @@ Error: page.evaluate: Test timeout of 45000ms exceeded.
               - generic: We build your future.
             - generic [aria-hidden]:
               - generic: BUILD WITH QUALITY
-            - paragraph: 3D elevation design, DTCP/LBS approvals and turnkey construction across Coimbatore and Kinathukadavu.
             - generic:
               - link "Explore Our Services":
                 - /url: /services
@@ -120,611 +119,614 @@ Error: page.evaluate: Test timeout of 45000ms exceeded.
           - generic: "470"
         - generic: SCALE 1:100 • DRAFTING GAUGE
       - generic [ref=e40]:
-        - img "Architectural design and modern building construction by SKI Construction" [ref=e42]
-        - generic [ref=e43]:
-          - generic [ref=e44]:
-            - generic [ref=e45]: About SKI Construction
-            - heading "A Trusted Construction Partner in Coimbatore" [level=2] [ref=e46]
-            - generic [ref=e47]:
+        - img "Architectural design and modern building construction by SKI Construction" [ref=e43]
+        - generic [ref=e44]:
+          - generic [ref=e45]:
+            - generic [ref=e46]: About SKI Construction
+            - heading "A Trusted Construction Partner in Coimbatore" [level=2] [ref=e47]
+            - generic [ref=e48]:
               - text: SKI Construction is a Coimbatore-based construction and consulting company led by
-              - strong [ref=e48]: Er. D. Satheeshkumar, DCE., BE.
+              - strong [ref=e49]: Er. D. Satheeshkumar, DCE., BE.
               - text: ", Registered LBS. We combine engineering expertise, modern design and quality construction to deliver lasting spaces for residential and commercial needs across Kinathukadavu, Coimbatore, and Pollachi."
-          - list [ref=e49]:
-            - listitem [ref=e50]:
-              - generic [ref=e54]: Quality Construction
-            - listitem [ref=e55]:
-              - generic [ref=e58]: Expert Guidance
-            - listitem [ref=e59]:
-              - generic [ref=e65]: End-to-End Support
-          - link "Know More About Us" [ref=e67] [cursor=pointer]:
+          - list [ref=e50]:
+            - listitem [ref=e51]:
+              - generic [ref=e55]: Quality Construction
+            - listitem [ref=e56]:
+              - generic [ref=e59]: Expert Guidance
+            - listitem [ref=e60]:
+              - generic [ref=e66]: End-to-End Support
+          - link "Know More About Us" [ref=e68] [cursor=pointer]:
             - /url: /about
-        - article [ref=e70]:
-          - img "Er. D. Satheeshkumar, DCE., BE. - SKI Construction" [ref=e72]
-          - generic [ref=e79]:
-            - generic [ref=e80]:
+        - article [ref=e72]:
+          - img "Er. D. Satheeshkumar, DCE., BE. - SKI Construction" [ref=e74]
+          - generic [ref=e81]:
+            - generic [ref=e82]:
               - text: Er. D. Satheeshkumar
-              - generic [ref=e81]: · DCE, BE
-            - generic [ref=e82]: Registered LBS Engineer
-    - region "Complete Construction & Real Estate Solutions" [ref=e83]:
-      - img "SKI Construction Services Architectural Background" [ref=e85]
-      - generic [ref=e86]:
-        - generic [ref=e87]:
-          - generic [ref=e88]:
-            - generic [ref=e89]: OUR SERVICES
-            - heading "Complete Construction & Real Estate Solutions" [level=2] [ref=e90]: Complete Construction& Real Estate Solutions
-            - paragraph [ref=e91]: From plan approval to project completion and property solutions, we offer a complete range of construction services under one roof.
-          - link "View All Services" [ref=e93] [cursor=pointer]:
+              - generic [ref=e83]: · DCE, BE
+            - generic [ref=e84]: Registered LBS Engineer
+    - region "Complete Construction & Real Estate Solutions" [ref=e85]:
+      - img "SKI Construction Services Architectural Background" [ref=e87]
+      - generic [ref=e88]:
+        - generic [ref=e89]:
+          - generic [ref=e90]:
+            - generic [ref=e91]: OUR SERVICES
+            - heading "Complete Construction & Real Estate Solutions" [level=2] [ref=e92]: Complete Construction& Real Estate Solutions
+            - paragraph [ref=e93]: From plan approval to project completion and property solutions, we offer a complete range of construction services under one roof.
+          - link "View All Services" [ref=e95] [cursor=pointer]:
             - /url: /services
-        - list "Services list" [ref=e96]:
-          - listitem [ref=e97]:
-            - article [ref=e98]:
-              - link "01 Service Construction Turnkey residential and commercial building construction with supervised engineering quality, Highest Standards compliance, and transparent stage-wise schedules. Explore Building construction site with reinforced concrete framework in Coimbatore" [ref=e99] [cursor=pointer]:
+        - list "Services list" [ref=e98]:
+          - listitem [ref=e99]:
+            - article [ref=e101]:
+              - link "01 Service Construction Turnkey residential and commercial building construction with supervised engineering quality, structural code compliance, and transparent stage-wise schedules. Explore Building construction site with reinforced concrete framework in Coimbatore" [ref=e102] [cursor=pointer]:
                 - /url: /services/building-construction
-                - generic [ref=e100]:
-                  - generic [ref=e101]:
-                    - generic [ref=e102]:
-                      - generic [ref=e103]: "01"
-                      - generic [ref=e104]: Service
-                    - heading "Construction" [level=3] [ref=e105]
-                    - paragraph [ref=e106]: Turnkey residential and commercial building construction with supervised engineering quality, Highest Standards compliance, and transparent stage-wise schedules.
-                  - generic [ref=e107]: Explore
-                - img "Building construction site with reinforced concrete framework in Coimbatore" [ref=e112]
-          - listitem [ref=e113]:
-            - article [ref=e114]:
-              - link "02 Service Consulting Independent civil engineering guidance on architectural plans, contractor scopes, material quality audits, and structural safety. Explore Civil engineering consultant reviewing architectural blueprints on site" [ref=e115] [cursor=pointer]:
+                - generic [ref=e103]:
+                  - generic [ref=e104]:
+                    - generic [ref=e105]:
+                      - generic [ref=e106]: "01"
+                      - generic [ref=e107]: Service
+                    - heading "Construction" [level=3] [ref=e108]
+                    - paragraph [ref=e109]: Turnkey residential and commercial building construction with supervised engineering quality, structural code compliance, and transparent stage-wise schedules.
+                  - generic [ref=e110]: Explore
+                - img "Building construction site with reinforced concrete framework in Coimbatore" [ref=e115]
+          - listitem [ref=e116]:
+            - article [ref=e118]:
+              - link "02 Service Consulting Independent civil engineering guidance on architectural plans, contractor scopes, material quality audits, and structural safety. Explore Civil engineering consultant reviewing architectural blueprints on site" [ref=e119] [cursor=pointer]:
                 - /url: /services/construction-consulting
-                - generic [ref=e116]:
-                  - generic [ref=e117]:
-                    - generic [ref=e118]:
-                      - generic [ref=e119]: "02"
-                      - generic [ref=e120]: Service
-                    - heading "Consulting" [level=3] [ref=e121]
-                    - paragraph [ref=e122]: Independent civil engineering guidance on architectural plans, contractor scopes, material quality audits, and structural safety.
-                  - generic [ref=e123]: Explore
-                - img "Civil engineering consultant reviewing architectural blueprints on site" [ref=e128]
-          - listitem [ref=e129]:
-            - article [ref=e130]:
-              - link "03 Service LBS – Plan Approval Statutory building plan preparation and municipal submission led directly by a Registered LBS Engineer in full compliance with TNCDBR bylaws. Explore Registered LBS engineer preparing building plan approval drawings" [ref=e131] [cursor=pointer]:
+                - generic [ref=e120]:
+                  - generic [ref=e121]:
+                    - generic [ref=e122]:
+                      - generic [ref=e123]: "02"
+                      - generic [ref=e124]: Service
+                    - heading "Consulting" [level=3] [ref=e125]
+                    - paragraph [ref=e126]: Independent civil engineering guidance on architectural plans, contractor scopes, material quality audits, and structural safety.
+                  - generic [ref=e127]: Explore
+                - img "Civil engineering consultant reviewing architectural blueprints on site" [ref=e132]
+          - listitem [ref=e133]:
+            - article [ref=e135]:
+              - link "03 Service LBS – Plan Approval Statutory building plan preparation and municipal submission led directly by a Registered LBS Engineer in full compliance with TNCDBR bylaws. Explore Registered LBS engineer preparing building plan approval drawings" [ref=e136] [cursor=pointer]:
                 - /url: /services/lbs-plan-approval
-                - generic [ref=e132]:
-                  - generic [ref=e133]:
-                    - generic [ref=e134]:
-                      - generic [ref=e135]: "03"
-                      - generic [ref=e136]: Service
-                    - heading "LBS – Plan Approval" [level=3] [ref=e137]
-                    - paragraph [ref=e138]: Statutory building plan preparation and municipal submission led directly by a Registered LBS Engineer in full compliance with TNCDBR bylaws.
-                  - generic [ref=e139]: Explore
-                - img "Registered LBS engineer preparing building plan approval drawings" [ref=e144]
-          - listitem [ref=e145]:
-            - article [ref=e146]:
-              - link "04 Service Vastu Plan Scientifically oriented residential house plans harmonizing traditional Vastu principles with natural daylight, ventilation, and modern functional living. Explore Vastu compliant residential house floor plan layout with natural lighting" [ref=e147] [cursor=pointer]:
+                - generic [ref=e137]:
+                  - generic [ref=e138]:
+                    - generic [ref=e139]:
+                      - generic [ref=e140]: "03"
+                      - generic [ref=e141]: Service
+                    - heading "LBS – Plan Approval" [level=3] [ref=e142]
+                    - paragraph [ref=e143]: Statutory building plan preparation and municipal submission led directly by a Registered LBS Engineer in full compliance with TNCDBR bylaws.
+                  - generic [ref=e144]: Explore
+                - img "Registered LBS engineer preparing building plan approval drawings" [ref=e149]
+          - listitem [ref=e150]:
+            - article [ref=e152]:
+              - link "04 Service Vastu Plan Scientifically oriented residential house plans harmonizing traditional Vastu principles with natural daylight, ventilation, and modern functional living. Explore Vastu compliant residential house floor plan layout with natural lighting" [ref=e153] [cursor=pointer]:
                 - /url: /services/vastu-plan
-                - generic [ref=e148]:
-                  - generic [ref=e149]:
-                    - generic [ref=e150]:
-                      - generic [ref=e151]: "04"
-                      - generic [ref=e152]: Service
-                    - heading "Vastu Plan" [level=3] [ref=e153]
-                    - paragraph [ref=e154]: Scientifically oriented residential house plans harmonizing traditional Vastu principles with natural daylight, ventilation, and modern functional living.
-                  - generic [ref=e155]: Explore
-                - img "Vastu compliant residential house floor plan layout with natural lighting" [ref=e160]
-          - listitem [ref=e161]:
-            - article [ref=e162]:
-              - link "05 Service 3D Elevation High-definition photorealistic 3D exterior visualization, contemporary facade concepts, lighting simulations, and material selection before site work. Explore Photorealistic 3D elevation design for modern luxury villa in Coimbatore" [ref=e163] [cursor=pointer]:
+                - generic [ref=e154]:
+                  - generic [ref=e155]:
+                    - generic [ref=e156]:
+                      - generic [ref=e157]: "04"
+                      - generic [ref=e158]: Service
+                    - heading "Vastu Plan" [level=3] [ref=e159]
+                    - paragraph [ref=e160]: Scientifically oriented residential house plans harmonizing traditional Vastu principles with natural daylight, ventilation, and modern functional living.
+                  - generic [ref=e161]: Explore
+                - img "Vastu compliant residential house floor plan layout with natural lighting" [ref=e166]
+          - listitem [ref=e167]:
+            - article [ref=e169]:
+              - link "05 Service 3D Elevation High-definition photorealistic 3D exterior visualization, contemporary facade concepts, lighting simulations, and material selection before site work. Explore Photorealistic 3D elevation design for modern luxury villa in Coimbatore" [ref=e170] [cursor=pointer]:
                 - /url: /services/3d-elevation-design
-                - generic [ref=e164]:
-                  - generic [ref=e165]:
-                    - generic [ref=e166]:
-                      - generic [ref=e167]: "05"
-                      - generic [ref=e168]: Service
-                    - heading "3D Elevation" [level=3] [ref=e169]
-                    - paragraph [ref=e170]: High-definition photorealistic 3D exterior visualization, contemporary facade concepts, lighting simulations, and material selection before site work.
-                  - generic [ref=e171]: Explore
-                - img "Photorealistic 3D elevation design for modern luxury villa in Coimbatore" [ref=e176]
-          - listitem [ref=e177]:
-            - article [ref=e178]:
-              - link "06 Service Bank Loan Estimate Bank-compliant itemized civil engineering estimates and stage-wise Bill of Quantities (BOQ) prepared for fast housing loan approvals. Explore Civil engineer preparing bank loan estimate and stage wise BOQ documents" [ref=e179] [cursor=pointer]:
+                - generic [ref=e171]:
+                  - generic [ref=e172]:
+                    - generic [ref=e173]:
+                      - generic [ref=e174]: "05"
+                      - generic [ref=e175]: Service
+                    - heading "3D Elevation" [level=3] [ref=e176]
+                    - paragraph [ref=e177]: High-definition photorealistic 3D exterior visualization, contemporary facade concepts, lighting simulations, and material selection before site work.
+                  - generic [ref=e178]: Explore
+                - img "Photorealistic 3D elevation design for modern luxury villa in Coimbatore" [ref=e183]
+          - listitem [ref=e184]:
+            - article [ref=e186]:
+              - link "06 Service Bank Loan Estimate Bank-compliant itemized civil engineering estimates and stage-wise Bill of Quantities (BOQ) prepared for fast housing loan approvals. Explore Civil engineer preparing bank loan estimate and stage wise BOQ documents" [ref=e187] [cursor=pointer]:
                 - /url: /services/bank-loan-estimate
-                - generic [ref=e180]:
-                  - generic [ref=e181]:
-                    - generic [ref=e182]:
-                      - generic [ref=e183]: "06"
-                      - generic [ref=e184]: Service
-                    - heading "Bank Loan Estimate" [level=3] [ref=e185]
-                    - paragraph [ref=e186]: Bank-compliant itemized civil engineering estimates and stage-wise Bill of Quantities (BOQ) prepared for fast housing loan approvals.
-                  - generic [ref=e187]: Explore
-                - img "Civil engineer preparing bank loan estimate and stage wise BOQ documents" [ref=e192]
-          - listitem [ref=e193]:
-            - article [ref=e194]:
-              - link "07 Service DTCP / LPA Technical layout planning, open space reservations, documentation coordination, and procedural guidance for DTCP and LPA approvals. Explore DTCP and LPA layout approval master plan and technical survey documentation" [ref=e195] [cursor=pointer]:
+                - generic [ref=e188]:
+                  - generic [ref=e189]:
+                    - generic [ref=e190]:
+                      - generic [ref=e191]: "06"
+                      - generic [ref=e192]: Service
+                    - heading "Bank Loan Estimate" [level=3] [ref=e193]
+                    - paragraph [ref=e194]: Bank-compliant itemized civil engineering estimates and stage-wise Bill of Quantities (BOQ) prepared for fast housing loan approvals.
+                  - generic [ref=e195]: Explore
+                - img "Civil engineer preparing bank loan estimate and stage wise BOQ documents" [ref=e200]
+          - listitem [ref=e201]:
+            - article [ref=e203]:
+              - link "07 Service DTCP / LPA Technical layout planning, open space reservations, documentation coordination, and procedural guidance for DTCP and LPA approvals. Explore DTCP and LPA layout approval master plan and technical survey documentation" [ref=e204] [cursor=pointer]:
                 - /url: /services/dtcp-lpa-approval
-                - generic [ref=e196]:
-                  - generic [ref=e197]:
-                    - generic [ref=e198]:
-                      - generic [ref=e199]: "07"
-                      - generic [ref=e200]: Service
-                    - heading "DTCP / LPA" [level=3] [ref=e201]
-                    - paragraph [ref=e202]: Technical layout planning, open space reservations, documentation coordination, and procedural guidance for DTCP and LPA approvals.
-                  - generic [ref=e203]: Explore
-                - img "DTCP and LPA layout approval master plan and technical survey documentation" [ref=e208]
-          - listitem [ref=e209]:
-            - article [ref=e210]:
-              - link "08 Service Real Estate Trusted local property guidance for buying and selling residential plots, villas, and commercial lands across Kinathukadavu and Coimbatore. Explore Residential property plot and modern villa real estate in Kinathukadavu" [ref=e211] [cursor=pointer]:
+                - generic [ref=e205]:
+                  - generic [ref=e206]:
+                    - generic [ref=e207]:
+                      - generic [ref=e208]: "07"
+                      - generic [ref=e209]: Service
+                    - heading "DTCP / LPA" [level=3] [ref=e210]
+                    - paragraph [ref=e211]: Technical layout planning, open space reservations, documentation coordination, and procedural guidance for DTCP and LPA approvals.
+                  - generic [ref=e212]: Explore
+                - img "DTCP and LPA layout approval master plan and technical survey documentation" [ref=e217]
+          - listitem [ref=e218]:
+            - article [ref=e220]:
+              - link "08 Service Real Estate Trusted local property guidance for buying and selling residential plots, villas, and commercial lands across Kinathukadavu and Coimbatore. Explore Residential property plot and modern villa real estate in Kinathukadavu" [ref=e221] [cursor=pointer]:
                 - /url: /services/real-estate
-                - generic [ref=e212]:
-                  - generic [ref=e213]:
-                    - generic [ref=e214]:
-                      - generic [ref=e215]: "08"
-                      - generic [ref=e216]: Service
-                    - heading "Real Estate" [level=3] [ref=e217]
-                    - paragraph [ref=e218]: Trusted local property guidance for buying and selling residential plots, villas, and commercial lands across Kinathukadavu and Coimbatore.
-                  - generic [ref=e219]: Explore
-                - img "Residential property plot and modern villa real estate in Kinathukadavu" [ref=e224]
-    - region "YOUR JOURNEY TO A NEW HOME STARTS HERE" [ref=e225]:
-      - generic [ref=e226]:
-        - generic [ref=e227]:
-          - generic [ref=e228]: How We Work • 5-Step Process
-          - heading "YOUR JOURNEY TO A NEW HOME STARTS HERE" [level=2] [ref=e232]:
+                - generic [ref=e222]:
+                  - generic [ref=e223]:
+                    - generic [ref=e224]:
+                      - generic [ref=e225]: "08"
+                      - generic [ref=e226]: Service
+                    - heading "Real Estate" [level=3] [ref=e227]
+                    - paragraph [ref=e228]: Trusted local property guidance for buying and selling residential plots, villas, and commercial lands across Kinathukadavu and Coimbatore.
+                  - generic [ref=e229]: Explore
+                - img "Residential property plot and modern villa real estate in Kinathukadavu" [ref=e234]
+    - region "YOUR JOURNEY TO A NEW HOME STARTS HERE" [ref=e235]:
+      - generic [ref=e236]:
+        - generic [ref=e237]:
+          - generic [ref=e238]: How We Work • 5-Step Process
+          - heading "YOUR JOURNEY TO A NEW HOME STARTS HERE" [level=2] [ref=e242]:
             - text: YOUR JOURNEY TO A
-            - generic [ref=e233]: NEW HOME STARTS HERE
-          - paragraph [ref=e234]: From initial site inspection to final key handover, experience a transparent, engineer-led process with zero hidden costs.
-        - generic [ref=e235]:
-          - generic [ref=e236] [cursor=pointer]:
-            - img "Talk to us" [ref=e237]
-            - generic [ref=e239]:
-              - generic [ref=e240]: "01"
-              - generic [ref=e241]: Talk to us
-          - generic [ref=e248] [cursor=pointer]:
-            - img "Design in 3D" [ref=e249]
-            - generic [ref=e251]:
-              - generic [ref=e252]: "02"
-              - generic [ref=e253]: Design in 3D
-          - generic [ref=e260] [cursor=pointer]:
-            - img "Clear quotation" [ref=e261]
-            - generic [ref=e263]:
-              - generic [ref=e264]:
-                - generic [ref=e265]:
-                  - generic [ref=e266]: "03"
-                  - generic [ref=e267]: Phase 03 • Transparency
-                - generic [ref=e271]: Pre-construction
-              - generic [ref=e275]:
-                - heading "Clear quotation" [level=3] [ref=e276]
-                - paragraph [ref=e277]: Itemised BOQ with Zero Hidden Costs
-                - paragraph [ref=e278]: Every single material, brand specification, statutory fee, and stage-wise payment milestone is itemised clearly with zero hidden surprises or sudden price escalations.
-                - generic [ref=e279]:
-                  - generic [ref=e280]: Item-by-item material specifications
-                  - generic [ref=e285]: Stage-wise payment roadmap
-                  - generic [ref=e290]: Zero cost escalation guarantee
-          - generic [ref=e295] [cursor=pointer]:
-            - img "Build & follow live" [ref=e296]
-            - generic [ref=e298]:
-              - generic [ref=e299]: "04"
-              - generic [ref=e300]: Build & follow live
-          - generic [ref=e308] [cursor=pointer]:
-            - img "Handover" [ref=e309]
-            - generic [ref=e311]:
-              - generic [ref=e312]: "05"
-              - generic [ref=e313]: Handover
-    - region "BUILDING HOMES WITH CARE, CLARITY AND CRAFT" [ref=e320]:
-      - generic [ref=e321]:
-        - generic [ref=e323]:
-          - generic [ref=e324]:
-            - link "View 3D Wireframe & Floor Planning" [ref=e326] [cursor=pointer]:
+            - generic [ref=e243]: NEW HOME STARTS HERE
+          - paragraph [ref=e244]: From initial site inspection to final key handover, experience a transparent, engineer-led process with zero hidden costs.
+        - generic [ref=e245]:
+          - generic [ref=e246] [cursor=pointer]:
+            - img "Talk to us" [ref=e247]
+            - generic [ref=e249]:
+              - generic [ref=e250]: "01"
+              - generic [ref=e251]: Talk to us
+          - generic [ref=e258] [cursor=pointer]:
+            - img "Design in 3D" [ref=e259]
+            - generic [ref=e261]:
+              - generic [ref=e262]: "02"
+              - generic [ref=e263]: Design in 3D
+          - generic [ref=e270] [cursor=pointer]:
+            - img "Clear quotation" [ref=e271]
+            - generic [ref=e273]:
+              - generic [ref=e274]:
+                - generic [ref=e275]:
+                  - generic [ref=e276]: "03"
+                  - generic [ref=e277]: Phase 03 • Transparency
+                - generic [ref=e278]: Pre-construction
+              - generic [ref=e282]:
+                - heading "Clear quotation" [level=3] [ref=e283]
+                - paragraph [ref=e284]: Itemised BOQ with Zero Hidden Costs
+                - paragraph [ref=e285]: Every single material, brand specification, statutory fee, and stage-wise payment milestone is itemised clearly with zero hidden surprises or sudden price escalations.
+                - generic [ref=e286]:
+                  - generic [ref=e287]: Item-by-item material specifications
+                  - generic [ref=e292]: Stage-wise payment roadmap
+                  - generic [ref=e297]: Zero cost escalation guarantee
+          - generic [ref=e302] [cursor=pointer]:
+            - img "Build & follow live" [ref=e303]
+            - generic [ref=e305]:
+              - generic [ref=e306]: "04"
+              - generic [ref=e307]: Build & follow live
+          - generic [ref=e315] [cursor=pointer]:
+            - img "Handover" [ref=e316]
+            - generic [ref=e318]:
+              - generic [ref=e319]: "05"
+              - generic [ref=e320]: Handover
+    - region "BUILDING HOMES WITH CARE, CLARITY AND CRAFT" [ref=e327]:
+      - generic [ref=e328]:
+        - generic [ref=e330]:
+          - generic [ref=e331]:
+            - link "View 3D Wireframe & Floor Planning" [ref=e333] [cursor=pointer]:
               - /url: /gallery
-              - img "3D Wireframe & Floor Planning" [ref=e327]
-              - generic [ref=e328]:
-                - generic [ref=e329]: Design Phase
-                - paragraph [ref=e330]: 3D Wireframe & Floor Planning
-            - link "View Warm Contemporary Villa" [ref=e332] [cursor=pointer]:
+              - img "3D Wireframe & Floor Planning" [ref=e334]
+              - generic [ref=e335]:
+                - generic [ref=e336]: Design Phase
+                - paragraph [ref=e337]: 3D Wireframe & Floor Planning
+            - link "View Warm Contemporary Villa" [ref=e339] [cursor=pointer]:
               - /url: /gallery
-              - img "Warm Contemporary Villa" [ref=e333]
-              - generic [ref=e334]:
-                - generic [ref=e335]: Residential
-                - paragraph [ref=e336]: Warm Contemporary Villa
-            - link "View Luxury Modern Residence" [ref=e338] [cursor=pointer]:
+              - img "Warm Contemporary Villa" [ref=e340]
+              - generic [ref=e341]:
+                - generic [ref=e342]: Residential
+                - paragraph [ref=e343]: Warm Contemporary Villa
+            - link "View Luxury Modern Residence" [ref=e345] [cursor=pointer]:
               - /url: /gallery
-              - img "Luxury Modern Residence" [ref=e339]
-              - generic [ref=e340]:
-                - generic [ref=e341]: Turnkey Villa
-                - paragraph [ref=e342]: Luxury Modern Residence
-            - link "View Timber & Glass Villa" [ref=e344] [cursor=pointer]:
+              - img "Luxury Modern Residence" [ref=e346]
+              - generic [ref=e347]:
+                - generic [ref=e348]: Turnkey Villa
+                - paragraph [ref=e349]: Luxury Modern Residence
+            - link "View Timber & Glass Villa" [ref=e351] [cursor=pointer]:
               - /url: /gallery
-              - img "Timber & Glass Villa" [ref=e345]
-              - generic [ref=e346]:
-                - generic [ref=e347]: Residential
-                - paragraph [ref=e348]: Timber & Glass Villa
-            - link "View Flagship Luxury Estate" [ref=e350] [cursor=pointer]:
+              - img "Timber & Glass Villa" [ref=e352]
+              - generic [ref=e353]:
+                - generic [ref=e354]: Residential
+                - paragraph [ref=e355]: Timber & Glass Villa
+            - link "View Flagship Luxury Estate" [ref=e357] [cursor=pointer]:
               - /url: /gallery
-              - img "Flagship Luxury Estate" [ref=e351]
-              - generic [ref=e352]:
-                - generic [ref=e353]: Turnkey Architecture
-                - paragraph [ref=e354]: Flagship Luxury Estate
-            - link "View Modern Minimalist Home" [ref=e356] [cursor=pointer]:
+              - img "Flagship Luxury Estate" [ref=e358]
+              - generic [ref=e359]:
+                - generic [ref=e360]: Turnkey Architecture
+                - paragraph [ref=e361]: Flagship Luxury Estate
+            - link "View Modern Minimalist Home" [ref=e363] [cursor=pointer]:
               - /url: /gallery
-              - img "Modern Minimalist Home" [ref=e357]
-              - generic [ref=e358]:
-                - generic [ref=e359]: Residential
-                - paragraph [ref=e360]: Modern Minimalist Home
-            - link "View Coastal Terrace Residence" [ref=e362] [cursor=pointer]:
+              - img "Modern Minimalist Home" [ref=e364]
+              - generic [ref=e365]:
+                - generic [ref=e366]: Residential
+                - paragraph [ref=e367]: Modern Minimalist Home
+            - link "View Coastal Terrace Residence" [ref=e369] [cursor=pointer]:
               - /url: /gallery
-              - img "Coastal Terrace Residence" [ref=e363]
-              - generic [ref=e364]:
-                - generic [ref=e365]: Villa Design
-                - paragraph [ref=e366]: Coastal Terrace Residence
-            - link "View Hillside Stone Villa" [ref=e368] [cursor=pointer]:
+              - img "Coastal Terrace Residence" [ref=e370]
+              - generic [ref=e371]:
+                - generic [ref=e372]: Villa Design
+                - paragraph [ref=e373]: Coastal Terrace Residence
+            - link "View Hillside Stone Villa" [ref=e375] [cursor=pointer]:
               - /url: /gallery
-              - img "Hillside Stone Villa" [ref=e369]
-              - generic [ref=e370]:
-                - generic [ref=e371]: Turnkey Villa
-                - paragraph [ref=e372]: Hillside Stone Villa
-            - link "View 3D Elevation & Lighting" [ref=e374] [cursor=pointer]:
+              - img "Hillside Stone Villa" [ref=e376]
+              - generic [ref=e377]:
+                - generic [ref=e378]: Turnkey Villa
+                - paragraph [ref=e379]: Hillside Stone Villa
+            - link "View 3D Elevation & Lighting" [ref=e381] [cursor=pointer]:
               - /url: /gallery
-              - img "3D Elevation & Lighting" [ref=e375]
-              - generic [ref=e376]:
-                - generic [ref=e377]: Elevation Design
-                - paragraph [ref=e378]: 3D Elevation & Lighting
-          - generic [ref=e379]:
-            - generic [ref=e380]: About SKI Construction
-            - heading "BUILDING HOMES WITH CARE, CLARITY AND CRAFT" [level=2] [ref=e384]:
+              - img "3D Elevation & Lighting" [ref=e382]
+              - generic [ref=e383]:
+                - generic [ref=e384]: Elevation Design
+                - paragraph [ref=e385]: 3D Elevation & Lighting
+          - generic [ref=e386]:
+            - generic [ref=e387]: About SKI Construction
+            - heading "BUILDING HOMES WITH CARE, CLARITY AND CRAFT" [level=2] [ref=e388]:
               - text: BUILDING HOMES WITH
-              - generic [ref=e385]: CARE, CLARITY AND CRAFT
-            - paragraph [ref=e386]: SKI Construction is a design-and-build team from Kinathukadavu, Coimbatore. We listen first, design in 3D, quote every item clearly and build with updates you can see.
-            - link "What we do" [ref=e387] [cursor=pointer]:
+              - generic [ref=e389]: CARE, CLARITY AND CRAFT
+            - paragraph [ref=e390]: SKI Construction is a design-and-build team from Kinathukadavu, Coimbatore. We listen first, design in 3D, quote every item clearly and build with updates you can see.
+            - link "What we do" [ref=e391] [cursor=pointer]:
               - /url: /services
-        - generic [ref=e393]:
-          - generic [ref=e394]:
-            - heading "One team" [level=3] [ref=e395]
-            - paragraph [ref=e396]: Plan, 3D, structure and interiors under one roof
-          - generic [ref=e397]:
-            - heading "Coimbatore-ready" [level=3] [ref=e398]
-            - paragraph [ref=e399]: Designed for our rain, sun and local plot sizes
-          - generic [ref=e400]:
-            - heading "Open pricing" [level=3] [ref=e401]
-            - paragraph [ref=e402]: Itemised quotes and stage-wise payments
-          - generic [ref=e403]:
-            - heading "Always informed" [level=3] [ref=e404]
-            - paragraph [ref=e405]: Photos and progress directly from Er. Satheeshkumar
-    - region "Company statistics" [ref=e406]:
-      - generic [ref=e408]:
-        - generic [ref=e413]:
-          - generic [ref=e414]: "16"
-          - generic [ref=e416]: Years of Experience
-        - generic [ref=e423]:
-          - generic [ref=e424]:
-            - generic [ref=e425]: "100"
-            - generic [ref=e426]: +
-          - generic [ref=e427]: Projects Completed
-        - generic [ref=e435]:
-          - generic [ref=e436]:
-            - generic [ref=e437]: "500"
-            - generic [ref=e438]: +
-          - generic [ref=e439]: Happy Clients
-        - generic [ref=e445]:
-          - generic [ref=e446]: Coimbatore
-          - generic [ref=e448]: Our Base
-    - region "Architectural Project Gallery (Photos & Videos)" [ref=e449]:
-      - generic [ref=e450]:
-        - paragraph [ref=e451]: Project Gallery & Walkthroughs
-        - heading "Curious What Else We've Built?" [level=2] [ref=e452]
-        - paragraph [ref=e453]: Explore our interactive showcase of on-site construction videos, 3D elevation walkthroughs, and completed luxury villa photographs.
-        - generic [ref=e454]:
-          - button "All Perspectives (12)" [ref=e455] [cursor=pointer]
-          - button "Project Videos (6)" [ref=e456] [cursor=pointer]
-          - button "Photo Gallery (6)" [ref=e459] [cursor=pointer]
-        - link "See Full Gallery & Videos" [ref=e463] [cursor=pointer]:
+        - generic [ref=e397]:
+          - generic [ref=e398]:
+            - heading "One team" [level=3] [ref=e399]
+            - paragraph [ref=e400]: Plan, 3D, structure and interiors under one roof
+          - generic [ref=e401]:
+            - heading "Coimbatore-ready" [level=3] [ref=e402]
+            - paragraph [ref=e403]: Designed for our rain, sun and local plot sizes
+          - generic [ref=e404]:
+            - heading "Open pricing" [level=3] [ref=e405]
+            - paragraph [ref=e406]: Itemised quotes and stage-wise payments
+          - generic [ref=e407]:
+            - heading "Always informed" [level=3] [ref=e408]
+            - paragraph [ref=e409]: Photos and progress directly from Er. Satheeshkumar
+    - region "Company statistics" [ref=e410]:
+      - generic [ref=e412]:
+        - generic [ref=e417]:
+          - generic [ref=e418]: "16"
+          - generic [ref=e420]: Years of Experience
+        - generic [ref=e427]:
+          - generic [ref=e428]:
+            - generic [ref=e429]: "100"
+            - generic [ref=e430]: +
+          - generic [ref=e431]: Projects Completed
+        - generic [ref=e439]:
+          - generic [ref=e440]:
+            - generic [ref=e441]: "500"
+            - generic [ref=e442]: +
+          - generic [ref=e443]: Happy Clients
+        - generic [ref=e449]:
+          - generic [ref=e450]: Coimbatore
+          - generic [ref=e452]: Our Base
+    - region "Architectural Project Gallery (Photos & Videos)" [ref=e453]:
+      - generic [ref=e454]:
+        - paragraph [ref=e455]: Project Gallery & Walkthroughs
+        - heading "Curious What Else We've Built?" [level=2] [ref=e456]
+        - paragraph [ref=e457]: Explore our interactive showcase of on-site construction videos, 3D elevation walkthroughs, and completed luxury villa photographs.
+        - generic [ref=e458]:
+          - button "All Perspectives (12)" [ref=e459] [cursor=pointer]
+          - button "Project Videos (6)" [ref=e460] [cursor=pointer]
+          - button "Photo Gallery (6)" [ref=e463] [cursor=pointer]
+        - link "See Full Gallery & Videos" [ref=e467] [cursor=pointer]:
           - /url: /gallery
-      - region "Architectural projects carousel" [ref=e468]:
-        - button "Previous gallery item" [ref=e469] [cursor=pointer]
-        - button "Next gallery item" [ref=e472] [cursor=pointer]
-        - generic [ref=e475]:
+      - region "Architectural projects carousel" [ref=e472]:
+        - button "Previous gallery item" [ref=e473] [cursor=pointer]
+        - button "Next gallery item" [ref=e476] [cursor=pointer]
+        - generic:
           - generic:
-            - generic [ref=e476] [cursor=pointer]:
-              - img "Aishwarya Galaxy 152 & 153 - Site Structural Progress" [ref=e477]
+            - generic [ref=e479] [cursor=pointer]:
+              - img "Aishwarya Galaxy 152 & 153 - Site Structural Progress" [ref=e480]
               - generic:
                 - generic: Residential Villa
-                - button "Expand video in popup" [ref=e479]
-              - button "Play video in layout" [ref=e485]
+                - button "Expand video in popup" [ref=e482]
+              - button "Play video in layout" [ref=e488]
               - generic:
                 - generic: CLICK TO PLAY
                 - heading "Aishwarya Galaxy 152 & 153 - Site Structural Progress" [level=3]
-            - generic [ref=e488] [cursor=pointer]:
-              - img "AJ Avenue Krishnan Site - Column & Beam Reinforcement" [ref=e489]
+            - generic [ref=e491] [cursor=pointer]:
+              - img "AJ Avenue Krishnan Site - Column & Beam Reinforcement" [ref=e492]
               - generic:
                 - generic: Residential Villa
-                - generic [ref=e490]: Photo
+                - generic [ref=e493]: Photo
               - generic:
                 - generic: VIEW PHOTO
                 - heading "AJ Avenue Krishnan Site - Column & Beam Reinforcement" [level=3]
-            - generic [ref=e496] [cursor=pointer]:
-              - img "Ganesh & Tharani SK Garden - Slab Casting & Shuttering" [ref=e497]
+            - generic [ref=e499] [cursor=pointer]:
+              - img "Ganesh & Tharani SK Garden - Slab Casting & Shuttering" [ref=e500]
               - generic:
                 - generic: Residential Villa
-                - button "Expand video in popup" [ref=e499]
-              - button "Play video in layout" [ref=e505]
+                - button "Expand video in popup" [ref=e502]
+              - button "Play video in layout" [ref=e508]
               - generic:
                 - generic: CLICK TO PLAY
                 - heading "Ganesh & Tharani SK Garden - Slab Casting & Shuttering" [level=3]
-            - generic [ref=e508] [cursor=pointer]:
-              - img "Sivaperumal Aishwarya Galaxy - Exterior Masonry & Plastering" [ref=e509]
+            - generic [ref=e511] [cursor=pointer]:
+              - img "Sivaperumal Aishwarya Galaxy - Exterior Masonry & Plastering" [ref=e512]
               - generic:
                 - generic: Turnkey Home
-                - generic [ref=e510]: Photo
+                - generic [ref=e513]: Photo
               - generic:
                 - generic: VIEW PHOTO
                 - heading "Sivaperumal Aishwarya Galaxy - Exterior Masonry & Plastering" [level=3]
-            - generic [ref=e516] [cursor=pointer]:
-              - img "Ramaraj Thamarai Site - Plinth Beam & Foundation Concrete" [ref=e517]
+            - generic [ref=e519] [cursor=pointer]:
+              - img "Ramaraj Thamarai Site - Plinth Beam & Foundation Concrete" [ref=e520]
               - generic:
                 - generic: Site Construction
-                - button "Expand video in popup" [ref=e519]
-              - button "Play video in layout" [ref=e525]
+                - button "Expand video in popup" [ref=e522]
+              - button "Play video in layout" [ref=e528]
               - generic:
                 - generic: CLICK TO PLAY
                 - heading "Ramaraj Thamarai Site - Plinth Beam & Foundation Concrete" [level=3]
-            - generic [ref=e528] [cursor=pointer]:
-              - img "RS Road Site Kinathukadavu - Modern Residential Structure" [ref=e529]
+            - generic [ref=e531] [cursor=pointer]:
+              - img "RS Road Site Kinathukadavu - Modern Residential Structure" [ref=e532]
               - generic:
                 - generic: Kinathukadavu Site
-                - generic [ref=e530]: Photo
+                - generic [ref=e533]: Photo
               - generic:
                 - generic: VIEW PHOTO
                 - heading "RS Road Site Kinathukadavu - Modern Residential Structure" [level=3]
-            - generic [ref=e536] [cursor=pointer]:
-              - img "Senthor Garden 49 - First Floor Slab Concrete Pour" [ref=e537]
+            - generic [ref=e539] [cursor=pointer]:
+              - img "Senthor Garden 49 - First Floor Slab Concrete Pour" [ref=e540]
               - generic:
                 - generic: Ongoing Project
-                - button "Expand video in popup" [ref=e539]
-              - button "Play video in layout" [ref=e545]
+                - button "Expand video in popup" [ref=e542]
+              - button "Play video in layout" [ref=e548]
               - generic:
                 - generic: CLICK TO PLAY
                 - heading "Senthor Garden 49 - First Floor Slab Concrete Pour" [level=3]
-            - generic [ref=e548] [cursor=pointer]:
-              - img "Sadhasivam Site Muthugoundanur - Structural Handover" [ref=e549]
+            - generic [ref=e551] [cursor=pointer]:
+              - img "Sadhasivam Site Muthugoundanur - Structural Handover" [ref=e552]
               - generic:
                 - generic: Turnkey Project
-                - generic [ref=e550]: Photo
+                - generic [ref=e553]: Photo
               - generic:
                 - generic: VIEW PHOTO
                 - heading "Sadhasivam Site Muthugoundanur - Structural Handover" [level=3]
-            - generic [ref=e556] [cursor=pointer]:
-              - img "Kangayam Site - Heavy Structural RCC Work & Inspection" [ref=e557]
+            - generic [ref=e559] [cursor=pointer]:
+              - img "Kangayam Site - Heavy Structural RCC Work & Inspection" [ref=e560]
               - generic:
                 - generic: Structural Construction
-                - button "Expand video in popup" [ref=e559]
-              - button "Play video in layout" [ref=e565]
+                - button "Expand video in popup" [ref=e562]
+              - button "Play video in layout" [ref=e568]
               - generic:
                 - generic: CLICK TO PLAY
                 - heading "Kangayam Site - Heavy Structural RCC Work & Inspection" [level=3]
-            - generic [ref=e568] [cursor=pointer]:
-              - img "Site No 27 Senthor KKD - Footing & Basement Work" [ref=e569]
+            - generic [ref=e571] [cursor=pointer]:
+              - img "Site No 27 Senthor KKD - Footing & Basement Work" [ref=e572]
               - generic:
                 - generic: Individual Villa
-                - generic [ref=e570]: Photo
+                - generic [ref=e573]: Photo
               - generic:
                 - generic: VIEW PHOTO
                 - heading "Site No 27 Senthor KKD - Footing & Basement Work" [level=3]
-            - generic [ref=e576] [cursor=pointer]:
-              - img "Sivaperumal Aishwarya Galaxy - On-Site Walkthrough & Finishing" [ref=e577]
+            - generic [ref=e579] [cursor=pointer]:
+              - img "Sivaperumal Aishwarya Galaxy - On-Site Walkthrough & Finishing" [ref=e580]
               - generic:
                 - generic: Turnkey Villa
-                - button "Expand video in popup" [ref=e579]
-              - button "Play video in layout" [ref=e585]
+                - button "Expand video in popup" [ref=e582]
+              - button "Play video in layout" [ref=e588]
               - generic:
                 - generic: CLICK TO PLAY
                 - heading "Sivaperumal Aishwarya Galaxy - On-Site Walkthrough & Finishing" [level=3]
-            - generic [ref=e588] [cursor=pointer]:
-              - img "Site Celebration & Engineering Team - Kinathukadavu" [ref=e589]
+            - generic [ref=e591] [cursor=pointer]:
+              - img "Ponmalai Temple Work - Stone & Structural Craftsmanship" [ref=e592]
               - generic:
-                - generic: Team & Events
-                - generic [ref=e590]: Photo
+                - generic: Temple & Heritage
+                - generic [ref=e593]: Photo
               - generic:
                 - generic: VIEW PHOTO
-                - heading "Site Celebration & Engineering Team - Kinathukadavu" [level=3]
-      - generic [ref=e597]:
-        - generic [ref=e598]:
-          - generic [ref=e602]: "#01"
-          - heading "Strategy & Planning" [level=3] [ref=e608]
-        - generic [ref=e609]:
-          - generic [ref=e613]: "#02"
-          - heading "Design & Development" [level=3] [ref=e623]
-        - generic [ref=e624]:
-          - generic [ref=e628]: "#03"
-          - heading "Launch & Growth" [level=3] [ref=e636]
-        - generic [ref=e637]:
-          - generic [ref=e638]: "#04"
-          - heading "Ongoing Support" [level=3] [ref=e644]
-    - region "The SKI Construction Advantage" [ref=e645]:
-      - generic [ref=e646]:
-        - generic [ref=e647]:
-          - paragraph [ref=e648]: Why choose us
-          - heading "The SKI Construction Advantage" [level=2] [ref=e649]
-          - paragraph [ref=e650]: Engineering expertise, municipal compliance, and transparent financial estimates for every homeowner.
-        - list [ref=e651]:
-          - listitem [ref=e652]:
-            - article [ref=e653]:
-              - generic [ref=e661]:
-                - heading "Engineering Expertise" [level=3] [ref=e662]
-                - paragraph [ref=e663]: Led by a registered LBS engineer with DCE and BE qualifications.
-          - listitem [ref=e665]:
+                - heading "Ponmalai Temple Work - Stone & Structural Craftsmanship" [level=3]
+      - generic [ref=e600]:
+        - generic [ref=e601]:
+          - generic [ref=e605]: "01"
+          - heading "Consultation" [level=3] [ref=e610]
+        - generic [ref=e611]:
+          - generic [ref=e615]: "02"
+          - heading "Design & 3D" [level=3] [ref=e625]
+        - generic [ref=e626]:
+          - generic [ref=e630]: "03"
+          - heading "Approvals & Quotation" [level=3] [ref=e637]
+        - generic [ref=e638]:
+          - generic [ref=e642]: "04"
+          - heading "Construction" [level=3] [ref=e648]
+        - generic [ref=e649]:
+          - generic [ref=e650]: "05"
+          - heading "Handover" [level=3] [ref=e656]
+    - region "The SKI Construction Advantage" [ref=e657]:
+      - generic [ref=e658]:
+        - generic [ref=e659]:
+          - paragraph [ref=e660]: Why choose us
+          - heading "The SKI Construction Advantage" [level=2] [ref=e661]
+          - paragraph [ref=e662]: Engineering expertise, municipal compliance, and transparent financial estimates for every homeowner.
+        - list [ref=e663]:
+          - listitem [ref=e664]:
             - article [ref=e666]:
-              - generic [ref=e671]:
-                - heading "Quality Assurance" [level=3] [ref=e672]
-                - paragraph [ref=e673]: Plans, materials and workmanship checked at each stage of the build.
-          - listitem [ref=e675]:
-            - article [ref=e676]:
-              - generic [ref=e681]:
-                - heading "Transparent Process" [level=3] [ref=e682]
-                - paragraph [ref=e683]: Clear estimates, milestones and documentation shared with you.
-          - listitem [ref=e685]:
-            - article [ref=e686]:
-              - generic [ref=e691]:
-                - heading "Timely Delivery" [level=3] [ref=e692]
-                - paragraph [ref=e693]: Schedules agreed up front and tracked against actual progress.
-    - region "Client testimonials" [ref=e695]:
-      - generic [ref=e697]:
-        - generic [ref=e698]:
-          - generic [ref=e699]: 5.0 Rating from Coimbatore Homeowners
-          - generic [ref=e712]:
-            - generic [ref=e713]: Client Testimonials
-            - heading "Real Stories from Happy Homeowners" [level=2] [ref=e718]
-          - paragraph [ref=e719]: Hear what clients in Kinathukadavu, Coimbatore and Pollachi say about our architectural planning, DTCP / LPA approvals, and turnkey building construction.
-          - list [ref=e720]:
-            - listitem [ref=e721]:
-              - generic [ref=e725]: 100% On-Time Handover with Quality Checklist
-            - listitem [ref=e726]:
-              - generic [ref=e730]: Direct Site Supervision by Registered LBS Engineer
-            - listitem [ref=e731]:
-              - generic [ref=e735]: Zero Hidden Costs — Stage-wise Payment Schedule
-          - link "Start Your Construction Plan" [ref=e737] [cursor=pointer]:
+              - generic [ref=e674]:
+                - heading "Engineering Expertise" [level=3] [ref=e675]
+                - paragraph [ref=e676]: Led by a registered LBS engineer with DCE and BE qualifications.
+          - listitem [ref=e678]:
+            - article [ref=e680]:
+              - generic [ref=e685]:
+                - heading "Quality Assurance" [level=3] [ref=e686]
+                - paragraph [ref=e687]: Plans, materials and workmanship checked at each stage of the build.
+          - listitem [ref=e689]:
+            - article [ref=e691]:
+              - generic [ref=e696]:
+                - heading "Transparent Process" [level=3] [ref=e697]
+                - paragraph [ref=e698]: Clear estimates, milestones and documentation shared with you.
+          - listitem [ref=e700]:
+            - article [ref=e702]:
+              - generic [ref=e707]:
+                - heading "Timely Delivery" [level=3] [ref=e708]
+                - paragraph [ref=e709]: Schedules agreed up front and tracked against actual progress.
+    - region "Client testimonials" [ref=e711]:
+      - generic [ref=e713]:
+        - generic [ref=e714]:
+          - generic [ref=e715]: 5.0 Rating from Coimbatore Homeowners
+          - generic [ref=e728]:
+            - generic [ref=e729]: Client Testimonials
+            - heading "Real Stories from Happy Homeowners" [level=2] [ref=e734]
+          - paragraph [ref=e735]: Hear what clients in Kinathukadavu, Coimbatore and Pollachi say about our architectural planning, DTCP / LPA approvals, and turnkey building construction.
+          - list [ref=e736]:
+            - listitem [ref=e737]:
+              - generic [ref=e741]: 100% On-Time Handover with Quality Checklist
+            - listitem [ref=e742]:
+              - generic [ref=e746]: Direct Site Supervision by Registered LBS Engineer
+            - listitem [ref=e747]:
+              - generic [ref=e751]: Zero Hidden Costs — Stage-wise Payment Schedule
+          - link "Start Your Construction Plan" [ref=e753] [cursor=pointer]:
             - /url: /contact
-        - generic [ref=e742]:
-          - figure "Client Testimonials" [ref=e743]:
-            - generic [ref=e744]: 5.0 / 5.0
-            - blockquote [ref=e760]: “Er. Satheeshkumar guided us right from DTCP approval and 3D elevation to the final key handover. There were zero hidden costs and the structural quality of materials was exceptional.”
-            - generic [ref=e761]:
-              - generic [ref=e762]:
-                - generic [aria-hidden] [ref=e763]: RK
-                - generic [ref=e764]:
-                  - generic [ref=e765]: R. Karthik & Revathi
-                  - generic [ref=e766]: Kinathukadavu, Coimbatore
-              - generic [ref=e767]:
-                - button "Previous testimonial" [ref=e768] [cursor=pointer]
-                - button "Next testimonial" [ref=e771] [cursor=pointer]
-          - group "Choose testimonial" [ref=e774]:
-            - button "Show review 1" [ref=e775] [cursor=pointer]
-            - button "Show review 2" [ref=e777] [cursor=pointer]
-            - button "Show review 3" [ref=e779] [cursor=pointer]
-            - button "Show review 4" [ref=e781] [cursor=pointer]
-    - region "Got Questions About Building or Approvals?" [ref=e783]:
-      - generic [ref=e785]:
-        - generic [ref=e786]:
-          - generic [ref=e787]: Frequently Asked Questions
-          - heading "Got Questions About Building or Approvals?" [level=2] [ref=e792]
-          - paragraph [ref=e793]: Find clear, honest answers about our construction process, Registered LBS plan approvals, Vastu plans, and engineering consulting services in Kinathukadavu and Coimbatore.
-        - generic [ref=e794]:
-          - generic [ref=e795]:
-            - button "What services does SKI Construction provide in Kinathukadavu and Coimbatore?" [expanded] [ref=e796]
-            - paragraph [ref=e801]: "SKI Construction provides 8 verified core services under one roof: turnkey residential and commercial Building Construction, independent Civil Engineering Consulting, statutory Registered LBS Plan Approval, scientific Vastu House Planning, photorealistic 3D Elevation Design, bank-compliant Bank Loan Estimates, DTCP / LPA layout and building approval assistance, and local Real Estate property guidance across Kinathukadavu, Coimbatore, and Pollachi."
-          - button "Who leads and supervises construction projects at SKI Construction?" [ref=e803]
-          - button "How does the LBS building plan approval process work in Coimbatore?" [ref=e809]
-          - button "Are your bank loan estimates accepted by nationalized and private banks?" [ref=e815]
-          - button "What is the benefit of getting a 3D elevation design before construction?" [ref=e821]
-          - button "Does SKI Construction assist with DTCP and LPA layout approvals?" [ref=e827]
-    - region "Ready to Build Your Dream Project?" [ref=e832]:
-      - generic [ref=e833]:
-        - generic [ref=e834]:
-          - heading "Ready to Build Your Dream Project?" [level=2] [ref=e835]
-          - paragraph [ref=e836]: Get expert consultation, plan approval and a tailor-made construction solution.
-        - generic [ref=e837]:
-          - link "Call +91 8526 224354" [ref=e838] [cursor=pointer]:
+        - generic [ref=e758]:
+          - figure "Client Testimonials" [ref=e759]:
+            - generic [ref=e760]: 5.0 / 5.0
+            - blockquote [ref=e776]: “Er. Satheeshkumar guided us right from DTCP approval and 3D elevation to the final key handover. There were zero hidden costs and the structural quality of materials was exceptional.”
+            - generic [ref=e777]:
+              - generic [ref=e778]:
+                - generic [aria-hidden] [ref=e779]: RK
+                - generic [ref=e780]:
+                  - generic [ref=e781]: R. Karthik & Revathi
+                  - generic [ref=e782]: Kinathukadavu, Coimbatore
+              - generic [ref=e783]:
+                - button "Previous testimonial" [ref=e784] [cursor=pointer]
+                - button "Next testimonial" [ref=e787] [cursor=pointer]
+          - group "Choose testimonial" [ref=e790]:
+            - button "Show review 1" [ref=e791] [cursor=pointer]
+            - button "Show review 2" [ref=e793] [cursor=pointer]
+            - button "Show review 3" [ref=e795] [cursor=pointer]
+            - button "Show review 4" [ref=e797] [cursor=pointer]
+    - region "Got Questions About Building or Approvals?" [ref=e799]:
+      - generic [ref=e801]:
+        - generic [ref=e802]:
+          - generic [ref=e803]: Frequently Asked Questions
+          - heading "Got Questions About Building or Approvals?" [level=2] [ref=e808]
+          - paragraph [ref=e809]: Find clear, honest answers about our construction process, Registered LBS plan approvals, Vastu plans, and engineering consulting services in Kinathukadavu and Coimbatore.
+        - generic [ref=e810]:
+          - generic [ref=e811]:
+            - button "What services does SKI Construction provide in Kinathukadavu and Coimbatore?" [expanded] [ref=e812]
+            - paragraph [ref=e817]: "SKI Construction provides 8 verified core services under one roof: turnkey residential and commercial Building Construction, independent Civil Engineering Consulting, statutory Registered LBS Plan Approval, scientific Vastu House Planning, photorealistic 3D Elevation Design, bank-compliant Bank Loan Estimates, DTCP / LPA layout and building approval assistance, and local Real Estate property guidance across Kinathukadavu, Coimbatore, and Pollachi."
+          - button "Who leads and supervises construction projects at SKI Construction?" [ref=e819]
+          - button "How does the LBS building plan approval process work in Coimbatore?" [ref=e825]
+          - button "Are your bank loan estimates accepted by nationalized and private banks?" [ref=e831]
+          - button "What is the benefit of getting a 3D elevation design before construction?" [ref=e837]
+          - button "Does SKI Construction assist with DTCP and LPA layout approvals?" [ref=e843]
+    - region "Ready to Build Your Dream Project?" [ref=e848]:
+      - generic [ref=e850]:
+        - generic [ref=e851]:
+          - heading "Ready to Build Your Dream Project?" [level=2] [ref=e852]
+          - paragraph [ref=e853]: Get expert consultation, plan approval and a tailor-made construction solution.
+        - generic [ref=e854]:
+          - link "Call +91 8526 224354" [ref=e855] [cursor=pointer]:
             - /url: tel:+918526224354
             - text: +91 8526 224354
-          - link "Get a Free Quote" [ref=e841] [cursor=pointer]:
+          - link "Get a Free Quote" [ref=e858] [cursor=pointer]:
             - /url: /contact
-  - contentinfo [ref=e844]:
-    - generic [ref=e846]:
-      - generic [ref=e847]:
-        - link "SKI Construction, go to home page" [ref=e850] [cursor=pointer]:
+  - contentinfo [ref=e861]:
+    - generic [ref=e864]:
+      - generic [ref=e865]:
+        - link "SKI Construction, go to home page" [ref=e868] [cursor=pointer]:
           - /url: /
-          - img "SKI Construction - Build With Quality" [ref=e852]
-        - paragraph [ref=e853]: Delivering turnkey residential & commercial construction, realistic 3D elevation designs, and statutory LBS/DTCP plan approvals across Coimbatore, Kinathukadavu, and surrounding areas.
-        - generic [ref=e854]:
-          - link "WhatsApp SKI Construction" [ref=e855] [cursor=pointer]:
+          - img "SKI Construction - Build With Quality" [ref=e870]
+        - paragraph [ref=e871]: Delivering turnkey residential & commercial construction, realistic 3D elevation designs, and statutory LBS/DTCP plan approvals across Coimbatore, Kinathukadavu, and surrounding areas.
+        - generic [ref=e872]:
+          - link "WhatsApp SKI Construction" [ref=e873] [cursor=pointer]:
             - /url: https://wa.me/918526224354?text=Hello%20Er.%20D.%20Satheeshkumar%2C%20I%20would%20like%20to%20consult%20about%20construction%20and%20elevation%20services%20for%20my%20site%20in%20Coimbatore.
-          - link "Call +91 8526 224354" [ref=e858] [cursor=pointer]:
-            - /url: tel:+918526224354
-          - link "Email skiconstruction.cbe@gmail.com" [ref=e861] [cursor=pointer]:
+          - link "Email skiconstruction.cbe@gmail.com" [ref=e876] [cursor=pointer]:
             - /url: mailto:skiconstruction.cbe@gmail.com
-          - link "Find us on Google Maps" [ref=e865] [cursor=pointer]:
-            - /url: https://www.google.com/maps/dir/?api=1&destination=SKI%20Construction%2C%20Near%20MLA%20Office%2C%20Krishnasamypuram%2C%20Kinathukadavu%2C%20Coimbatore%20642109
-          - link "Instagram" [ref=e869] [cursor=pointer]:
+          - link "Instagram" [ref=e880] [cursor=pointer]:
             - /url: https://www.instagram.com/skiconstruction
-          - link "Facebook" [ref=e873] [cursor=pointer]:
+          - link "Facebook" [ref=e884] [cursor=pointer]:
             - /url: https://www.facebook.com/SkiconstructionCbe
-      - generic [ref=e876]:
-        - heading "Our Services" [level=4] [ref=e879]
-        - list [ref=e880]:
-          - listitem [ref=e881]:
-            - link "Construction" [ref=e882] [cursor=pointer]:
+      - generic [ref=e887]:
+        - heading "Our Services" [level=4] [ref=e890]
+        - list [ref=e891]:
+          - listitem [ref=e892]:
+            - link "Construction" [ref=e893] [cursor=pointer]:
               - /url: /services/building-construction
-          - listitem [ref=e886]:
-            - link "Consulting" [ref=e887] [cursor=pointer]:
+          - listitem [ref=e895]:
+            - link "Consulting" [ref=e896] [cursor=pointer]:
               - /url: /services/construction-consulting
-          - listitem [ref=e891]:
-            - link "LBS – Plan Approval" [ref=e892] [cursor=pointer]:
+          - listitem [ref=e898]:
+            - link "LBS – Plan Approval" [ref=e899] [cursor=pointer]:
               - /url: /services/lbs-plan-approval
-          - listitem [ref=e896]:
-            - link "Vastu Plan" [ref=e897] [cursor=pointer]:
-              - /url: /services/vastu-plan
           - listitem [ref=e901]:
-            - link "3D Elevation" [ref=e902] [cursor=pointer]:
+            - link "Vastu Plan" [ref=e902] [cursor=pointer]:
+              - /url: /services/vastu-plan
+          - listitem [ref=e904]:
+            - link "3D Elevation" [ref=e905] [cursor=pointer]:
               - /url: /services/3d-elevation-design
-          - listitem [ref=e906]:
-            - link "Bank Loan Estimate" [ref=e907] [cursor=pointer]:
+          - listitem [ref=e907]:
+            - link "Bank Loan Estimate" [ref=e908] [cursor=pointer]:
               - /url: /services/bank-loan-estimate
-          - listitem [ref=e911]:
-            - link "DTCP / LPA" [ref=e912] [cursor=pointer]:
+          - listitem [ref=e910]:
+            - link "DTCP / LPA" [ref=e911] [cursor=pointer]:
               - /url: /services/dtcp-lpa-approval
-          - listitem [ref=e916]:
-            - link "Real Estate" [ref=e917] [cursor=pointer]:
+          - listitem [ref=e913]:
+            - link "Real Estate" [ref=e914] [cursor=pointer]:
               - /url: /services/real-estate
-      - generic [ref=e921]:
-        - heading "Navigation" [level=4] [ref=e924]
-        - list [ref=e925]:
-          - listitem [ref=e926]:
-            - link "Home" [ref=e927] [cursor=pointer]:
+      - generic [ref=e916]:
+        - heading "Navigation" [level=4] [ref=e919]
+        - list [ref=e920]:
+          - listitem [ref=e921]:
+            - link "Home" [ref=e922] [cursor=pointer]:
               - /url: /
-          - listitem [ref=e931]:
-            - link "About" [ref=e932] [cursor=pointer]:
+          - listitem [ref=e924]:
+            - link "About" [ref=e925] [cursor=pointer]:
               - /url: /about
-          - listitem [ref=e936]:
-            - link "Services" [ref=e937] [cursor=pointer]:
+          - listitem [ref=e927]:
+            - link "Services" [ref=e928] [cursor=pointer]:
               - /url: /services
-          - listitem [ref=e941]:
-            - link "Projects" [ref=e942] [cursor=pointer]:
+          - listitem [ref=e930]:
+            - link "Projects" [ref=e931] [cursor=pointer]:
               - /url: /projects
-          - listitem [ref=e946]:
-            - link "Gallery" [ref=e947] [cursor=pointer]:
+          - listitem [ref=e933]:
+            - link "Gallery" [ref=e934] [cursor=pointer]:
               - /url: /gallery
-          - listitem [ref=e951]:
-            - link "Contact" [ref=e952] [cursor=pointer]:
+          - listitem [ref=e936]:
+            - link "Contact" [ref=e937] [cursor=pointer]:
               - /url: /contact
-      - generic [ref=e956]:
-        - heading "Visit & Contact" [level=4] [ref=e959]
-        - generic [ref=e960]:
-          - generic [ref=e966]:
-            - generic [ref=e967]: SKI Construction Office
+      - generic [ref=e939]:
+        - heading "Visit & Contact" [level=4] [ref=e942]
+        - generic [ref=e943]:
+          - generic [ref=e949]:
+            - generic [ref=e950]: SKI Construction Office
             - text: Near MLA Office, Krishnasamypuram,Kinathukadavu, Coimbatore – 642109, Tamil Nadu, India
-          - link "Open in Google Maps" [ref=e968] [cursor=pointer]:
+          - link "Open in Google Maps" [ref=e951] [cursor=pointer]:
             - /url: https://www.google.com/maps/dir/?api=1&destination=SKI%20Construction%2C%20Near%20MLA%20Office%2C%20Krishnasamypuram%2C%20Kinathukadavu%2C%20Coimbatore%20642109
-        - generic [ref=e974]:
-          - link "+91 8526 224354" [ref=e975] [cursor=pointer]:
-            - /url: tel:+918526224354
-          - 'link "Office: +91 9384 224354" [ref=e980] [cursor=pointer]':
-            - /url: tel:+919384224354
-          - link "skiconstruction.cbe@gmail.com" [ref=e985] [cursor=pointer]:
-            - /url: mailto:skiconstruction.cbe@gmail.com
-        - generic [ref=e991]: "GSTIN: 33ECHPS1610H1ZT"
-    - generic [ref=e998]:
-      - generic [ref=e999]:
-        - paragraph [ref=e1000]: © 2026 SKI Construction. All rights reserved.
-        - generic [ref=e1001]: "|"
-        - paragraph [ref=e1002]:
+        - generic [ref=e957]:
+          - generic [ref=e962]:
+            - link "+91 8526 224354" [ref=e963] [cursor=pointer]:
+              - /url: tel:+918526224354
+            - 'link "Office: +91 9384 224354" [ref=e964] [cursor=pointer]':
+              - /url: tel:+919384224354
+          - generic [ref=e970]:
+            - link "skiconstruction.cbe@gmail.com" [ref=e971] [cursor=pointer]:
+              - /url: mailto:skiconstruction.cbe@gmail.com
+            - 'link "Office: skiconstruction.cbe.office@gmail.com" [ref=e972] [cursor=pointer]':
+              - /url: mailto:skiconstruction.cbe.office@gmail.com
+        - generic [ref=e973]: "GSTIN: 33ECHPS1610H1ZT"
+    - generic [ref=e980]:
+      - generic [ref=e981]:
+        - paragraph [ref=e982]: © 2026 SKI Construction. All rights reserved.
+        - generic [ref=e983]: "|"
+        - paragraph [ref=e984]:
           - text: Crafted and Maintained by
-          - link "Ikaslé Technologies" [ref=e1003] [cursor=pointer]:
+          - link "Ikaslé Technologies" [ref=e985] [cursor=pointer]:
             - /url: https://www.ikasletechnologies.com/
-      - generic [ref=e1004]:
-        - link "Privacy Policy" [ref=e1005] [cursor=pointer]:
+      - generic [ref=e986]:
+        - link "Privacy Policy" [ref=e987] [cursor=pointer]:
           - /url: /privacy-policy
-        - generic [aria-hidden] [ref=e1006]: ·
-        - link "Terms & Conditions" [ref=e1007] [cursor=pointer]:
+        - generic [aria-hidden] [ref=e988]: ·
+        - link "Terms & Conditions" [ref=e989] [cursor=pointer]:
           - /url: /terms-and-conditions
-        - generic [aria-hidden] [ref=e1008]: ·
-        - link "Sitemap" [ref=e1009] [cursor=pointer]:
+        - generic [aria-hidden] [ref=e990]: ·
+        - link "Sitemap" [ref=e991] [cursor=pointer]:
           - /url: /sitemap
-      - button "Scroll back to top" [ref=e1010] [cursor=pointer]:
-        - generic [ref=e1011]: Back to top
-  - alert [ref=e1014]
+      - button "Scroll back to top" [ref=e992] [cursor=pointer]:
+        - generic [ref=e993]: Back to top
+  - alert [ref=e996]
 ```
 
 # Test source

@@ -8,10 +8,19 @@ import { siteUrl } from "@/lib/site";
 import { telHref, mailtoHref } from "@/lib/links";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | SKI Construction Coimbatore",
+  title: "Privacy Policy",
   description:
     "Privacy Policy for SKI Construction. Understand how we collect, handle, and safeguard your personal data, architectural blueprints, and project information.",
   alternates: { canonical: `${siteUrl}/privacy-policy` },
+  openGraph: {
+    title: "Privacy Policy | SKI Construction",
+    description:
+      "Privacy Policy for SKI Construction. Understand how we collect, handle, and safeguard your personal data and project information.",
+    url: `${siteUrl}/privacy-policy`,
+    siteName: brand.name,
+    locale: brand.locale,
+    type: "website",
+  },
   robots: { index: true, follow: true },
 };
 

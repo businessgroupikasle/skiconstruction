@@ -24,7 +24,7 @@ const AboutCta = dynamic(() =>
 );
 
 export const metadata: Metadata = {
-  title: "About SKI Construction | Engineering & Builders in Coimbatore",
+  title: "About Us — Engineering & Builders in Coimbatore",
   description:
     "Learn about SKI Construction, a premier civil engineering and building company based in Kinathukadavu, Coimbatore. Led by Registered LBS Engineer Er. D. Satheeshkumar, we specialize in turnkey construction, 3D elevation design, and statutory plan approvals.",
   keywords: [

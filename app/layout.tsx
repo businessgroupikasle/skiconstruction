@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { RouteScrollRestoration } from "@/components/layout/RouteScrollRestoration";
 import { OrganizationJsonLd } from "@/components/seo/OrganizationJsonLd";
 import { brand, brandColors } from "@/lib/brand";
-import { siteUrl } from "@/lib/site";
+import { siteUrl, isPreviewOrStaging } from "@/lib/site";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -46,8 +46,22 @@ export const metadata: Metadata = {
     title: "SKI Construction | Build With Quality",
     description: brand.description,
     url: siteUrl,
+    images: [
+      {
+        url: `${siteUrl}/images/background/breadcrumb-banner.jpg`,
+        width: 1920,
+        height: 600,
+        alt: "SKI Construction - Build With Quality in Coimbatore and Kinathukadavu",
+      },
+    ],
   },
-  robots: { index: true, follow: true },
+  twitter: {
+    card: "summary_large_image",
+    title: "SKI Construction | Build With Quality",
+    description: brand.description,
+    images: [`${siteUrl}/images/background/breadcrumb-banner.jpg`],
+  },
+  robots: isPreviewOrStaging ? { index: false, follow: false } : { index: true, follow: true },
 };
 
 export const viewport: Viewport = {

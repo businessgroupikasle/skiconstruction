@@ -22,14 +22,32 @@ import { FlowingServicesShowcase } from "@/components/services/FlowingServicesSh
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { services } from "@/data/services";
 import type { ServiceSlug } from "@/data/types";
-import { contact, founder } from "@/lib/brand";
+import { brand, contact, founder } from "@/lib/brand";
+import { siteUrl } from "@/lib/site";
 import { buildWhatsAppUrl, telHref } from "@/lib/links";
 
 export const metadata: Metadata = {
-  title: "Services | Complete Construction & Engineering Solutions",
+  title: "Services — Complete Construction & Engineering Solutions",
   description:
-    "Explore SKI Construction's nine comprehensive civil engineering and construction services in Coimbatore: building construction, 3D elevation design, consulting, bank loan estimates, LBS & DTCP plan approvals, Vastu plans, and real estate services.",
-  alternates: { canonical: "/services" },
+    "Explore SKI Construction's eight comprehensive civil engineering and construction services in Coimbatore: building construction, 3D elevation design, consulting, bank loan estimates, LBS & DTCP plan approvals, Vastu plans, and real estate services.",
+  alternates: { canonical: `${siteUrl}/services` },
+  openGraph: {
+    title: "Services — Complete Construction & Engineering Solutions | SKI Construction",
+    description:
+      "Explore SKI Construction's eight civil engineering and construction services in Coimbatore and Kinathukadavu.",
+    url: `${siteUrl}/services`,
+    siteName: brand.name,
+    locale: brand.locale,
+    type: "website",
+    images: [`${siteUrl}/images/background/service-breadcrumb.png`],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Services — Complete Construction & Engineering Solutions | SKI Construction",
+    description:
+      "Explore SKI Construction's eight civil engineering and construction services in Coimbatore and Kinathukadavu.",
+    images: [`${siteUrl}/images/background/service-breadcrumb.png`],
+  },
 };
 
 const serviceIcons: Record<ServiceSlug, LucideIcon> = {

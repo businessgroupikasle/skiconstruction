@@ -19,10 +19,19 @@ import { brand, contact } from "@/lib/brand";
 import { siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Sitemap | SKI Construction Coimbatore",
+  title: "Sitemap",
   description:
     "Complete directory of pages, civil engineering services, 3D architectural gallery, and project portfolios on the SKI Construction website.",
   alternates: { canonical: `${siteUrl}/sitemap` },
+  openGraph: {
+    title: "Sitemap | SKI Construction",
+    description:
+      "Complete directory of pages, civil engineering services, 3D architectural gallery, and project portfolios on the SKI Construction website.",
+    url: `${siteUrl}/sitemap`,
+    siteName: brand.name,
+    locale: brand.locale,
+    type: "website",
+  },
   robots: { index: true, follow: true },
 };
 

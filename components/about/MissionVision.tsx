@@ -15,13 +15,13 @@ interface TabContent {
 const tabContents: Record<TabType, TabContent> = {
   mission: {
     description:
-      "SKI Construction delivers tailored architectural design, statutory plan approvals, structural consulting, and turnkey construction execution across Coimbatore. As a Trusted Brand built on reliability and consistent service, we operate with strict Highest Standards engineering oversight, Reasonable Cost through transparent milestone BOQ schedules, No Quality Compromise, and Specialized Finishing under direct on-site supervision by Registered LBS Engineer Er. D. Satheeshkumar.",
+      "SKI Construction delivers tailored architectural design, statutory plan approvals, structural consulting, and turnkey construction execution across Coimbatore. As a Trusted Brand built on reliability and consistent service, we operate with strict structural engineering oversight, Reasonable Cost through transparent milestone BOQ schedules, No Quality Compromise, and Specialized Finishing under direct on-site supervision by Registered LBS Engineer Er. D. Satheeshkumar.",
     points: [
       "Trusted Brand & Reliability",
       "Reasonable Cost & Clear BOQ",
       "No Quality Compromise",
       "Specialized Finishing",
-      "Highest Standards",
+      "Structural Engineering Standards",
       "Direct LBS Site Supervision",
     ],
   },
@@ -255,13 +255,13 @@ export function MissionVision() {
             </div>
           </div>
 
-          {/* 5. [ READ MORE | ↗ ] Button in Brand Green Theme */}
+          {/* Contact CTA Button in Brand Green Theme */}
           <div>
             <Link
               href="/contact"
               className="group inline-flex items-center rounded-full bg-brand-primary hover:bg-brand-dark transition-all duration-300 text-white font-bold text-xs sm:text-sm tracking-wider uppercase pl-6 pr-1.5 py-1.5 shadow-button"
             >
-              <span>READ MORE</span>
+              <span>CONTACT OUR TEAM</span>
               <span className="ml-5 size-8 rounded-full bg-white text-brand-primary flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shadow-xs">
                 <ArrowUpRight className="size-4 text-brand-primary" strokeWidth={2.5} />
               </span>

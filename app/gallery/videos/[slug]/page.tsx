@@ -6,6 +6,8 @@ import { ContactBanner } from "@/components/home/ContactBanner";
 import { Container } from "@/components/ui/Container";
 import { PageHero } from "@/components/ui/PageHero";
 import { galleryVideos } from "@/data/gallery";
+import { brand } from "@/lib/brand";
+import { siteUrl } from "@/lib/site";
 
 /** Only the videos listed in data/gallery.ts exist. Any other slug returns 404. */
 export const dynamicParams = false;
@@ -31,7 +33,16 @@ export async function generateMetadata({ params }: VideoPageProps): Promise<Meta
   return {
     title: video.title,
     description: `${video.category} project video from SKI Construction in Kinathukadavu, Coimbatore.`,
-    alternates: { canonical: `/gallery/videos/${video.id}` },
+    alternates: { canonical: `${siteUrl}/gallery/videos/${video.id}` },
+    openGraph: {
+      title: `${video.title} | SKI Construction`,
+      description: `${video.category} project video from SKI Construction in Kinathukadavu, Coimbatore.`,
+      url: `${siteUrl}/gallery/videos/${video.id}`,
+      siteName: brand.name,
+      locale: brand.locale,
+      type: "video.other",
+      images: [`${siteUrl}${video.poster}`],
+    },
   };
 }
 

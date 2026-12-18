@@ -31,15 +31,16 @@ const serviceIcons: Record<ServiceSlug, LucideIcon> = {
   "property-buying-selling": Handshake,
 };
 
-function ServiceCard({ service }: { service?: Service }) {
+function ServiceCard({ service, isDuplicate = false }: { service?: Service; isDuplicate?: boolean }) {
   if (!service || !service.slug) return null;
   const Icon = serviceIcons[service.slug] ?? Building2;
 
   return (
-    <div className="group flex flex-col pb-6">
+    <div className="group flex flex-col pb-6" aria-hidden={isDuplicate || undefined}>
       <Link
         href={`/services/${service.slug}`}
-        className="flex flex-col focus:outline-none"
+        tabIndex={isDuplicate ? -1 : undefined}
+        className="flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary rounded-2xl sm:rounded-3xl"
       >
         {/* Upper Rounded Image */}
         <div className="relative h-[160px] xs:h-[180px] sm:h-[220px] md:h-[240px] lg:h-[270px] w-full overflow-hidden rounded-2xl sm:rounded-3xl bg-brand-soft border border-brand-line/70 shadow-sm">
@@ -47,6 +48,7 @@ function ServiceCard({ service }: { service?: Service }) {
             src={service.image.src}
             alt={service.image.alt}
             fill
+            loading="eager"
             sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
             className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
           />
@@ -106,16 +108,19 @@ export function FlowingServicesShowcase() {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Top Status Pill: Explains the live motion & dynamic pause state */}
-      <div className="flex justify-center mb-6">
-        <span
-          className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full border text-xs font-mono font-semibold shadow-xs transition-colors duration-200 ${
+      {/* Accessible Pause/Resume Control */}
+      <div className="hidden sm:flex justify-center mb-6">
+        <button
+          type="button"
+          onClick={() => setIsPaused((prev) => !prev)}
+          aria-pressed={isPaused}
+          className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-xs font-mono font-semibold shadow-xs transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary ${
             isPaused
-              ? "bg-amber-500/10 border-amber-500/30 text-amber-800"
-              : "bg-brand-soft border-brand-line text-brand-primary"
+              ? "bg-amber-500/10 border-amber-500/30 text-amber-800 hover:bg-amber-500/20"
+              : "bg-brand-soft border-brand-line text-brand-primary hover:bg-brand-primary/10"
           }`}
         >
-          <span className="relative flex size-2">
+          <span className="relative flex size-2" aria-hidden="true">
             {isPaused ? (
               <span className="relative inline-flex rounded-full size-2 bg-amber-500" />
             ) : (
@@ -127,14 +132,21 @@ export function FlowingServicesShowcase() {
           </span>
           <span>
             {isPaused
-              ? "Flow Paused · Click any card to explore"
-              : "Live Flow Showcase · Hover any card to pause"}
+              ? "Flow Paused · Resume animation"
+              : "Live Flow Showcase · Pause animation"}
           </span>
-        </span>
+        </button>
       </div>
 
-      {/* Main Flowing Viewport Window */}
-      <div className="relative h-[400px] xs:h-[480px] sm:h-[600px] md:h-[720px] lg:h-[860px] overflow-hidden rounded-3xl">
+      {/* Mobile: Static accessible list of all 8 services (no clipped marquee on touch devices) */}
+      <div className="grid grid-cols-1 gap-4 sm:hidden">
+        {services.map((service) => (
+          <ServiceCard key={`mobile-${service.slug}`} service={service} />
+        ))}
+      </div>
+
+      {/* Tablet & Desktop: Main Flowing Viewport Window */}
+      <div className="hidden sm:block relative h-[600px] md:h-[720px] lg:h-[860px] overflow-hidden rounded-3xl">
         {/* Top Gradient Fade Overlay for seamless infinite transition */}
         <div
           aria-hidden="true"
@@ -158,7 +170,11 @@ export function FlowingServicesShowcase() {
               style={{ animationPlayState: isPaused ? "paused" : "running" }}
             >
               {col1Doubled.map((service, idx) => (
-                <ServiceCard key={`col1-${service.slug}-${idx}`} service={service} />
+                <ServiceCard
+                  key={`col1-${service.slug}-${idx}`}
+                  service={service}
+                  isDuplicate={idx >= col1.length}
+                />
               ))}
             </div>
           </div>
@@ -172,7 +188,11 @@ export function FlowingServicesShowcase() {
               style={{ animationPlayState: isPaused ? "paused" : "running" }}
             >
               {col2Doubled.map((service, idx) => (
-                <ServiceCard key={`col2-${service.slug}-${idx}`} service={service} />
+                <ServiceCard
+                  key={`col2-${service.slug}-${idx}`}
+                  service={service}
+                  isDuplicate={idx >= col2.length}
+                />
               ))}
             </div>
           </div>
@@ -186,7 +206,11 @@ export function FlowingServicesShowcase() {
               style={{ animationPlayState: isPaused ? "paused" : "running" }}
             >
               {col3Doubled.map((service, idx) => (
-                <ServiceCard key={`col3-${service.slug}-${idx}`} service={service} />
+                <ServiceCard
+                  key={`col3-${service.slug}-${idx}`}
+                  service={service}
+                  isDuplicate={idx >= col3.length}
+                />
               ))}
             </div>
           </div>

@@ -45,7 +45,7 @@ export function BrickFaqSection({ customFaqs }: BrickFaqSectionProps) {
     },
   ];
 
-  const items = customFaqs && customFaqs.length > 0 ? [...customFaqs, ...defaultFaqs.slice(0, 2)] : defaultFaqs;
+  const items = customFaqs && customFaqs.length > 0 ? customFaqs : defaultFaqs;
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggle = (idx: number) => {
@@ -69,7 +69,7 @@ export function BrickFaqSection({ customFaqs }: BrickFaqSectionProps) {
             id="faq-heading"
             className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-dark tracking-tight"
           >
-            Frequently ask questions
+            Frequently Asked Questions
           </h2>
 
           <p className="mt-3 max-w-md text-sm sm:text-base text-brand-muted leading-relaxed">

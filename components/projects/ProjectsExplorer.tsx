@@ -45,7 +45,7 @@ export function ProjectsExplorer() {
             className={`group inline-flex items-center gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer ${
               activeTab === "ongoing"
                 ? "bg-gradient-to-r from-[#153D16] via-[#245e1a] to-brand-primary text-white shadow-sm shadow-brand-primary/30"
-                : "text-brand-muted hover:text-brand-dark hover:bg-brand-soft/70"
+                : "text-brand-dark hover:bg-brand-soft/70"
             }`}
           >
             <span className="relative flex size-2">
@@ -80,7 +80,7 @@ export function ProjectsExplorer() {
             className={`group inline-flex items-center gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-300 cursor-pointer ${
               activeTab === "completed"
                 ? "bg-gradient-to-r from-[#153D16] via-[#245e1a] to-brand-primary text-white shadow-sm shadow-brand-primary/30"
-                : "text-brand-muted hover:text-brand-dark hover:bg-brand-soft/70"
+                : "text-brand-dark hover:bg-brand-soft/70"
             }`}
           >
             <CheckCircle2
@@ -135,7 +135,7 @@ export function ProjectsExplorer() {
                 <div
                   className={`absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-mono font-bold backdrop-blur-xs shadow-xs ${
                     isOngoing
-                      ? "bg-amber-500 text-white"
+                      ? "bg-amber-700 text-white"
                       : "bg-brand-primary text-white"
                   }`}
                 >

@@ -95,7 +95,7 @@ export function BrickMainWithSidebar({ service, detail }: BrickMainWithSidebarPr
               <h3 className="text-lg font-bold text-brand-dark pb-4 border-b border-brand-line/80 flex items-center justify-between">
                 <span>Services List</span>
                 <span className="text-xs font-mono text-brand-primary bg-brand-soft px-2.5 py-1 rounded-md border border-brand-line">
-                  09 SERVICES
+                  {String(services.length).padStart(2, "0")} SERVICES
                 </span>
               </h3>
 

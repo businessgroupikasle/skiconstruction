@@ -36,7 +36,7 @@ export function ServiceRelatedSection({ currentSlug }: { currentSlug: ServiceSlu
             href="/services"
             className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-primary hover:text-brand-dark transition-colors uppercase tracking-wider"
           >
-            <span>View All 9 Services</span>
+            <span>View All {services.length} Services</span>
             <ArrowRight className="size-3.5" />
           </Link>
         </div>
