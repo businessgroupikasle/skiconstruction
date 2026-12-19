@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Instrument_Serif, Montserrat } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -67,6 +68,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: "history.scrollRestoration='manual'" }} />
       </head>
       <body className="flex min-h-dvh flex-col">
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-T6P56GWL"
+          strategy="afterInteractive"
+        />
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
         <RouteScrollRestoration />
         <SmoothScroll />
         <a href="#main-content" className="skip-link">
