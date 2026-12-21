@@ -8,7 +8,7 @@ import { siteUrl } from "@/lib/site";
 import { telHref, mailtoHref } from "@/lib/links";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | SKI Construction Coimbatore",
+  title: "Privacy Policy — Client & Site Data Protection in Coimbatore",
   description:
     "Privacy Policy for SKI Construction. Understand how we collect, handle, and safeguard your personal data, architectural blueprints, and project information.",
   alternates: { canonical: `${siteUrl}/privacy-policy` },
@@ -142,7 +142,7 @@ export default function PrivacyPolicyPage() {
                 </a>
                 <span className="inline-flex items-center gap-2 text-brand-muted">
                   <MapPin className="size-4" />
-                  <span>Kinathukadavu & Coimbatore, Tamil Nadu</span>
+                  <span>Kinathukadavu, Coimbatore, Tamil Nadu</span>
                 </span>
               </div>
             </section>

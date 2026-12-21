@@ -8,7 +8,7 @@ import { siteUrl } from "@/lib/site";
 import { telHref, mailtoHref } from "@/lib/links";
 
 export const metadata: Metadata = {
-  title: "Terms and Conditions | SKI Construction Coimbatore",
+  title: "Terms and Conditions — Construction & Engineering Services",
   description:
     "Terms and Conditions governing civil engineering, turnkey construction, 3D elevation design, and statutory plan approval services by SKI Construction.",
   alternates: { canonical: `${siteUrl}/terms-and-conditions` },

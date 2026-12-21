@@ -30,7 +30,8 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     return { title: "Service not found", robots: { index: false, follow: true } };
   }
 
-  const pageTitle = `${service.name} in Coimbatore | SKI Construction`;
+  const pageTitle = `${service.name} in Coimbatore, Tamil Nadu`;
+  const fullTitle = `${pageTitle} | SKI Construction`;
   const pageDescription = `${service.description} Led by Registered LBS Engineer Er. D. Satheeshkumar, SKI Construction delivers transparent, durable solutions across Coimbatore and Kinathukadavu.`;
   const canonicalUrl = `${siteUrl}/services/${service.slug}`;
 
@@ -41,6 +42,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
       `${service.name.toLowerCase()} Coimbatore`,
       `${service.name.toLowerCase()} Kinathukadavu`,
       "construction company Coimbatore",
+      "civil engineers Tamil Nadu",
       "registered LBS engineer Coimbatore",
       "Er D Satheeshkumar civil engineer",
       "DTCP LPA building approvals",
@@ -50,7 +52,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
       canonical: canonicalUrl,
     },
     openGraph: {
-      title: pageTitle,
+      title: fullTitle,
       description: pageDescription,
       url: canonicalUrl,
       siteName: brand.name,
@@ -67,7 +69,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
     },
     twitter: {
       card: "summary_large_image",
-      title: pageTitle,
+      title: fullTitle,
       description: pageDescription,
       images: [`${siteUrl}${service.image.src}`],
     },

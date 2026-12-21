@@ -6,12 +6,37 @@ import { LocationMap } from "@/components/contact/LocationMap";
 import { Container } from "@/components/ui/Container";
 import { MotionReveal } from "@/components/ui/MotionReveal";
 import { enquiryTopics, type EnquiryTopic } from "@/lib/validation/contact-schema";
+import { brand } from "@/lib/brand";
+import { siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
+  title: "Contact Us — Builders & LBS Engineer in Kinathukadavu, Coimbatore",
   description:
-    "Contact SKI Construction at Kinathukadavu, Coimbatore. Call +91 8526 224354, WhatsApp, email or send an enquiry form for building construction, 3D elevation design and property services.",
-  alternates: { canonical: "/contact" },
+    "Contact SKI Construction in Kinathukadavu, Coimbatore, Tamil Nadu. Call +91 8526 224354, WhatsApp, email, or submit an enquiry for house construction, 3D elevation design, and LBS/DTCP plan approvals.",
+  keywords: [
+    "contact SKI Construction",
+    "builders in Kinathukadavu Coimbatore",
+    "LBS engineer contact Coimbatore",
+    "construction enquiry Tamil Nadu",
+  ],
+  alternates: { canonical: `${siteUrl}/contact` },
+  openGraph: {
+    title: "Contact Us | SKI Construction Coimbatore",
+    description:
+      "Contact SKI Construction in Kinathukadavu, Coimbatore, Tamil Nadu for building construction, 3D elevation design, and plan approvals.",
+    url: `${siteUrl}/contact`,
+    siteName: brand.name,
+    locale: brand.locale,
+    type: "website",
+    images: [`${siteUrl}/images/background/contact-breadcrums.png`],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Us | SKI Construction Coimbatore",
+    description:
+      "Contact SKI Construction in Kinathukadavu, Coimbatore, Tamil Nadu for building construction, 3D elevation design, and plan approvals.",
+    images: [`${siteUrl}/images/background/contact-breadcrums.png`],
+  },
 };
 
 interface ContactPageProps {

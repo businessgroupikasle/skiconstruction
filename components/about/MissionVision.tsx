@@ -80,7 +80,7 @@ export function MissionVision() {
 
           {/* Heading in Brand Dark */}
           <h2 className="text-xl sm:text-3xl lg:text-[2.35rem] font-extrabold text-brand-dark tracking-tight leading-[1.2] mb-3 sm:mb-8">
-            We Deliver Lasting Quality Using The Best Skilled Engineering.
+            Building Lasting Spaces With Precision Civil Engineering.
           </h2>
 
           {/* Big Photo with Diagonal Chamfered Top-Right Corner */}
@@ -134,7 +134,7 @@ export function MissionVision() {
                 <span className="flex size-4 shrink-0 items-center justify-center rounded-full bg-brand-accent text-[#072415] text-[10px] font-black">
                   ✓
                 </span>
-                <span className="font-medium">Direct engineering steps to ensure 100% quality control.</span>
+                <span className="font-medium">Direct Engineering Steps to ensure 100% quality control.</span>
               </div>
             </div>
           </div>

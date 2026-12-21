@@ -330,7 +330,7 @@ export function GalleryExplorer({
         <section id="photo-gallery" aria-label="Project Photo Gallery" className="flex flex-col gap-8">
           <div className="flex flex-col items-center text-center max-w-2xl mx-auto">
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-dark">
-              Built with precision, in every <span className="text-brand-primary">frame.</span>
+              Built With Precision, In Every <span className="text-brand-primary">Frame.</span>
             </h2>
             <p className="mt-2 text-sm text-brand-muted">
               Showing {safePage === 1 ? 1 : page1Count + (safePage - 2) * PHOTOS_PER_PAGE + 1}–

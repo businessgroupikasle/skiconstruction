@@ -7,7 +7,7 @@ import { brand } from "@/lib/brand";
 import { siteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Projects | Ongoing & Completed Works in Coimbatore",
+  title: "Ongoing & Completed Construction Projects in Coimbatore, Tamil Nadu",
   description:
     "Explore SKI Construction's portfolio of ongoing and completed residential villas, commercial showrooms, and turnkey projects in Coimbatore and Kinathukadavu led by Er. D. Satheeshkumar.",
   keywords: [

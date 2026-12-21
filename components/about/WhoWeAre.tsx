@@ -109,7 +109,9 @@ export function WhoWeAre() {
             </h2>
 
             <p className="text-sm sm:text-base leading-relaxed text-brand-muted font-normal">
-              Led by Registered LBS Engineer Er. D. Satheeshkumar, SKI Construction is a trusted construction and
+              Led by Registered LBS Engineer{" "}
+              <strong className="font-bold text-brand-dark">Er. D. Satheeshkumar</strong>,{" "}
+              <strong className="font-bold text-brand-dark">SKI Construction</strong> is a trusted construction and
               civil engineering company in Kinathukadavu, Coimbatore, specializing in turnkey residential and
               commercial building construction, 3D elevation design, and end-to-end DTCP and LPA plan approval
               consulting. We design and build functional, aesthetic, and structurally durable homes and real

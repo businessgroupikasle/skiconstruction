@@ -30,7 +30,9 @@ const ContactBanner = dynamic(
 );
 
 export const metadata: Metadata = {
-  title: "SKI Construction | Building Construction & Plan Approval in Coimbatore",
+  title: {
+    absolute: "SKI Construction | Building Construction & Plan Approval in Coimbatore, Tamil Nadu",
+  },
   description:
     "SKI Construction in Kinathukadavu, Coimbatore: turnkey house construction, 3D elevation design, Registered LBS plan approvals, DTCP/LPA guidance, Vastu house plans, bank loan estimates, and real estate services led by Er. D. Satheeshkumar.",
   keywords: [

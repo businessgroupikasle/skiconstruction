@@ -22,14 +22,40 @@ import { FlowingServicesShowcase } from "@/components/services/FlowingServicesSh
 import { WhatsAppIcon } from "@/components/ui/icons";
 import { services } from "@/data/services";
 import type { ServiceSlug } from "@/data/types";
-import { contact, founder } from "@/lib/brand";
+import { brand, contact, founder } from "@/lib/brand";
+import { siteUrl } from "@/lib/site";
 import { buildWhatsAppUrl, telHref } from "@/lib/links";
 
 export const metadata: Metadata = {
-  title: "Services | Complete Construction & Engineering Solutions",
+  title: "Construction & Civil Engineering Services in Coimbatore, Tamil Nadu",
   description:
-    "Explore SKI Construction's nine comprehensive civil engineering and construction services in Coimbatore: building construction, 3D elevation design, consulting, bank loan estimates, LBS & DTCP plan approvals, Vastu plans, and real estate services.",
-  alternates: { canonical: "/services" },
+    "Explore SKI Construction's eight civil engineering and construction services in Coimbatore, Tamil Nadu: building construction, 3D elevation design, consulting, bank loan estimates, LBS & DTCP/LPA plan approvals, Vastu plans, and real estate.",
+  keywords: [
+    "construction services Coimbatore",
+    "civil engineering services Tamil Nadu",
+    "building construction Kinathukadavu",
+    "LBS plan approval Coimbatore",
+    "DTCP LPA approval consultants",
+    "3D elevation design Coimbatore",
+  ],
+  alternates: { canonical: `${siteUrl}/services` },
+  openGraph: {
+    title: "Construction & Civil Engineering Services in Coimbatore | SKI Construction",
+    description:
+      "Explore SKI Construction's eight civil engineering and construction services in Coimbatore and Kinathukadavu, Tamil Nadu.",
+    url: `${siteUrl}/services`,
+    siteName: brand.name,
+    locale: brand.locale,
+    type: "website",
+    images: [`${siteUrl}/images/background/service-breadcrumb.png`],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Construction & Civil Engineering Services in Coimbatore | SKI Construction",
+    description:
+      "Explore SKI Construction's eight civil engineering and construction services in Coimbatore and Kinathukadavu, Tamil Nadu.",
+    images: [`${siteUrl}/images/background/service-breadcrumb.png`],
+  },
 };
 
 const serviceIcons: Record<ServiceSlug, LucideIcon> = {
@@ -87,7 +113,7 @@ export default function ServicesPage() {
               id="services-heading"
               className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-brand-dark tracking-tight leading-tight"
             >
-              Every Need
+              Complete Construction Solutions
             </h2>
 
             <p className="mt-3.5 text-sm sm:text-base text-brand-muted leading-relaxed">
