@@ -24,7 +24,9 @@ export function TestimonialCarousel({ testimonials }: { testimonials: readonly T
   return (
     <div className="relative flex flex-col gap-2 sm:gap-6 w-full">
       <div className="grid grid-cols-2 gap-2 sm:hidden" aria-label="Client testimonials">
-        {Array.from({ length: Math.min(2, total) }, (_, offset) => testimonials[(index + offset) % total]).map((review) => (
+        {Array.from({ length: Math.min(2, total) }, (_, offset) => testimonials[(index + offset) % total])
+          .filter((review): review is Testimonial => Boolean(review))
+          .map((review) => (
           <figure key={review.id} className="flex min-w-0 flex-col gap-2 rounded-xl border border-brand-line/80 bg-white p-2.5 shadow-xs">
             <div className="flex items-center gap-0.5 text-[#f59e0b]" aria-label="5 out of 5 stars">
               {Array.from({ length: 5 }, (_, i) => <Star key={i} className="size-3 fill-[#f59e0b]" />)}
