@@ -13,25 +13,22 @@ import {
   ArrowRight,
   ShieldCheck,
   CheckCircle2,
-  ExternalLink,
+  AlertCircle,
 } from "lucide-react";
 import {
-  buildEnquiryText,
   contactFormDefaults,
   contactSchema,
   enquiryTopics,
   type ContactFormValues,
   type EnquiryTopic,
 } from "@/lib/validation/contact-schema";
-import { buildMailtoUrl, buildWhatsAppUrl } from "@/lib/links";
-import { contact } from "@/lib/brand";
 
 interface ContactFormProps {
   /** Pre-selects the service when visitor arrives from a service card */
   defaultTopic?: EnquiryTopic;
 }
 
-type Status = { tone: "success" | "info"; message: string; actionUrl?: string } | null;
+type Status = { tone: "success" | "error"; message: string } | null;
 
 /**
  * "Send Us a Message" Form Card
@@ -40,11 +37,10 @@ type Status = { tone: "success" | "info"; message: string; actionUrl?: string } 
  * - 2-column grid with inline icons
  * - Dark forest green "Send Message →" submit button
  * - "Your information is safe with us." shield badge
- * - Synchronously opens WhatsApp or Email with pre-filled enquiry
+ * - Submits enquiry directly to /api/contact (Zoho SMTP)
  */
 export function ContactForm({ defaultTopic }: ContactFormProps) {
   const [status, setStatus] = useState<Status>(null);
-  const [channel, setChannel] = useState<"whatsapp" | "email">("whatsapp");
 
   const {
     register,
@@ -60,22 +56,40 @@ export function ContactForm({ defaultTopic }: ContactFormProps) {
     mode: "onTouched",
   });
 
-  const onSubmit = (values: ContactFormValues) => {
-    if (channel === "whatsapp") {
-      const url = buildWhatsAppUrl(buildEnquiryText(values));
-      window.open(url, "_blank", "noopener,noreferrer");
+  const onSubmit = async (values: ContactFormValues) => {
+    setStatus(null);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      const payload = (await response.json().catch(() => null)) as
+        | { ok?: boolean; message?: string; error?: string }
+        | null;
+
+      if (!response.ok || !payload?.ok) {
+        setStatus({
+          tone: "error",
+          message:
+            payload?.error ||
+            "Unable to send your enquiry right now. Please try again or reach us via WhatsApp.",
+        });
+        return;
+      }
+
       setStatus({
         tone: "success",
         message:
-          "WhatsApp has opened with your enquiry details pre-filled. Tap send in WhatsApp to deliver it directly to our team.",
-        actionUrl: url,
+          payload.message ||
+          "Thank you! Your enquiry has been sent successfully. Our team will contact you shortly.",
       });
-    } else {
-      const mailUrl = buildMailtoUrl(`Enquiry: ${values.topic}`, buildEnquiryText(values));
-      window.location.assign(mailUrl);
+      reset({ ...contactFormDefaults, topic: values.topic });
+    } catch {
       setStatus({
-        tone: "info",
-        message: `Your email app is opening addressed to ${contact.email}.`,
+        tone: "error",
+        message: "Network error while sending your enquiry. Please check your connection and try again.",
       });
     }
   };
@@ -238,35 +252,6 @@ export function ContactForm({ defaultTopic }: ContactFormProps) {
           </div>
         </div>
 
-        {/* Quick Send via Choice (WhatsApp or Email toggle) */}
-        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 text-xs font-medium text-gray-600 pt-1">
-          <span className="font-semibold text-gray-700">Deliver via:</span>
-          <div className="flex flex-wrap gap-3">
-            <label className="inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
-              <input
-                type="radio"
-                name="channel"
-                value="whatsapp"
-                checked={channel === "whatsapp"}
-                onChange={() => setChannel("whatsapp")}
-                className="text-[#143d2b] focus:ring-[#143d2b]"
-              />
-              <span>WhatsApp (Fastest)</span>
-            </label>
-            <label className="inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
-              <input
-                type="radio"
-                name="channel"
-                value="email"
-                checked={channel === "email"}
-                onChange={() => setChannel("email")}
-                className="text-[#143d2b] focus:ring-[#143d2b]"
-              />
-              <span>Email</span>
-            </label>
-          </div>
-        </div>
-
         {/* Form Footer */}
         <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pt-3 border-t border-gray-100 mt-1">
           {/* Trust Badge */}
@@ -281,7 +266,7 @@ export function ContactForm({ defaultTopic }: ContactFormProps) {
             disabled={isSubmitting}
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 sm:gap-2.5 rounded-xl bg-[#143d2b] hover:bg-[#0c2e1f] text-white px-5 sm:px-7 py-2.5 sm:py-3 text-sm font-bold shadow-md hover:shadow-lg transition-all active:scale-98 cursor-pointer disabled:opacity-70 shrink-0"
           >
-            <span>Send Message</span>
+            <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
             <ArrowRight className="size-4" />
           </button>
         </div>
@@ -289,21 +274,22 @@ export function ContactForm({ defaultTopic }: ContactFormProps) {
 
       {/* Status Feedback Alert */}
       {status && (
-        <div className="mt-4 rounded-xl bg-green-50 border border-green-200 p-3.5 flex items-start gap-2.5 text-xs text-green-900 animate-fadeIn">
-          <CheckCircle2 className="size-4 text-green-600 shrink-0 mt-0.5" />
+        <div
+          role="status"
+          aria-live="polite"
+          className={`mt-4 rounded-xl border p-3.5 flex items-start gap-2.5 text-xs animate-fadeIn ${
+            status.tone === "error"
+              ? "bg-red-50 border-red-200 text-red-900"
+              : "bg-green-50 border-green-200 text-green-900"
+          }`}
+        >
+          {status.tone === "error" ? (
+            <AlertCircle className="size-4 text-red-600 shrink-0 mt-0.5" />
+          ) : (
+            <CheckCircle2 className="size-4 text-green-600 shrink-0 mt-0.5" />
+          )}
           <div className="flex-1">
             <p className="font-medium">{status.message}</p>
-            {status.actionUrl && (
-              <a
-                href={status.actionUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-1.5 inline-flex items-center gap-1 font-bold text-green-700 underline"
-              >
-                <span>Re-open WhatsApp</span>
-                <ExternalLink className="size-3" />
-              </a>
-            )}
           </div>
         </div>
       )}
